@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEURALsayts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a small studio's shop window, confident and friendly
+   IDEA a workbench where finished sites lie ready: a laptop and a phone showing real work
+   PICTURE drawn laptop (loan chart) and phone (prayer times), large, overlapping, with a price tag
+   COLOUR white ground, near-black ink, cobalt #2346ff dominant fields, sun yellow #ffd23f accent
+   TYPE Onest 800 + Onest
+   LAYOUT nav; title across the top with the devices beneath on a cobalt field; works, services, process, contact */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0f17);--bg2:light-dark(#f3f4f8,#161a26);--ink:light-dark(#11131a,#eef0f6);--mute:light-dark(#555b6b,#a3a9ba);--bl:#2346ff;--yl:#ffd23f;--line:light-dark(#e2e4ec,#272c3b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Onest,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+.band{padding-block:clamp(36px,6vw,88px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin-inline:auto}
+a{color:inherit}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:12px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font:inherit;font-weight:700}
+.btn.y{background:var(--yl);color:#11131a}.btn.y:hover{background:#ffdc66}
+.btn.o{border:2px solid currentColor;background:none;color:inherit}
+:focus-visible{outline:3px solid var(--yl);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;padding-block:16px;padding-inline:max(5vw,16px);background:var(--bl);color:#fff}
+.nav b{font-size:20px;display:flex;align-items:center;gap:10px}
+.nav b i{width:30px;height:30px;border-radius:8px;background:var(--yl);display:grid;place-items:center}
+.wm span{font-weight:800;letter-spacing:.02em}
+.wm small{font-size:1em;font-weight:500;letter-spacing:0;color:var(--yl);margin-left:1px}
+.nav nav{display:flex;flex-wrap:wrap;gap:4px 20px;margin-left:auto}
+.nav nav a{text-decoration:none;opacity:.9;padding:8px 0}
+.nav nav a:hover{opacity:1;text-decoration:underline}
+</style>
+<header class="nav"><b class="wm"><i><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><g stroke="#11131a" stroke-width="1.6"><line x1="4" y1="4" x2="14" y2="9"/><line x1="4" y1="14" x2="14" y2="9"/><line x1="4" y1="4" x2="4" y2="14"/></g><circle cx="4" cy="4" r="2.6" fill="#11131a"/><circle cx="4" cy="14" r="2.6" fill="#11131a"/><circle cx="14" cy="9" r="2.6" fill="#2346ff"/></svg></i><span>NEURAL<small>sayts</small></span></b>
+  <nav><a href="#ishlar">Ishlarim</a><a href="#xizmatlar">Xizmatlar va narxlar</a><a href="#jarayon">Qanday ishlaymiz</a><a href="#aloqa">Aloqa</a></nav>
+</header>
+
+<style>
+.hero{background:var(--bl);color:#fff;padding-top:clamp(28px,4vw,56px);padding-bottom:0;overflow:hidden}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.hero h1{font-size:clamp(38px,5.6vw,68px)}
+.hero p{font-size:19px;max-width:48ch;color:#dfe5ff;margin:18px 0 26px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:clamp(28px,4vw,56px)}
+.facts{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:-8px;margin-bottom:clamp(28px,4vw,56px);color:#dfe5ff;font-size:15px}
+.facts b{color:#fff;font-size:22px;display:block}
+.dev{position:relative;align-self:end}
+.dev svg{display:block;width:100%;height:auto}
+@media(max-width:820px){.hero .in{grid-template-columns:1fr}.dev{max-width:560px}}
+</style>
+<section class="hero band">
+  <div class="in">
+    <div>
+      <h1>Biznesingiz uchun sayt va kalkulyatorlar</h1>
+      <p>Kafe, avtosalon, quruvchi kompaniya yoki o'quv markaziga telefonda chiroyli ko'rinadigan, tez ishlaydigan sayt yasab beraman. Mijozlaringiz narxni hisoblab, bir bosishda Telegramga yozadi.</p>
+      <div class="cta"><a class="btn y" href="#aloqa">Bepul maslahat olish</a><a class="btn o" href="#ishlar">Ishlarimni ko'rish</a></div>
+      <div class="facts"><span><b>3–7 kun</b>tayyor bo'lish muddati</span><span><b>50%</b>oldindan, qolgani tayyor bo'lganda</span><span><b>1 oy</b>bepul tuzatishlar</span></div>
+    </div>
+    <div class="dev" aria-hidden="true">
+      <svg viewBox="0 0 560 400">
+        <defs><linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#eef1f8"/></linearGradient></defs>
+        <!-- laptop -->
+        <rect x="40" y="70" width="430" height="280" rx="16" fill="#0b1240"/>
+        <rect x="54" y="84" width="402" height="252" rx="6" fill="url(#scr)"/>
+        <text x="72" y="116" font-family="Onest" font-weight="800" font-size="17" fill="#10131a">Kredit kalkulyatori</text>
+        <rect x="72" y="130" width="110" height="10" rx="5" fill="#d9dde8"/><rect x="72" y="150" width="110" height="26" rx="6" fill="#fff" stroke="#d9dde8"/>
+        <rect x="72" y="186" width="110" height="26" rx="6" fill="#fff" stroke="#d9dde8"/><rect x="72" y="222" width="110" height="26" rx="6" fill="#fff" stroke="#d9dde8"/>
+        <rect x="72" y="260" width="110" height="28" rx="6" fill="#0b4f8a"/>
+        <text x="204" y="140" font-family="Onest" font-size="11" fill="#555">Oylik to'lov</text>
+        <text x="204" y="164" font-family="Onest" font-weight="800" font-size="22" fill="#0b4f8a">6 160 562</text>
+        <g id="bars"></g>
+        <path d="M14 350h482l-24 22H38z" fill="#1a2370"/><rect x="220" y="350" width="70" height="6" rx="3" fill="#0b1240"/>
+        <!-- phone -->
+        <g transform="translate(388 120) rotate(4)">
+          <rect x="0" y="0" width="150" height="290" rx="24" fill="#11131a"/>
+          <rect x="9" y="10" width="132" height="270" rx="17" fill="#0f2557"/>
+          <rect x="55" y="16" width="40" height="8" rx="4" fill="#11131a"/>
+          <text x="22" y="50" font-family="Onest" font-size="10" fill="#a9b7d8">Keyingi namoz</text>
+          <text x="22" y="74" font-family="Onest" font-weight="800" font-size="20" fill="#fff">Peshin</text>
+          <text x="22" y="98" font-family="Onest" font-weight="800" font-size="16" fill="#3cc9c6">01:42:15</text>
+          <path d="M18 168Q75 92 132 168" fill="none" stroke="#5b8cf0" stroke-width="3"/>
+          <circle cx="75" cy="130" r="6" fill="#f2a516"/>
+          <line x1="18" y1="168" x2="132" y2="168" stroke="#a9b7d8"/>
+          <g font-family="Onest" font-size="10" fill="#eef3ff">
+            <text x="22" y="196">Bomdod</text><text x="128" y="196" text-anchor="end">06:06</text>
+            <text x="22" y="216">Peshin</text><text x="128" y="216" text-anchor="end">12:15</text>
+            <text x="22" y="236">Asr</text><text x="128" y="236" text-anchor="end">15:13</text>
+            <text x="22" y="256">Shom</text><text x="128" y="256" text-anchor="end">16:55</text>
+          </g>
+        </g>
+        <!-- tag -->
+        <g transform="translate(10 18) rotate(-6)"><rect width="170" height="56" rx="12" fill="#ffd23f"/><circle cx="18" cy="28" r="6" fill="#2346ff"/><text x="34" y="25" font-family="Onest" font-size="12" fill="#11131a">Kalkulyatorli sayt</text><text x="34" y="44" font-family="Onest" font-weight="800" font-size="16" fill="#11131a">1 mln so'm</text></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<style>
+.sec h2{font-size:clamp(30px,4vw,46px);margin-bottom:10px}
+.lead{color:var(--mute);max-width:60ch;margin:0 0 28px}
+.works{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.work{border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg)}
+.work .pv{aspect-ratio:16/9}
+.work .pv svg{width:100%;height:100%;display:block}
+.work .tx{padding:20px 22px 22px;display:grid;gap:10px;flex:1}
+.work h3{font-size:24px}
+.work ul{margin:0;padding-left:20px;color:var(--mute)}
+.work .tags{display:flex;flex-wrap:wrap;gap:6px}
+.work .tags span{font-size:14px;background:var(--bg2);border-radius:999px;padding:4px 12px}
+.work a.lk{font-weight:700;color:var(--bl);text-decoration:none;margin-top:auto}
+:root[data-theme=dark] .work a.lk{color:#8ea2ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .work a.lk{color:#8ea2ff}}
+@media(max-width:760px){.works{grid-template-columns:1fr}}
+</style>
+<section class="band sec" id="ishlar">
+  <div class="in">
+    <h2>Tayyor ishlarim</h2>
+    <p class="lead">Ikkala sayt ham telefon va kompyuterda ishlaydi, internet sekin bo'lsa ham tez ochiladi. Shunga o'xshashini sizning biznesingiz uchun, sizning logotipingiz va ranglaringiz bilan qilaman.</p>
+    <div class="works" id="works"></div>
+  </div>
+</section>
+
+<style>
+.svc{background:var(--bg2)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:var(--bg);border-radius:18px;padding:26px;display:grid;gap:12px;align-content:start;border:1px solid var(--line)}
+.card.hot{background:var(--bl);color:#fff;border-color:var(--bl)}
+.card.hot .muted{color:#dfe5ff}
+.card h3{font-size:22px}
+.price{font-size:32px;font-weight:800;white-space:nowrap}
+.price small{font-size:16px;font-weight:500}
+.muted{color:var(--mute);font-size:15px}
+.card ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.card li{padding-left:26px;position:relative}
+.card li::before{content:"";position:absolute;left:0;top:.45em;width:14px;height:8px;border-left:3px solid var(--yl);border-bottom:3px solid var(--yl);transform:rotate(-45deg)}
+.card:not(.hot) li::before{border-color:var(--bl)}
+.badge{justify-self:start;background:var(--yl);color:#11131a;font-size:14px;font-weight:700;border-radius:999px;padding:4px 12px}
+@media(max-width:900px){.cards{grid-template-columns:1fr}}
+</style>
+<section class="band sec svc" id="xizmatlar">
+  <div class="in">
+    <h2>Xizmatlar va narxlar</h2>
+    <p class="lead">Narxlar 500 ming so'mdan 1 mln so'mgacha, ish hajmiga qarab. Domen va hosting xarajati alohida, ular sizning nomingizga rasmiylashtiriladi.</p>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:s}
+.step{padding:22px 20px 0 0;border-top:4px solid var(--bl);position:relative}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:-22px;left:0;width:40px;height:40px;border-radius:50%;background:var(--yl);color:#11131a;font-weight:800;display:grid;place-items:center}
+.step h3{font-size:20px;margin:28px 0 8px}
+.step p{margin:0;color:var(--mute);font-size:16px}
+@media(max-width:820px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:36px}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+.faq{margin-top:48px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
+.faq details{border-top:1px solid var(--line);padding:14px 0}
+.faq summary{cursor:pointer;font-weight:700;min-height:28px}
+.faq p{margin:8px 0 0;color:var(--mute)}
+@media(max-width:760px){.faq{grid-template-columns:1fr}}
+</style>
+<section class="band sec" id="jarayon">
+  <div class="in">
+    <h2>Qanday ishlaymiz</h2>
+    <p class="lead" style="margin-bottom:44px">To'rt qadam, odatda bir hafta ichida.</p>
+    <div class="steps">
+      <div class="step"><h3>Suhbat</h3><p>Biznesingiz, mijozlaringiz va saytda nima bo'lishi kerakligini kelishamiz. Bepul.</p></div>
+      <div class="step"><h3>Kelishuv</h3><p>Sahifalar, narx va muddat yozma kelishiladi. 50% oldindan to'lov.</p></div>
+      <div class="step"><h3>Yasash</h3><p>2–4 kunda birinchi variantni ko'rsataman, siz izoh berasiz, tuzatamiz.</p></div>
+      <div class="step"><h3>Ishga tushirish</h3><p>Domen va hostingga joylayman, qolgan 50% to'lanadi. Bir oy bepul tuzatish.</p></div>
+    </div>
+    <div class="faq">
+      <details><summary>Sayt telefonda yaxshi ko'rinadimi?</summary><p>Ha, har bir sayt avval telefon uchun, keyin kompyuter uchun tekshiriladi.</p></details>
+      <details><summary>Keyin matn va narxlarni o'zim o'zgartira olamanmi?</summary><p>Oddiy o'zgarishlarni bir oy bepul kiritaman, keyin oylik qo'llab-quvvatlash xizmati bor.</p></details>
+      <details><summary>Domen va hosting qancha turadi?</summary><p>Odatda yiliga taxminan 10–30 dollar. Ularni sizning nomingizga olamiz, sayt to'liq sizniki bo'ladi.</p></details>
+      <details><summary>Telegram bot ham qila olasizmi?</summary><p>Saytdan Telegramga ariza yuboradigan tugma standart. Alohida bot narxi kelishiladi.</p></details>
+    </div>
+  </div>
+</section>
+
+<style>
+.ct{background:var(--ink);color:var(--bg)}
+.ct .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
+.ct h2{font-size:clamp(32px,4.4vw,52px)}
+.ct p{opacity:.8;margin:14px 0 0;max-width:46ch}
+.cl{display:grid;gap:12px}
+.cl div{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid color-mix(in srgb,var(--bg) 25%,transparent);padding:12px 0;font-size:18px}
+.cl span{opacity:.7}
+.cl b{text-align:right}
+.cl a{text-decoration:none}.cl a:hover{text-decoration:underline}
+.cl .bt{border:0;justify-content:flex-start;flex-wrap:wrap;gap:10px;padding-top:16px}
+.cl b{overflow-wrap:anywhere}
+@media(max-width:820px){.ct .in{grid-template-columns:1fr}}
+</style>
+<section class="band ct" id="aloqa">
+  <div class="in">
+    <div><h2>Biznesingizga sayt kerakmi?</h2><p>Yozing yoki qo'ng'iroq qiling. 15 daqiqalik suhbatda saytingizda nima bo'lishi kerakligini va qancha turishini aytib beraman.</p></div>
+    <div class="cl">
+      <div><span>Telefon</span><b><a href="tel:+998917246627">+998 91 724 66 27</a></b></div>
+      <div><span>Telegram</span><b><a href="https://t.me/neural_sayts">@neural_sayts</a></b></div>
+      <div><span>Telegram kanal</span><b><a href="https://t.me/rialife_uz">@rialife_uz</a></b></div>
+      <div><span>Instagram</span><b><a href="https://instagram.com/dovud_akramjonov">@dovud_akramjonov</a></b></div>
+      <div><span>Ish vaqti</span><b>Du–Sha, 14:00–22:00</b></div>
+      <div><span>Manzil</span><b>Chirchiq va Toshkent</b></div>
+      <div class="bt"><a class="btn y" href="https://t.me/neural_sayts">Telegramda yozish</a><a class="btn o" href="https://t.me/rialife_uz">Kanalga obuna</a></div>
+    </div>
+  </div>
+</section>
+<footer class="band" style="padding-block:22px;font-size:14px;color:var(--mute)"><div class="in">© 2026 NEURALsayts · Chirchiq, Toshkent viloyati</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+document.getElementById("bars").innerHTML=Array.from({length:24},(_,i)=>{const h=120,int=h*(.8-i*.03),x=204+i*10.4;return`<rect x="${x}" y="${310-h}" width="7.5" height="${h-int}" fill="#0b4f8a"/><rect x="${x}" y="${310-int}" width="7.5" height="${int}" fill="#c1121f"/>`}).join("");
+
+const W=[
+ {t:"Namoz vaqtlari",d:"14 hudud uchun besh vaqt namoz, keyingi namozgacha qolgan vaqt, Ramazon taqvimi va qibla kompasi.",li:["Internetsiz hisoblaydi","Oylik jadval va hijriy sana","Hudud eslab qolinadi"],tags:["Masjid","Halol do'kon","Ziyorat firmasi"],url:"namoz/",pv:"namoz"},
+ {t:"Kredit va ipoteka kalkulyatori",d:"Oylik to'lov, ortiqcha to'lov, annuitet va differensial taqqoslash, muddatidan oldin to'lash hisobi.",li:["Jonli grafik","Oyma-oy to'lov jadvali","Bank shartlarini qo'yish mumkin"],tags:["Avtosalon","Quruvchi","Lizing"],url:"kredit/",pv:"kredit"}
+];
+const pv=k=>k=="namoz"
+ ?`<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="#0f2557"/><rect width="320" height="34" fill="#1f4fa3"/><text x="16" y="22" font-family="Onest" font-weight="800" font-size="13" fill="#fff">Namoz vaqtlari</text><path d="M20 128Q160 20 300 128" fill="none" stroke="#5b8cf0" stroke-width="3"/><line x1="12" x2="308" y1="128" y2="128" stroke="#a9b7d8"/>${[40,120,160,215,280].map((x,i)=>`<circle cx="${x}" cy="${128-Math.sin((x-20)/280*Math.PI)*80}" r="5" fill="${i==2?"#f2a516":"#0f2557"}" stroke="#5b8cf0" stroke-width="2"/>`).join("")}${["06:06","12:15","15:13","16:55","18:16"].map((t,i)=>`<text x="${30+i*60}" y="160" font-family="Onest" font-weight="700" font-size="13" fill="#eef3ff">${t}</text>`).join("")}</svg>`
+ :`<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="#fff"/><text x="16" y="28" font-family="Onest" font-weight="800" font-size="14" fill="#10131a">6 160 562 so'm / oy</text>${Array.from({length:30},(_,i)=>{const h=110,int=h*(.82-i*.025),x=16+i*9.6;return`<rect x="${x}" y="${170-h}" width="7" height="${h-int}" fill="#0b4f8a"/><rect x="${x}" y="${170-int}" width="7" height="${int}" fill="#c1121f"/>`}).join("")}</svg>`;
+$("#works").innerHTML=W.map(w=>`<article class="work"><div class="pv">${pv(w.pv)}</div><div class="tx"><h3>${w.t}</h3><p style="margin:0">${w.d}</p><ul>${w.li.map(x=>`<li>${x}</li>`).join("")}</ul><div class="tags">${w.tags.map(x=>`<span>${x} uchun</span>`).join("")}</div><a class="lk" href="${w.url}">Saytni ochish →</a></div></article>`).join("");
+
+const S=[
+ {t:"Vizitka sayt",p:"500 ming",d:"Kichik biznes uchun bir sahifa",li:["Xizmatlar va narxlar","Manzil va ish vaqti","Telegram va qo'ng'iroq tugmasi","Telefonga moslashgan"]},
+ {t:"Kalkulyatorli sayt",p:"1 mln",d:"Avtosalon, quruvchi, lizing uchun",hot:1,li:["Kredit yoki bo'lib to'lash hisobi","Sizning stavka va shartlaringiz","Arizani Telegramga yuborish","Vizitka saytdagi hammasi"]},
+ {t:"Qo'llab-quvvatlash",p:"Kelishiladi",nos:1,d:"Sayt doim yangi turishi uchun",li:["Narx va matnlarni yangilash","Yangi rasm va bo'limlar","Hosting nazorati","Tezkor yordam"]}
+];
+$("#cards").innerHTML=S.map(s=>`<div class="card${s.hot?" hot":""}">${s.hot?'<span class="badge">Eng ko\'p so\'raladi</span>':""}<h3>${s.t}</h3><div class="price">${s.p}${s.nos?"":` <small>so'm</small>`}</div><div class="muted">${s.d}</div><ul>${s.li.map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("");
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Namoz vaqtlari</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, calm and devout
+   IDEA a Samarqand tile panel: cobalt and turquoise majolica framing a sky dial
+   PICTURE the sun's arc across today, five prayer markers on it, a dot for "now"
+   COLOUR white / deep cobalt ground, cobalt ink, turquoise support, saffron accent for the next prayer
+   TYPE Rubik 800 display + Rubik
+   LAYOUT top: region + date, big dial band, times row; then month table, Ramadan, qibla; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1733);--bg2:light-dark(#eef3fb,#13234a);--ink:light-dark(#0f2557,#eef3ff);--mute:light-dark(#4d5f86,#a9b7d8);--co:light-dark(#1f4fa3,#5b8cf0);--tq:light-dark(#0e8f91,#3cc9c6);--sf:#f2a516;--line:light-dark(#d6e0f0,#24386b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0}
+.band{padding-block:clamp(24px,4vw,52px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin-inline:auto}
+button,select{font:inherit;color:inherit}
+button:focus-visible,select:focus-visible{outline:3px solid var(--tq);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hd{background:var(--co);color:#fff;padding-block:18px}
+:root[data-theme=dark] .hd{background:#0f2557}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hd{background:#0f2557}}
+.hd .in{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center}
+.hd h1{font-size:clamp(24px,3vw,32px);display:flex;align-items:center;gap:12px}
+.tile{width:34px;height:34px;flex:none}
+.ctl{margin-left:auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ctl select{min-height:44px;font-size:16px;border-radius:10px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;padding:0 12px}
+.ctl select option{color:#0f2557}
+.dn{display:flex;align-items:center;gap:4px;background:rgba(255,255,255,.12);border-radius:10px;padding:0 4px}
+.dn button{width:44px;height:44px;border:0;background:none;color:#fff;font-size:20px;cursor:pointer;border-radius:8px}
+.dn button:hover{background:rgba(255,255,255,.15)}
+.dn span{min-width:9.5em;text-align:center;font-weight:500}
+.dn #today{width:auto;padding:0 10px;font-size:14px}
+@media(max-width:600px){.ctl{margin-left:0;width:100%}.ctl select{flex:1}}
+</style>
+<header class="hd band">
+  <div class="in">
+    <h1><svg class="tile" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="6" fill="#0e8f91"/><path d="M17 3l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#fff"/><circle cx="17" cy="17" r="3.5" fill="#f2a516"/></svg>Namoz vaqtlari</h1>
+    <div class="ctl">
+      <select id="reg" aria-label="Hudud"></select>
+      <div class="dn"><button id="prev" aria-label="Oldingi kun">‹</button><span id="dlabel" class="num"></span><button id="next" aria-label="Keyingi kun">›</button><button id="today">Bugun</button></div>
+    </div>
+  </div>
+</header>
+
+<style>
+.hero{background:var(--bg2)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:clamp(20px,3vw,40px);align-items:center}
+.nxt .lb{color:var(--mute);font-weight:500}
+.nxt h2{font-size:clamp(40px,6vw,64px);margin:6px 0 4px}
+.nxt .at{font-size:20px;font-weight:500}
+.cd{font-size:clamp(34px,5vw,52px);font-weight:800;color:var(--tq);margin-top:14px;font-variant-numeric:tabular-nums}
+.hij{margin-top:16px;color:var(--mute)}
+.hij b{color:var(--ink);font-weight:700}
+.fig{position:relative;min-height:300px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font-family:Rubik,sans-serif;paint-order:stroke;stroke:var(--bg2);stroke-width:4px}
+@media(max-width:760px){.hgrid{grid-template-columns:1fr}.fig{min-height:240px}}
+</style>
+<section class="hero band">
+  <div class="in hgrid">
+    <div class="nxt" aria-live="polite">
+      <div class="lb" id="nlb">Keyingi namoz</div>
+      <h2 id="nname">&nbsp;</h2>
+      <div class="at" id="nat"></div>
+      <div class="cd" id="cd">--:--:--</div>
+      <div class="hij" id="hij"></div>
+    </div>
+    <div class="fig" id="fig"><svg id="sky" role="img" aria-label="Kun davomida quyosh yo'li va namoz vaqtlari"></svg></div>
+  </div>
+</section>
+
+<style>
+.times{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;border-block:1px solid var(--line)}
+.t{padding:18px 14px;border-inline-start:1px solid var(--line);position:relative}
+.t:first-child{border-inline-start:0}
+.t .n{color:var(--mute);font-weight:500;font-size:15px}
+.t .v{font-size:clamp(26px,3.2vw,38px);font-weight:800}
+.t .s{font-size:13px;color:var(--mute)}
+.t.cur{background:color-mix(in srgb,var(--tq) 12%,transparent)}
+.t.cur::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--tq)}
+.t.nx::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--sf)}
+.t.nx .v{color:var(--co)}
+@media(max-width:760px){.times{grid-template-columns:repeat(3,minmax(0,1fr))}.t:nth-child(4){border-inline-start:0}.t:nth-child(n+4){border-top:1px solid var(--line)}}
+@media(max-width:420px){.times{grid-template-columns:repeat(2,minmax(0,1fr))}.t:nth-child(4){border-inline-start:1px solid var(--line)}.t:nth-child(odd){border-inline-start:0}.t:nth-child(n+3){border-top:1px solid var(--line)}}
+.note{color:var(--mute);font-size:14px;margin:14px 0 0;max-width:80ch}
+</style>
+<section class="band" style="padding-top:0">
+  <div class="in">
+    <div class="times" id="times"></div>
+    <p class="note">Vaqtlar astronomik hisob bilan chiqariladi: bomdod 16°, xufton 15°, asr Hanafiy mazhabi bo'yicha, O'zbekiston vaqti (UTC+5). Rasmiy taqvimdan bir necha daqiqa farq qilishi mumkin. Saharlik va iftorlikda O'zbekiston musulmonlari idorasi taqvimiga ham qarang.</p>
+  </div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
+.sec h2{font-size:clamp(24px,3vw,32px);margin-bottom:6px}
+.sub{color:var(--mute);margin:0 0 16px}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px;max-height:560px;overflow-y:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:9px 10px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+thead th{position:sticky;top:0;background:var(--bg2);font-weight:700;font-size:14px;z-index:1}
+tbody tr{border-top:1px solid var(--line)}
+tbody tr.td{background:color-mix(in srgb,var(--sf) 18%,transparent);font-weight:700}
+tbody tr.fr td:first-child{color:var(--tq);font-weight:700}
+.tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.tabs button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:none;cursor:pointer;font-weight:500}
+.tabs button[aria-pressed=true]{background:var(--co);border-color:var(--co);color:#fff}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}}
+@media(max-width:900px){.two{grid-template-columns:1fr}}
+</style>
+<section class="band">
+  <div class="in two">
+    <div class="sec">
+      <h2 id="mtitle">Oylik taqvim</h2>
+      <p class="sub" id="msub"></p>
+      <div class="tabs" id="mtabs"></div>
+      <div class="scroll"><table id="mtab"><thead><tr><th>Sana</th><th>Bomdod</th><th>Quyosh</th><th>Peshin</th><th>Asr</th><th>Shom</th><th>Xufton</th></tr></thead><tbody></tbody></table></div>
+    </div>
+
+<style>
+.qb{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--bg2)}
+.qfig{position:relative;aspect-ratio:1;max-width:300px;margin:8px auto 0}
+.qfig svg{width:100%;height:100%;display:block}
+.qfig text{font-family:Rubik,sans-serif;font-weight:700}
+.qdeg{text-align:center;font-size:28px;font-weight:800;margin-top:6px}
+.qdeg small{display:block;font-size:14px;color:var(--mute);font-weight:400}
+</style>
+    <aside class="sec qb">
+      <h2>Qibla yo'nalishi</h2>
+      <p class="sub" id="qsub"></p>
+      <div class="qfig"><svg id="qsvg" viewBox="0 0 300 300" role="img" aria-label="Qibla kompasi"></svg></div>
+      <div class="qdeg" id="qdeg"></div>
+    </aside>
+  </div>
+</section>
+
+<style>
+.rm{background:var(--co);color:#fff}
+:root[data-theme=dark] .rm{background:#0f2557}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .rm{background:#0f2557}}
+.rm .sub{color:#cfdcf7}
+.rgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(24px,4vw,48px);align-items:start}
+.rbig{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+.rbig div{background:rgba(255,255,255,.1);border-radius:14px;padding:16px}
+.rbig b{display:block;font-size:clamp(28px,4vw,40px);font-weight:800}
+.rbig span{color:#cfdcf7;font-size:14px}
+.rm .scroll{border-color:rgba(255,255,255,.25);background:var(--bg);color:var(--ink)}
+.dua{margin-top:20px;font-size:15px;color:#e6edfb;line-height:1.6}
+.dua b{color:#fff}
+@media(max-width:900px){.rgrid{grid-template-columns:1fr}}
+</style>
+<section class="rm band">
+  <div class="in rgrid">
+    <div class="sec">
+      <h2 id="rtitle">Ramazon taqvimi</h2>
+      <p class="sub" id="rsub"></p>
+      <div class="rbig" id="rbig"></div>
+      <div class="dua"><b>Saharlik</b> bomdod vaqti kirishidan oldin tugaydi, <b>iftorlik</b> shom vaqtida qilinadi. Ramazon boshlanishini Musulmonlar idorasi e'lon qiladi, sana bir kunga farq qilishi mumkin.</div>
+    </div>
+    <div class="scroll"><table id="rtab"><thead><tr><th>Kun</th><th>Sana</th><th>Saharlik</th><th>Iftorlik</th></tr></thead><tbody></tbody></table></div>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:22px;color:var(--mute);font-size:14px">
+  <div class="in">Namoz vaqtlari · 14 hudud · Hisob brauzeringizda bajariladi, internet shart emas.</div>
+</footer>
+
+<script>
+{
+const R=[
+ ["Toshkent shahri",41.311,69.279],["Toshkent viloyati (Nurafshon)",41.04,69.36],["Andijon",40.783,72.344],["Namangan",40.998,71.672],["Farg'ona",40.389,71.783],["Sirdaryo (Guliston)",40.489,68.784],["Jizzax",40.115,67.842],["Samarqand",39.654,66.976],["Navoiy",40.103,65.374],["Buxoro",39.768,64.421],["Qashqadaryo (Qarshi)",38.861,65.789],["Surxondaryo (Termiz)",37.224,67.278],["Xorazm (Urganch)",41.55,60.631],["Qoraqalpog'iston (Nukus)",42.46,59.603]
+];
+const NM=["Bomdod","Quyosh","Peshin","Asr","Shom","Xufton"];
+const MON=["yanvar","fevral","mart","aprel","may","iyun","iyul","avgust","sentabr","oktabr","noyabr","dekabr"];
+const WD=["Yakshanba","Dushanba","Seshanba","Chorshanba","Payshanba","Juma","Shanba"];
+const HM=["Muharram","Safar","Rabiul avval","Rabiul oxir","Jumadul avval","Jumadul oxir","Rajab","Sha'bon","Ramazon","Shavvol","Zulqa'da","Zulhijja"];
+const TZ=5,FA=16,IA=15,rad=Math.PI/180,$=s=>document.querySelector(s);
+
+// astronomy
+const jd=(y,m,d)=>{if(m<=2){y--;m+=12}const A=Math.floor(y/100),B=2-A+Math.floor(A/4);return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+B-1524.5};
+const sun=j=>{const D=j-2451545,g=((357.529+.98560028*D)%360)*rad,q=(280.459+.98564736*D)%360,L=((q+1.915*Math.sin(g)+.02*Math.sin(2*g))%360)*rad,e=(23.439-3.6e-7*D)*rad;
+ const RA=((Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L))/rad/15)%24+24)%24;let eq=q/15-RA;eq=eq>12?eq-24:eq<-12?eq+24:eq;return{dec:Math.asin(Math.sin(e)*Math.sin(L)),eq}};
+const ha=(lat,dec,a)=>Math.acos(Math.max(-1,Math.min(1,(-Math.sin(a*rad)-Math.sin(lat*rad)*Math.sin(dec))/(Math.cos(lat*rad)*Math.cos(dec)))))/rad/15;
+const calc=(dt,r)=>{const[,lat,lng]=r,{dec,eq}=sun(jd(dt.y,dt.m,dt.d)-lng/360+.5),noon=12+TZ-lng/15-eq;
+ const asrA=-Math.atan(1/(2+Math.tan(Math.abs(lat*rad-dec))))/rad;
+ return{t:[noon-ha(lat,dec,FA),noon-ha(lat,dec,.833),noon,noon+ha(lat,dec,asrA),noon+ha(lat,dec,.833),noon+ha(lat,dec,IA)],dec,noon,lat}};
+const hm=h=>{let m=Math.round(h*60);return String(Math.floor(m/60)%24).padStart(2,"0")+":"+String(m%60).padStart(2,"0")};
+
+// Uzbekistan clock (UTC+5), independent of the viewer's zone
+const uzNow=()=>new Date(Date.now()+TZ*36e5);
+const ymd=d=>({y:d.getUTCFullYear(),m:d.getUTCMonth()+1,d:d.getUTCDate()});
+const addD=(o,n)=>ymd(new Date(Date.UTC(o.y,o.m-1,o.d+n)));
+const same=(a,b)=>a.y==b.y&&a.m==b.m&&a.d==b.d;
+let hf=null;try{hf=new Intl.DateTimeFormat("en-u-ca-islamic-umalqura",{timeZone:"UTC",day:"numeric",month:"numeric",year:"numeric"})}catch(e){}
+const hij=o=>{if(!hf)return null;try{const p={};hf.formatToParts(new Date(Date.UTC(o.y,o.m-1,o.d,12))).forEach(x=>p[x.type]=x.value);return{d:+p.day,m:+p.month,y:parseInt(p.year)}}catch(e){return null}};
+
+let ri=0,sel=ymd(uzNow()),mview="m";
+try{const s=localStorage.getItem("nv-reg");if(s!==null&&R[+s])ri=+s}catch(e){}
+$("#reg").innerHTML=R.map((r,i)=>`<option value="${i}">${r[0]}</option>`).join("");$("#reg").value=ri;
+
+// sky dial
+const sky=$("#sky");
+const draw=()=>{const W=sky.clientWidth,H=sky.clientHeight;if(!W)return;const c=calc(sel,R[ri]),t=c.t,lat=c.lat*rad,dec=c.dec;
+ const narrow=W<520,pl=narrow?8:16,pr=narrow?8:16,top=34,bot=46,iw=W-pl-pr,hz=top+(H-top-bot)*.62;
+ const maxAlt=90-Math.abs(c.lat-dec/rad),sy=(H-top-bot)*.62/maxAlt,X=h=>pl+h/24*iw,alt=h=>Math.asin(Math.sin(lat)*Math.sin(dec)+Math.cos(lat)*Math.cos(dec)*Math.cos((h-c.noon)*15*rad))/rad,Y=h=>hz-Math.max(alt(h),-22)*sy;
+ let path="";for(let i=0;i<=192;i++){const h=i/8;path+=(i?"L":"M")+X(h).toFixed(1)+" "+Y(h).toFixed(1)}
+ let o=`<defs><linearGradient id="dy" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--tq)" stop-opacity=".28"/><stop offset="1" stop-color="var(--tq)" stop-opacity="0"/></linearGradient><clipPath id="up"><rect x="0" y="0" width="${W}" height="${hz}"/></clipPath></defs>`;
+ o+=`<rect x="${X(t[0])}" y="${top-10}" width="${X(t[5])-X(t[0])}" height="${hz-top+10}" fill="url(#dy)" rx="8"/>`;
+ o+=`<path d="${path}L${X(24)} ${hz}L${X(0)} ${hz}Z" fill="var(--sf)" opacity=".22" clip-path="url(#up)"/>`;
+ o+=`<path d="${path}" fill="none" stroke="var(--co)" stroke-width="3" stroke-linecap="round"/>`;
+ o+=`<line x1="${pl}" x2="${W-pr}" y1="${hz}" y2="${hz}" stroke="var(--mute)" stroke-width="1.5"/>`;
+ for(let h=0;h<=24;h+=narrow?6:3)o+=`<text x="${X(h)}" y="${H-12}" text-anchor="${h==0?"start":h==24?"end":"middle"}" font-size="13" fill="var(--mute)">${String(h).padStart(2,"0")}:00</text>`;
+ const isToday=same(sel,ymd(uzNow())),now=uzNow(),nh=now.getUTCHours()+now.getUTCMinutes()/60+now.getUTCSeconds()/3600,nx=isToday?next().i:-1;
+ t.forEach((h,i)=>{const x=X(h),y=Y(h),up=i==2,lbl=narrow?NM[i].slice(0,3):NM[i];const ly=up?y-14:i%2?hz+20:hz+34;
+  o+=`<line x1="${x}" x2="${x}" y1="${Math.min(y,hz)}" y2="${up?y:hz+(i%2?6:20)}" stroke="var(--mute)" stroke-dasharray="2 3"/>`;
+  o+=`<circle cx="${x}" cy="${y}" r="${i==nx?8:6}" fill="${i==nx?"var(--sf)":"var(--bg2)"}" stroke="var(--co)" stroke-width="2.5"/>`;
+  if(!(narrow&&i==1))o+=`<text x="${x}" y="${ly}" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">${lbl} ${hm(h)}</text>`});
+ if(isToday){const x=X(nh),y=Y(nh);o+=`<circle cx="${x}" cy="${y}" r="13" fill="var(--sf)" opacity=".3"/><circle cx="${x}" cy="${y}" r="7" fill="var(--sf)"/><text x="${x}" y="${Math.max(16,y-18)}" text-anchor="middle" font-size="13" fill="var(--ink)" ${i_hide(x,t,X)}>hozir</text>`}
+ sky.innerHTML=o};
+const i_hide=(x,t,X)=>t.some(h=>Math.abs(X(h)-x)<36)?'opacity="0"':"";
+const ro=new ResizeObserver(draw);ro.observe(sky);
+
+// next prayer
+function next(){const now=uzNow(),nh=now.getUTCHours()+now.getUTCMinutes()/60+now.getUTCSeconds()/3600,today=ymd(now),t=calc(today,R[ri]).t;
+ for(const i of [0,1,2,3,4,5])if(t[i]>nh)return{i,at:t[i],diff:t[i]-nh,cur:i==0?5:i==2?1:i-1};
+ const tm=calc(addD(today,1),R[ri]).t;return{i:0,at:tm[0],diff:24-nh+tm[0],cur:5,tomorrow:1}}
+const tick=()=>{const n=next(),s=Math.max(0,Math.round(n.diff*3600));
+ $("#nname").textContent=NM[n.i];$("#nlb").textContent=n.i==1?"Bomdod tugashiga (quyosh chiqishi)":"Keyingi namoz";
+ $("#nat").textContent=(n.tomorrow?"Ertaga soat ":"Soat ")+hm(n.at)+" · "+R[ri][0];
+ $("#cd").textContent=[Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(v=>String(v).padStart(2,"0")).join(":");
+ if(tick.last!==n.i){const f=tick.last===undefined;tick.last=n.i;if(!f)renderDay()}};
+
+const fmtD=o=>`${o.d}-${MON[o.m-1]}`;
+const renderDay=()=>{const c=calc(sel,R[ri]),isToday=same(sel,ymd(uzNow())),n=isToday?next():null;
+ const wd=WD[new Date(Date.UTC(sel.y,sel.m-1,sel.d)).getUTCDay()];
+ $("#dlabel").textContent=`${wd}, ${fmtD(sel)}`;
+ $("#times").innerHTML=c.t.map((h,i)=>`<div class="t${n&&n.cur==i&&i!=1?" cur":""}${n&&n.i==i&&!n.tomorrow?" nx":""}"><div class="n">${NM[i]}</div><div class="v num">${hm(h)}</div><div class="s">${n&&n.i==i&&!n.tomorrow?"keyingisi":n&&n.cur==i&&i!=1?"hozirgi vaqt":"&nbsp;"}</div></div>`).join("");
+ const hj=hij(sel);$("#hij").innerHTML=`${sel.d}-${MON[sel.m-1]} ${sel.y}-yil`+(hj?` · <b>${hj.d}-${HM[hj.m-1]} ${hj.y} h.</b>`:"");
+ draw();renderMonth()};
+
+// month / week table
+const renderMonth=()=>{const today=ymd(uzNow());let days=[];
+ if(mview=="m"){const n=new Date(Date.UTC(sel.y,sel.m,0)).getUTCDate();for(let d=1;d<=n;d++)days.push({y:sel.y,m:sel.m,d});$("#mtitle").textContent=`${MON[sel.m-1][0].toUpperCase()+MON[sel.m-1].slice(1)} ${sel.y}`}
+ else{for(let i=0;i<7;i++)days.push(addD(sel,i));$("#mtitle").textContent="Keyingi 7 kun"}
+ $("#msub").textContent=R[ri][0]+" uchun. Jumalar ajratib ko'rsatilgan.";
+ $("#mtab tbody").innerHTML=days.map(o=>{const t=calc(o,R[ri]).t,w=new Date(Date.UTC(o.y,o.m-1,o.d)).getUTCDay();
+  return`<tr class="${same(o,today)?"td":""} ${w==5?"fr":""}"><td>${o.d} ${MON[o.m-1].slice(0,3)}, ${WD[w].slice(0,2)}</td>${t.map(h=>`<td>${hm(h)}</td>`).join("")}</tr>`}).join("");
+ $("#mtabs").innerHTML=`<button data-v="m" aria-pressed="${mview=="m"}">Oy bo'yicha</button><button data-v="w" aria-pressed="${mview=="w"}">7 kun</button>`};
+$("#mtabs").onclick=e=>{const b=e.target.closest("button");if(b){mview=b.dataset.v;renderMonth()}};
+
+// Ramadan
+const renderRam=()=>{const tb=$("#rtab tbody"),today=ymd(uzNow());
+ if(!hf){$("#rsub").textContent="Brauzeringiz hijriy taqvimni qo'llab-quvvatlamaydi.";tb.innerHTML="";return}
+ let start=null,o=addD(today,-31);for(let i=0;i<420;i++){const h=hij(o);if(h&&h.m==9){start=o;break}o=addD(o,1)}
+ if(!start){tb.innerHTML="";return}
+ const days=[];let p=start;for(let i=0;i<30;i++){const h=hij(p);if(!h||h.m!=9)break;days.push(p);p=addD(p,1)}
+ const h0=hij(start),eid=addD(days[days.length-1],1),until=Math.round((Date.UTC(start.y,start.m-1,start.d)-Date.UTC(today.y,today.m-1,today.d))/864e5);
+ $("#rtitle").textContent=`Ramazon ${h0.y} taqvimi`;
+ $("#rsub").textContent=`${R[ri][0]} · ${days.length} kun · ${fmtD(start)} – ${fmtD(days[days.length-1])} ${days[days.length-1].y} (taxminiy)`;
+ const t1=calc(start,R[ri]).t;
+ $("#rbig").innerHTML=`<div><span>${until>0?"Ramazongacha":"Ramazon davom etmoqda"}</span><b class="num">${until>0?until+" kun":(1-until)+"-kun"}</b></div><div><span>Ramazon hayiti</span><b class="num">${fmtD(eid)}</b></div><div><span>1-kun saharlik</span><b class="num">${hm(t1[0])}</b></div><div><span>1-kun iftorlik</span><b class="num">${hm(t1[4])}</b></div>`;
+ tb.innerHTML=days.map((o,i)=>{const t=calc(o,R[ri]).t,w=new Date(Date.UTC(o.y,o.m-1,o.d)).getUTCDay();return`<tr class="${same(o,today)?"td":""}"><td>${i+1}</td><td>${o.d} ${MON[o.m-1].slice(0,3)}, ${WD[w].slice(0,2)}</td><td>${hm(t[0])}</td><td>${hm(t[4])}</td></tr>`}).join("")};
+
+// Qibla
+const renderQibla=()=>{const[,la,lo]=R[ri],k1=21.4225*rad,k2=39.8262*rad,p1=la*rad,dl=k2-lo*rad;
+ const b=(Math.atan2(Math.sin(dl),Math.cos(p1)*Math.tan(k1)-Math.sin(p1)*Math.cos(dl))/rad+360)%360;
+ const dist=6371*Math.acos(Math.sin(p1)*Math.sin(k1)+Math.cos(p1)*Math.cos(k1)*Math.cos(dl));
+ let o=`<circle cx="150" cy="150" r="128" fill="var(--bg)" stroke="var(--line)" stroke-width="2"/>`;
+ for(let a=0;a<360;a+=10){const L=a%90?6:14,r1=128,r2=r1-L,s=Math.sin(a*rad),c=Math.cos(a*rad);o+=`<line x1="${150+r1*s}" y1="${150-r1*c}" x2="${150+r2*s}" y2="${150-r2*c}" stroke="var(--mute)" stroke-width="${a%90?1:2}"/>`}
+ [["Sh",0],["Shq",90],["J",180],["G'",270]].forEach(([l,a])=>o+=`<text x="${150+96*Math.sin(a*rad)}" y="${155-96*Math.cos(a*rad)}" text-anchor="middle" font-size="15" fill="var(--mute)">${l}</text>`);
+ o+=`<g transform="rotate(${b.toFixed(1)} 150 150)"><path d="M150 36 L162 150 L150 160 L138 150Z" fill="var(--tq)"/><path d="M150 264 L160 150 L140 150Z" fill="var(--line)"/><rect x="140" y="22" width="20" height="20" rx="2" fill="#111"/><rect x="140" y="27" width="20" height="3" fill="var(--sf)"/></g><circle cx="150" cy="150" r="7" fill="var(--co)"/>`;
+ $("#qsvg").innerHTML=o;$("#qsub").textContent=`${R[ri][0]}dan Makkaga`;
+ $("#qdeg").innerHTML=`${b.toFixed(1)}°<small>shimoldan soat mili bo'yicha · ${Math.round(dist).toLocaleString("ru-RU")} km</small>`};
+
+const all=()=>{renderDay();renderRam();renderQibla();tick()};
+$("#reg").onchange=e=>{ri=+e.target.value;try{localStorage.setItem("nv-reg",ri)}catch(x){}all()};
+$("#prev").onclick=()=>{sel=addD(sel,-1);renderDay()};
+$("#next").onclick=()=>{sel=addD(sel,1);renderDay()};
+$("#today").onclick=()=>{sel=ymd(uzNow());renderDay()};
+all();setInterval(tick,1000);
+}
+</script>
+</body>
+</html>
