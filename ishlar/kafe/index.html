@@ -3,171 +3,328 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lola kafe</title>
+<title>Kun nuri kafe</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE occasion: a warm neighbourhood kafe, appetising and homely
-   IDEA a printed paper menu on the table, with a tandir-baked lepyoshka stamp
-   PICTURE a big steaming plov dish with a non and tea pot drawn on a tile-red field
-   COLOUR pomegranate red #b8232f dominant, warm white ground, saffron #f2b134 accent, deep brown ink
-   TYPE Yeseva One display + Nunito Sans
-   LAYOUT nav, hero split title/picture on red field, menu with tabs and a sticky basket, info band, footer */
-:root{color-scheme:light dark;--bg:light-dark(#fffaf3,#1d1412);--bg2:light-dark(#fbeee0,#2a1d1a);--ink:light-dark(#3a1f17,#f6e9de);--mute:light-dark(#7a5a4c,#c7ad9e);--red:#b8232f;--sf:#f2b134;--line:light-dark(#ecd9c6,#3e2b26)}
+/* VOICE occasion: a sunny neighbourhood coffee shop, slow and warm
+   IDEA morning light through a café window: window-frame shadows falling across a butter-yellow wall
+   PICTURE a big flat white with latte-art heart on a saucer, croissant beside it, sun stripes across
+   COLOUR butter yellow #ffd84d field, white ground, espresso brown ink #2b1d14, sage #7c9a6d support
+   TYPE Fraunces 600 + DM Sans
+   LAYOUT nav; hero split on yellow; ribbon of phrases; favourites row; story; full menu + basket; visit; footer */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1410);--bg2:light-dark(#fbf6ea,#241c16);--ink:light-dark(#2b1d14,#f5ecdf);--mute:light-dark(#6e5a4b,#c4b2a2);--sun:#ffd84d;--sage:#7c9a6d;--line:light-dark(#eadfcc,#3a2e25)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Yeseva One",Georgia,serif;font-weight:400;letter-spacing:-.01em;line-height:1.05;margin:0}
-.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
-.in{max-width:1180px;margin-inline:auto}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.02;margin:0;text-wrap:balance}
+.band{padding-block:clamp(56px,8vw,120px);padding-inline:max(5vw,16px)}
+.in{max-width:1200px;margin-inline:auto}
+.kick{font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--sage);margin:0 0 16px}
+a{color:inherit}
 button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--sf);outline-offset:2px}
+:focus-visible{outline:3px solid var(--sage);outline-offset:3px}
 .n{white-space:nowrap;font-variant-numeric:tabular-nums}
-.demo{background:#3a1f17;color:#f6e9de;text-align:center;font-size:14px;padding:8px 16px}
-.demo a{color:var(--sf)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 26px;border-radius:999px;font-weight:700;text-decoration:none;border:0;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.dk{background:var(--ink);color:var(--bg)}
+.btn.ln{border:2px solid currentColor}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<div class="demo">Namuna sayt: kafe, taomlar va narxlar o'ylab topilgan · <a href="../../">NEURALsayts</a> ishi</div>
 
 <style>
-.hero{background:var(--red);color:#fff;overflow:hidden}
-.nav{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;padding-bottom:clamp(20px,3vw,40px)}
-.nav b{font-family:"Yeseva One",serif;font-size:28px;font-weight:400}
-.nav nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:4px 20px}
-.nav a{color:#fff;text-decoration:none;opacity:.9;padding:6px 0}
-.hg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px 40px;align-items:center}
-.hero h1{font-size:clamp(42px,6.4vw,78px)}
-.hero p{font-size:19px;color:#ffe3d6;max-width:40ch;margin:16px 0 24px}
-.cta{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 22px;border-radius:999px;font-weight:800;text-decoration:none;border:0}
-.btn.s{background:var(--sf);color:#3a1f17}
-.btn.w{background:rgba(255,255,255,.14);color:#fff;border:2px solid rgba(255,255,255,.5)}
-.chips{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;color:#ffe3d6;font-size:15px}
-.chips b{color:#fff;display:block;font-size:20px}
-.pic svg{display:block;width:100%;height:auto}
-@media(max-width:780px){.hg{grid-template-columns:1fr}.pic{max-width:520px}}
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--sun) 94%,transparent);backdrop-filter:blur(8px);color:#2b1d14}
+.top .in{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;padding:14px max(5vw,16px)}
+.logo{font-family:Fraunces,serif;font-weight:700;font-size:28px;letter-spacing:-.03em;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo svg{flex:none}
+.top nav{display:flex;flex-wrap:wrap;gap:4px 26px;margin-left:auto}
+.top nav a{text-decoration:none;font-weight:500;padding:8px 0;border-bottom:2px solid transparent}
+.top nav a:hover{border-color:#2b1d14}
+.open{font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px;background:rgba(43,29,20,.08);border-radius:999px;padding:6px 12px}
+.open i{width:9px;height:9px;border-radius:50%;background:#3f8f4f}
+.open.no i{background:#b5482a}
+.demo{background:#2b1d14;color:#f5ecdf;text-align:center;font-size:14px;padding:8px 16px}
+.demo a{color:var(--sun)}
+@media(max-width:640px){.top nav{order:3;width:100%;margin-left:0;gap:4px 18px}.open{margin-left:auto}}
 </style>
-<header class="hero band">
+<div class="demo">Namuna sayt: kafe nomi, taomlar va narxlar o'ylab topilgan · <a href="../../">NEURALsayts</a> ishi</div>
+<header class="top">
   <div class="in">
-    <div class="nav"><b>Lola kafe</b><nav><a href="#menu">Menyu</a><a href="#info">Manzil</a><a href="#info">Aloqa</a></nav></div>
-    <div class="hg">
-      <div>
-        <h1>Uydagidek osh, tandirdan issiq non</h1>
-        <p>Chirchiq markazidagi oilaviy kafe. Har kuni ertalab damlangan osh, kabob va lag'mon. Buyurtmani shu yerda yig'ib, Telegram orqali yuboring.</p>
-        <div class="cta"><a class="btn s" href="#menu">Menyuni ko'rish</a><a class="btn w" href="#info">Qayerdamiz</a></div>
-        <div class="chips"><span><b>08:00–23:00</b>har kuni</span><span><b>30–40 daq</b>yetkazib berish</span><span><b>120 o'rin</b>to'y va ziyofatlar</span></div>
-      </div>
-      <div class="pic" aria-hidden="true">
-        <svg viewBox="0 0 520 400">
-          <defs><radialGradient id="pl" cx=".45" cy=".4"><stop offset="0" stop-color="#ffd36b"/><stop offset=".7" stop-color="#e59a2b"/><stop offset="1" stop-color="#b86a14"/></radialGradient>
-          <linearGradient id="dish" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e6ddd3"/></linearGradient></defs>
-          <ellipse cx="250" cy="330" rx="230" ry="44" fill="#8f1621"/>
-          <ellipse cx="250" cy="300" rx="210" ry="70" fill="url(#dish)"/>
-          <ellipse cx="250" cy="292" rx="210" ry="66" fill="none" stroke="#1f4fa3" stroke-width="6" stroke-dasharray="20 10"/>
-          <path d="M80 290 Q250 120 420 290 Q250 330 80 290Z" fill="url(#pl)"/>
-                    <g id="rice"></g>
-          <path d="M175 236 l40 -22 l18 30 l-42 18z" fill="#6e2a12"/><path d="M255 222 l42 -8 l6 32 l-44 6z" fill="#7a3216"/><path d="M300 250 l36 -16 l14 28 l-38 14z" fill="#6e2a12"/>
-          <ellipse cx="240" cy="200" rx="22" ry="16" fill="#f3e6c6"/><ellipse cx="240" cy="196" rx="14" ry="9" fill="#fff6dc"/>
-          <g stroke="#fff" stroke-width="3" fill="none" opacity=".75" stroke-linecap="round"><path d="M200 170 q-10 -20 0 -40 q10 -20 0 -40"><animate attributeName="opacity" values=".2;.8;.2" dur="3s" repeatCount="indefinite"/></path><path d="M260 160 q-10 -20 0 -40 q10 -20 0 -40"><animate attributeName="opacity" values=".8;.2;.8" dur="3s" repeatCount="indefinite"/></path></g>
-          <!-- non -->
-          <circle cx="455" cy="120" r="58" fill="#c97a2b"/><circle cx="455" cy="120" r="40" fill="#e9b26a"/>
-          <g id="dots"></g>
-          <!-- choynak -->
-          <g transform="translate(20 70)"><ellipse cx="60" cy="96" rx="52" ry="12" fill="#8f1621"/><path d="M20 90 Q10 30 60 28 Q110 30 100 90Z" fill="#fff"/><path d="M20 70 h80" stroke="#1f4fa3" stroke-width="8"/><path d="M100 50 q30 -6 34 -30" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round"/><rect x="50" y="16" width="20" height="14" rx="5" fill="#1f4fa3"/></g>
-        </svg>
-      </div>
-    </div>
+    <a class="logo" href="#"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="7" fill="#2b1d14"/><g stroke="#2b1d14" stroke-width="2.4" stroke-linecap="round"><path d="M15 2v3M15 25v3M2 15h3M25 15h3M5.8 5.8l2.1 2.1M22.1 22.1l2.1 2.1M5.8 24.2l2.1-2.1M22.1 7.9l2.1-2.1"/></g></svg>kun nuri</a>
+    <nav><a href="#menyu">Menyu</a><a href="#hikoya">Biz haqimizda</a><a href="#manzil">Manzil</a></nav>
+    <span class="open" id="open"><i></i><span>Tekshirilmoqda</span></span>
   </div>
 </header>
 
 <style>
-.mh{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin-bottom:18px}
-.mh h2{font-size:clamp(34px,4.4vw,52px)}
-.tabs{display:flex;flex-wrap:wrap;gap:8px}
-.tabs button{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:none;font-weight:700}
-.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.mg{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px;align-items:start}
-.list{display:grid;gap:0}
-.it{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px 16px;align-items:center;padding:16px 0;border-bottom:2px dotted var(--line)}
-.it h3{font-family:"Nunito Sans",sans-serif;font-weight:800;font-size:19px}
-.it p{grid-column:1;margin:0;color:var(--mute);font-size:15px}
-.it .pr{grid-row:1/3;grid-column:2;font-weight:800;font-size:18px}
-.it .add{grid-row:1/3;grid-column:3;width:44px;height:44px;border-radius:50%;border:0;background:var(--red);color:#fff;font-size:24px;line-height:1}
-.it .q{grid-row:1/3;grid-column:3;display:flex;align-items:center;gap:6px}
-.it .q button{width:36px;height:36px;border-radius:50%;border:2px solid var(--red);background:none;color:var(--red);font-weight:800;font-size:18px}
-.it .q span{min-width:1.4em;text-align:center;font-weight:800}
-.bask{position:sticky;top:16px;background:var(--bg2);border-radius:20px;padding:22px;display:grid;gap:12px}
-.bask h3{font-size:26px}
-.bl{display:grid;gap:6px;font-size:15px;max-height:260px;overflow:auto}
-.bl div{display:flex;justify-content:space-between;gap:10px}
-.tot{display:flex;justify-content:space-between;font-weight:800;font-size:20px;border-top:2px solid var(--line);padding-top:10px}
-.bask input{min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-size:16px;padding:0 12px;width:100%}
-.send{min-height:52px;border:0;border-radius:999px;background:var(--red);color:#fff;font-weight:800;text-align:center;text-decoration:none;display:grid;place-items:center}
-.send[aria-disabled=true]{opacity:.45;pointer-events:none}
-.empty{color:var(--mute);font-size:15px;margin:0}
-@media(max-width:860px){.mg{grid-template-columns:1fr}.bask{position:static}}
+.hero{background:var(--sun);color:#2b1d14;position:relative;overflow:hidden;padding-top:clamp(36px,5vw,72px);padding-bottom:0}
+.hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 120px,rgba(255,255,255,.22) 120px 200px,transparent 200px 230px);pointer-events:none}
+.hg{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px 48px;align-items:end}
+.hero .kick{color:#5d6f4f}
+.hero h1{font-size:clamp(52px,8vw,112px);line-height:.95}
+.hero h1 em{font-style:italic;font-weight:500}
+.hero p{font-size:20px;max-width:30ch;margin:24px 0 30px;color:#4a3626}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:clamp(40px,6vw,96px)}
+.hero .btn.dk{background:#2b1d14;color:#fff7e0}
+.cup svg{display:block;width:100%;height:auto}
+.steam path{animation:rise 4s ease-in-out infinite}
+.steam path:nth-child(2){animation-delay:1.3s}.steam path:nth-child(3){animation-delay:2.6s}
+@keyframes rise{0%{opacity:0;transform:translateY(14px)}40%{opacity:.85}100%{opacity:0;transform:translateY(-26px)}}
+@media(max-width:820px){.hg{grid-template-columns:1fr}.cup{max-width:520px;margin-inline:auto;width:100%}}
 </style>
-<main class="band" id="menu">
+<section class="hero band">
+  <div class="in hg">
+    <div>
+      <p class="kick">QAHVA, ISSIQ NON VA BIROZ QUYOSH</p>
+      <h1>Bir piyola <em>sukunat.</em> Ajoyib kun.</h1>
+      <p>Yaxshi qahva, yangi taomlar va o'zingizni uydagidek his qiladigan quyoshli burchak.</p>
+      <div class="cta"><a class="btn dk" href="#menyu">Menyuni ko'rish</a><a class="btn ln" href="#manzil">Kelib qoling ↗</a></div>
+    </div>
+    <div class="cup" aria-hidden="true">
+      <svg viewBox="0 0 600 520">
+        <defs>
+          <radialGradient id="foam" cx=".42" cy=".38"><stop offset="0" stop-color="#f3dcc0"/><stop offset=".7" stop-color="#d9ac7c"/><stop offset="1" stop-color="#a86b3c"/></radialGradient>
+          <linearGradient id="cer" x1="0" x2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f4efe7"/><stop offset="1" stop-color="#d8cfc2"/></linearGradient>
+          <linearGradient id="crois" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2b25a"/><stop offset="1" stop-color="#b8692a"/></linearGradient>
+          <linearGradient id="table" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6efe2"/><stop offset="1" stop-color="#e7dac4"/></linearGradient>
+        </defs>
+        <path d="M0 400 L600 360 L600 520 L0 520Z" fill="url(#table)"/>
+        <path d="M0 400 L600 360" stroke="#d9c9ae" stroke-width="2"/>
+        <ellipse cx="300" cy="442" rx="210" ry="40" fill="#2b1d14" opacity=".12"/>
+        <ellipse cx="290" cy="420" rx="200" ry="52" fill="url(#cer)"/>
+        <ellipse cx="290" cy="412" rx="150" ry="34" fill="#ebe3d6"/>
+        <path d="M150 250 Q152 400 290 410 Q428 400 430 250Z" fill="url(#cer)"/>
+        <path d="M430 280 q70 -6 66 52 q-4 52 -78 50" fill="none" stroke="#ece5da" stroke-width="20" stroke-linecap="round"/>
+        <path d="M430 280 q70 -6 66 52 q-4 52 -78 50" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".7"/>
+        <ellipse cx="290" cy="250" rx="140" ry="40" fill="#f7f2ea"/>
+        <ellipse cx="290" cy="254" rx="126" ry="33" fill="url(#foam)"/>
+        <path d="M290 280 C250 262 236 236 262 228 C278 224 288 236 290 244 C292 236 302 224 318 228 C344 236 330 262 290 280Z" fill="#fbf1e2"/>
+        <path d="M290 268 C268 258 262 244 274 240 C282 238 288 244 290 250 C292 244 298 238 306 240 C318 244 312 258 290 268Z" fill="#d9ac7c" opacity=".6"/>
+        <path d="M170 300 Q175 380 240 400" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" opacity=".8"/>
+        <g class="steam" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".9">
+          <path d="M250 200 q-18 -30 0 -60 q18 -30 0 -60"/><path d="M292 196 q-18 -30 0 -60 q18 -30 0 -60"/><path d="M334 200 q-18 -30 0 -60 q18 -30 0 -60"/>
+        </g>
+        <g transform="translate(470 420) rotate(-14)">
+          <ellipse cx="0" cy="22" rx="92" ry="14" fill="#2b1d14" opacity=".12"/>
+          <path d="M-90 8 Q-60 -40 0 -46 Q60 -40 90 8 Q60 -6 0 -4 Q-60 -6 -90 8Z" fill="url(#crois)"/>
+          <g fill="none" stroke="#8f4d1d" stroke-width="3" stroke-linecap="round" opacity=".7"><path d="M-48 -26 q8 16 4 28"/><path d="M-16 -40 q8 20 6 36"/><path d="M18 -40 q-6 20 -4 36"/><path d="M50 -26 q-8 16 -4 28"/></g>
+          <path d="M-50 -30 Q0 -50 50 -30" stroke="#ffd79a" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/>
+        </g>
+        <g transform="translate(120 432) rotate(-8)"><ellipse cx="0" cy="0" rx="22" ry="12" fill="#c9c2b8"/><rect x="18" y="-3" width="90" height="6" rx="3" fill="#c9c2b8"/></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<style>
+.rib{background:var(--ink);color:var(--bg);overflow:hidden;padding-block:20px}
+.rt{display:flex;gap:48px;width:max-content;animation:slide 40s linear infinite;font-family:Fraunces,serif;font-size:clamp(22px,2.6vw,32px);font-style:italic}
+.rt span{display:flex;align-items:center;gap:48px;white-space:nowrap}
+.rt span::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--sun)}
+@keyframes slide{to{transform:translateX(-50%)}}
+</style>
+<div class="rib" aria-label="Kun nuri haqida"><div class="rt" id="rib"></div></div>
+
+<style>
+.fav h2{font-size:clamp(40px,5.4vw,68px);max-width:14ch}
+.fh{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:end;margin-bottom:clamp(32px,4vw,56px)}
+.fh p{max-width:34ch;color:var(--mute);margin:0;font-size:19px}
+.fg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,32px)}
+.fc{display:grid;gap:14px}
+.fc .ph{aspect-ratio:4/5;border-radius:28px;overflow:hidden;position:relative}
+.fc .ph svg{width:100%;height:100%;display:block;transition:transform .5s}
+.fc:hover .ph svg{transform:scale(1.04)}
+.fc .ph b{position:absolute;top:16px;left:16px;background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 14px;font-size:15px}
+.fc h3{font-size:26px}
+.fc p{margin:0;color:var(--mute)}
+.fnote{margin-top:36px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:24px;color:var(--mute)}
+.fnote a{font-weight:700;color:var(--ink)}
+@media(max-width:820px){.fg{grid-template-columns:1fr}.fc{grid-template-columns:minmax(0,150px) minmax(0,1fr);align-items:center;column-gap:18px}.fc .ph{grid-row:span 3;aspect-ratio:1}}
+</style>
+<section class="band fav">
   <div class="in">
-    <div class="mh"><h2>Menyu</h2><div class="tabs" id="tabs"></div></div>
+    <div class="fh"><div><p class="kick">UYIMIZNING SEVIMLILARI</p><h2>Sizning kuningiz uchun tayyorlangan.</h2></div><p>Ichish uchun nimadir. Rohatlanib yeyish uchun nimadir.</p></div>
+    <div class="fg" id="fav"></div>
+    <div class="fnote"><span>Menyu fasl bilan o'zgarib turadi.</span><a href="#menyu">To'liq menyuni ko'rish ↗</a></div>
+  </div>
+</section>
+
+<style>
+.story{background:var(--bg2)}
+.sg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.story h2{font-size:clamp(38px,5vw,62px)}
+.story .lead{font-family:Fraunces,serif;font-size:clamp(22px,2.2vw,28px);line-height:1.35;margin:24px 0 18px}
+.story p{color:var(--mute);max-width:46ch}
+.story .sig{font-family:Fraunces,serif;font-style:italic;font-size:24px;color:var(--ink);margin-top:24px}
+.win svg{display:block;width:100%;height:auto;border-radius:32px}
+.stats{display:flex;flex-wrap:wrap;gap:20px 40px;margin-top:32px}
+.stats b{display:block;font-family:Fraunces,serif;font-size:40px;line-height:1}
+.stats span{color:var(--mute);font-size:15px}
+@media(max-width:820px){.sg{grid-template-columns:1fr}}
+</style>
+<section class="band story" id="hikoya">
+  <div class="in sg">
+    <div class="win" aria-hidden="true">
+      <svg viewBox="0 0 560 600">
+        <rect width="560" height="600" fill="#ffd84d"/>
+        <rect x="60" y="60" width="440" height="380" rx="8" fill="#bfe0ef"/>
+        <circle cx="390" cy="150" r="48" fill="#fff4c2"/>
+        <path d="M60 330 Q160 270 260 310 Q360 350 500 290 L500 440 L60 440Z" fill="#9cc58a"/>
+        <path d="M60 370 Q200 330 330 370 Q420 396 500 370 L500 440 L60 440Z" fill="#7c9a6d"/>
+        <g fill="#5e7d50"><circle cx="130" cy="300" r="34"/><circle cx="160" cy="280" r="26"/><rect x="138" y="300" width="8" height="50"/></g>
+        <g stroke="#fff" stroke-width="14"><line x1="280" y1="60" x2="280" y2="440"/><line x1="60" y1="250" x2="500" y2="250"/></g>
+        <rect x="60" y="60" width="440" height="380" rx="8" fill="none" stroke="#fff" stroke-width="18"/>
+        <rect x="30" y="440" width="500" height="26" rx="6" fill="#f6efe2"/>
+        <path d="M0 466 L560 466 L560 600 L0 600Z" fill="#f3c63b"/>
+        <path d="M0 520 L560 480 L560 600 L0 600Z" fill="#2b1d14" opacity=".08"/>
+        <g transform="translate(120 360)"><path d="M0 80 L12 0 L60 0 L72 80Z" fill="#c8693f"/><path d="M36 0 q-30 -40 -10 -80 M36 0 q10 -50 40 -70 M36 0 q-50 -20 -60 -50" stroke="#5e7d50" stroke-width="6" fill="none" stroke-linecap="round"/><ellipse cx="-24" cy="-50" rx="16" ry="8" fill="#7c9a6d"/><ellipse cx="78" cy="-70" rx="16" ry="8" fill="#7c9a6d"/><ellipse cx="26" cy="-82" rx="8" ry="16" fill="#7c9a6d"/></g>
+        <g transform="translate(330 400)"><path d="M0 0 Q2 52 50 56 Q98 52 100 0Z" fill="#fff"/><ellipse cx="50" cy="0" rx="50" ry="13" fill="#f4efe7"/><ellipse cx="50" cy="2" rx="42" ry="9" fill="#a86b3c"/><path d="M100 12 q24 0 22 20 q-2 18 -26 16" stroke="#fff" stroke-width="8" fill="none"/></g>
+      </svg>
+    </div>
+    <div>
+      <p class="kick">DASTURXONIMIZDA SIZGA JOY BOR</p>
+      <h2>Shoshilmaganda yaxshi narsalar sodir bo'ladi.</h2>
+      <p class="lead">Ichib-ichib o'tirishga arziydigan qahva. Peshtaxta ortida tanish yuz. Deraza yonidagi sevimli joyingiz.</p>
+      <p>Kun nuri kundalik kichik quvonchlar uchun joy: puxta damlangan qahva, faslga mos oddiy taomlar va iliq kutib olish. Kelib, uyingizdagidek o'tiring.</p>
+      <div class="stats"><div><b>07:00</b><span>ertalabdan ochiqmiz</span></div><div><b>12</b><span>xil qahva va choy</span></div><div><b>40</b><span>o'rin, deraza yonida ham</span></div></div>
+      <div class="sig">O'zingizni uydagidek his qiling.</div>
+    </div>
+  </div>
+</section>
+
+<style>
+.mn h2{font-size:clamp(40px,5vw,64px)}
+.mg{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:clamp(24px,4vw,56px);align-items:start;margin-top:32px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.tabs button{min-height:46px;padding:0 20px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);font-weight:500}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 18px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+.it h3{font-family:"DM Sans",sans-serif;font-weight:700;font-size:19px;letter-spacing:0}
+.it p{grid-column:1;margin:0;color:var(--mute);font-size:15px}
+.it .pr{grid-row:1/3;grid-column:2;font-weight:700;font-size:18px}
+.add{grid-row:1/3;grid-column:3;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--ink);background:none;font-size:22px;line-height:1;transition:background .2s}
+.add:hover{background:var(--sun);color:#2b1d14;border-color:var(--sun)}
+.q{grid-row:1/3;grid-column:3;display:flex;align-items:center;gap:4px;background:var(--sun);color:#2b1d14;border-radius:999px;padding:3px}
+.q button{width:40px;height:40px;border-radius:50%;border:0;background:none;font-weight:700;font-size:20px}
+.q span{min-width:1.4em;text-align:center;font-weight:700}
+.bask{position:sticky;top:96px;background:var(--bg2);border-radius:28px;padding:26px;display:grid;gap:14px}
+.bask h3{font-size:28px}
+.bl{display:grid;gap:8px;font-size:15px;max-height:240px;overflow:auto}
+.bl div{display:flex;justify-content:space-between;gap:12px}
+.tot{display:flex;justify-content:space-between;font-weight:700;font-size:20px;border-top:1px solid var(--line);padding-top:12px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--bg);border-radius:999px;padding:4px;border:1.5px solid var(--line)}
+.seg button{min-height:42px;border:0;border-radius:999px;background:none;font-weight:500}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.bask input{min-height:50px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:16px;padding:0 14px;width:100%}
+.send{min-height:56px;border-radius:999px;background:var(--sun);color:#2b1d14;font-weight:700;text-align:center;text-decoration:none;display:grid;place-items:center;font-size:17px}
+.send[aria-disabled=true]{opacity:.45;pointer-events:none}
+.muted{color:var(--mute);font-size:14px;margin:0}
+.mbar{display:none}
+@media(max-width:900px){.mg{grid-template-columns:1fr}.bask{position:static}
+ .mbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:40;justify-content:space-between;align-items:center;gap:12px;background:var(--ink);color:var(--bg);border-radius:999px;padding:10px 10px 10px 22px;text-decoration:none;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+ .mbar span:last-child{background:var(--sun);color:#2b1d14;border-radius:999px;padding:10px 18px}
+ .mbar[hidden]{display:none}}
+</style>
+<section class="band mn" id="menyu">
+  <div class="in">
+    <p class="kick">TO'LIQ MENYU</p>
+    <h2>Bugun nima ichamiz?</h2>
     <div class="mg">
-      <div class="list" id="list"></div>
-      <aside class="bask" aria-live="polite">
+      <div><div class="tabs" id="tabs" role="group" aria-label="Menyu bo'limlari"></div><div id="list"></div></div>
+      <aside class="bask" id="bask" aria-live="polite">
         <h3>Buyurtmangiz</h3>
         <div class="bl" id="bl"></div>
         <div class="tot"><span>Jami</span><span class="n" id="tot">0 so'm</span></div>
-        <input id="adr" placeholder="Manzil yoki «Olib ketaman»" aria-label="Manzil">
-        <a class="send" id="send" href="#" aria-disabled="true">Telegram orqali buyurtma</a>
-        <p class="empty">Buyurtma tayyor matn bo'lib Telegramda ochiladi, siz faqat «Yuborish»ni bosasiz.</p>
+        <div class="seg" id="mode"><button aria-pressed="true" data-m="Olib ketaman">Olib ketaman</button><button aria-pressed="false" data-m="Yetkazib bering">Yetkazib bering</button></div>
+        <input id="adr" placeholder="Ismingiz va izoh" aria-label="Ism va izoh">
+        <a class="send" id="send" href="#" aria-disabled="true">Telegram orqali yuborish</a>
+        <p class="muted">Buyurtma tayyor matn bo'lib Telegramda ochiladi, siz faqat «Yuborish»ni bosasiz.</p>
       </aside>
     </div>
   </div>
-</main>
+</section>
+<a class="mbar" id="mbar" href="#bask" hidden><span id="mbt">0 ta · 0 so'm</span><span>Buyurtma</span></a>
 
 <style>
-.info{background:var(--ink);color:var(--bg)}
-.ig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
-.ig h3{font-size:26px;margin-bottom:8px;color:var(--sf)}
-.ig p{margin:0;opacity:.85}
-@media(max-width:780px){.ig{grid-template-columns:1fr}}
+.visit{background:var(--sun);color:#2b1d14}
+.visit h2{font-size:clamp(42px,6vw,80px);max-width:12ch}
+.visit .kick{color:#5d6f4f}
+.vg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:clamp(32px,4vw,56px);border-top:2px solid #2b1d14;padding-top:28px}
+.vg h3{font-family:"DM Sans",sans-serif;font-size:14px;letter-spacing:.14em;font-weight:700;margin-bottom:12px}
+.vg p{margin:0;font-size:19px;line-height:1.5}
+.vg .hr{display:grid;grid-template-columns:auto auto;justify-content:start;gap:2px 18px}
+.vt{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:end}
+.vt>p{font-family:Fraunces,serif;font-size:24px;font-style:italic;margin:0;max-width:22ch}
+@media(max-width:760px){.vg{grid-template-columns:1fr}}
 </style>
-<section class="info band" id="info">
-  <div class="in ig">
-    <div><h3>Manzil</h3><p>Chirchiq sh., Amir Temur ko'chasi, 12-uy. Mo'ljal: markaziy bozor yonida.</p></div>
-    <div><h3>Ish vaqti</h3><p>Har kuni 08:00 dan 23:00 gacha. Osh 11:00 dan, tugaguncha.</p></div>
-    <div><h3>Aloqa</h3><p>Telefon va Telegram shu yerda turadi. Namuna saytda haqiqiy raqam yo'q.</p></div>
+<section class="band visit" id="manzil">
+  <div class="in">
+    <div class="vt"><div><p class="kick">YANGI SEVIMLI BURCHAGINGIZ</p><h2>Biroz ko'proq qoling.</h2></div><p>Avval qahva. Qolgani kutib turadi.</p></div>
+    <div class="vg">
+      <div><h3>MANZIL</h3><p>Chirchiq sh., Amir Temur ko'chasi<br>Mo'ljal: markaziy bozor yonida</p></div>
+      <div><h3>ISH VAQTI</h3><p class="hr"><span>Du–Ju</span><span class="n">07:00–21:00</span><span>Sha–Ya</span><span class="n">08:00–22:00</span></p></div>
+      <div><h3>SALOM YO'LLANG</h3><p>Telefon va Telegram shu yerda turadi.<br>Namuna saytda haqiqiy raqam yo'q.</p></div>
+    </div>
   </div>
 </section>
-<footer class="band" style="padding-block:20px;font-size:14px;color:var(--mute)"><div class="in">© Lola kafe (namuna) · Sayt: <a href="../../" style="color:inherit">NEURALsayts</a></div></footer>
+
+<style>
+.ft{background:var(--ink);color:var(--bg);padding-block:48px 28px}
+.ft .in{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px}
+.ft .big{font-family:Fraunces,serif;font-size:clamp(48px,8vw,104px);font-weight:700;letter-spacing:-.04em;line-height:.9}
+.ft nav{display:flex;flex-wrap:wrap;gap:8px 24px;align-content:start;justify-content:flex-end}
+.ft nav a{text-decoration:none;opacity:.85}
+.ft .bot{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;border-top:1px solid rgba(255,255,255,.18);padding-top:20px;font-size:14px;opacity:.75}
+@media(max-width:640px){.ft .in{grid-template-columns:1fr}.ft nav{justify-content:flex-start}}
+</style>
+<footer class="ft band">
+  <div class="in">
+    <div><div class="big">kun nuri</div><p style="opacity:.8;margin:14px 0 0">Har kuningizdagi kichik tanaffus.</p></div>
+    <nav><a href="#menyu">Menyu</a><a href="#hikoya">Biz haqimizda</a><a href="#manzil">Manzil</a><a href="#">Instagram ↗</a></nav>
+    <div class="bot"><span>© 2026 Kun nuri kafe (namuna) · Qahva. Suhbat. Kichik lahzalar.</span><span>Sayt: <a href="../../">NEURALsayts</a></span></div>
+  </div>
+</footer>
 
 <script>
 {
+const $=s=>document.querySelector(s);
+const fmt=v=>v.toLocaleString("ru-RU").replace(/,/g," ")+" so'm";
 const M=[
- {c:"Milliy taomlar",i:[["Choyxona oshi","Qo'y go'shti, devzira guruch, bedana tuxumi",38000],["Lag'mon","Qo'lda cho'zilgan, qovurilgan",32000],["Manti (5 dona)","Qo'y go'shti va piyoz",30000],["Mastava","Guruchli sho'rva",24000]]},
- {c:"Kabob",i:[["Jaz kabob","Qo'y go'shti, 1 six",22000],["Lula kabob","Qiyma, 1 six",18000],["Tovuq qanoti","4 dona, sous bilan",26000]]},
- {c:"Salatlar",i:[["Achchiq-chuchuk","Pomidor, piyoz, rayhon",12000],["Olivye","Klassik",18000]]},
- {c:"Non va ichimlik",i:[["Tandir non","Issiq, kunjutli",5000],["Ko'k choy (choynak)","",6000],["Kompot (1 l)","Uy kompoti",14000]]}
+ {c:"Qahva",i:[["Flat uayt","Quyuq espresso, ipakdek sut",28000],["Kapuchino","Ko'pikli, darchin bilan",26000],["Latte","Yumshoq va sutli",28000],["Espresso","Qisqa va kuchli",18000],["Raf qahva","Vanil va qaymoq",32000]]},
+ {c:"Choy va boshqa",i:[["Ko'k choy (choynak)","Uyimizcha damlangan",15000],["Limonli choy","Zanjabil va asal bilan",22000],["Matcha latte","Yashil choy kukuni, sut",34000],["Kakao","Qalin, zefir bilan",26000]]},
+ {c:"Nonushta",i:[["Avokadoli tost","Javdar non, limon, kunjut",48000],["Shakshuka","Pomidorli tuxum, issiq non",42000],["Sirniki","Smetana va murabbo bilan",36000],["Bo'tqa","Sutli suli, meva bilan",28000]]},
+ {c:"Pishiriqlar",i:[["Sariyog'li kruassan","Qatlam-qatlam, oltin rang",22000],["Bodomli kruassan","Bodom kremi bilan",30000],["Darchinli bulochka","Iliq va xushbo'y",24000],["Cheesecake","Klassik, mevali sous",38000]]}
 ];
-const $=s=>document.querySelector(s),fmt=v=>v.toLocaleString("ru-RU").replace(/,/g," ")+" so'm";
-let cat=0;const B={};
 const all=M.flatMap(g=>g.i);
+const phr=["Shoshilmaydigan tonglar","Puxta damlangan qahva","Oshxonadan yangi","Har doim iliq kutib olish"];
+$("#rib").innerHTML=[...phr,...phr,...phr,...phr].map(p=>`<span>${p}</span>`).join("");
+const art={
+ fw:`<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><rect width="400" height="500" fill="#ffd84d"/><path d="M0 0 L140 0 L60 500 L0 500Z" fill="#fff" opacity=".18"/><ellipse cx="200" cy="330" rx="150" ry="40" fill="#2b1d14" opacity=".12"/><ellipse cx="200" cy="310" rx="140" ry="36" fill="#fff"/><path d="M100 200 Q102 310 200 316 Q298 310 300 200Z" fill="#f4efe7"/><path d="M300 222 q50 -4 46 38 q-2 36 -56 34" fill="none" stroke="#f4efe7" stroke-width="14"/><ellipse cx="200" cy="200" rx="100" ry="28" fill="#fff"/><ellipse cx="200" cy="203" rx="90" ry="23" fill="#c48a55"/><path d="M200 222 C172 210 162 192 180 186 C192 183 198 192 200 197 C202 192 208 183 220 186 C238 192 228 210 200 222Z" fill="#fbf1e2"/></svg>`,
+ av:`<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><rect width="400" height="500" fill="#7c9a6d"/><ellipse cx="200" cy="300" rx="170" ry="60" fill="#2b1d14" opacity=".15"/><ellipse cx="200" cy="280" rx="170" ry="58" fill="#f4efe7"/><path d="M90 250 Q86 190 150 186 L280 184 Q330 186 320 250 Q316 290 200 296 Q94 292 90 250Z" fill="#c98b4a"/><path d="M104 246 Q102 202 152 200 L276 198 Q312 200 306 246 Q300 274 200 280 Q108 276 104 246Z" fill="#9cc56a"/>${[0,1,2,3,4,5,6,7].map(i=>`<circle cx="${130+i*22}" cy="${226+(i%2)*18}" r="${8+(i%3)*2}" fill="#6f9a3c"/>`).join("")}${[0,1,2,3,4,5].map(i=>`<circle cx="${140+i*28}" cy="${238-(i%2)*14}" r="3" fill="#2b1d14"/>`).join("")}<circle cx="300" cy="300" r="22" fill="#ffe46b"/><path d="M290 296 l20 8" stroke="#fff" stroke-width="3"/></svg>`,
+ cr:`<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><rect width="400" height="500" fill="#f6efe2"/><path d="M260 0 L400 0 L400 500 L330 500Z" fill="#ffd84d" opacity=".5"/><ellipse cx="200" cy="320" rx="160" ry="44" fill="#2b1d14" opacity=".12"/><ellipse cx="200" cy="300" rx="160" ry="44" fill="#fff"/><g transform="translate(200 262)"><path d="M-130 16 Q-90 -70 0 -80 Q90 -70 130 16 Q90 -8 0 -6 Q-90 -8 -130 16Z" fill="#e39a45"/><path d="M-110 6 Q-80 -50 0 -58 Q80 -50 110 6" fill="none" stroke="#ffd18a" stroke-width="6" stroke-linecap="round" opacity=".7"/><g fill="none" stroke="#9a5420" stroke-width="4" stroke-linecap="round" opacity=".6"><path d="M-70 -46 q12 26 6 50"/><path d="M-24 -70 q10 36 8 66"/><path d="M24 -70 q-10 36 -8 66"/><path d="M70 -46 q-12 26 -6 50"/></g></g></svg>`
+};
+const F=[["fw","Har kungi flat uayt",28000,"Ipakdek sut, quyuq espresso. Kichik bir odat."],["av","Avokadoli tost",48000,"Ezilgan avokado, limon va biroz qarsildoq."],["cr","Sariyog'li kruassan",22000,"Oltin rang, qatlam-qatlam, shoshilmay yeyishga arziydi."]];
+$("#fav").innerHTML=F.map(([k,t,p,d])=>`<article class="fc"><div class="ph">${art[k]}<b class="n">${fmt(p)}</b></div><h3>${t}</h3><p>${d}</p></article>`).join("");
+let cat=0,mode="Olib ketaman";const B={};
 const draw=()=>{
  $("#tabs").innerHTML=M.map((g,i)=>`<button aria-pressed="${i==cat}" data-c="${i}">${g.c}</button>`).join("");
- $("#list").innerHTML=M[cat].i.map(([n,d,p])=>`<div class="it"><h3>${n}</h3>${d?`<p>${d}</p>`:"<p></p>"}<span class="pr n">${fmt(p)}</span>${B[n]?`<div class="q"><button data-m="${n}" aria-label="Kamaytirish">−</button><span>${B[n]}</span><button data-p="${n}" aria-label="Ko'paytirish">+</button></div>`:`<button class="add" data-p="${n}" aria-label="${n} qo'shish">+</button>`}</div>`).join("");
- const items=Object.entries(B).filter(([,q])=>q);let tot=0;
- $("#bl").innerHTML=items.length?items.map(([n,q])=>{const p=all.find(x=>x[0]==n)[2]*q;tot+=p;return`<div><span>${q} × ${n}</span><span class="n">${fmt(p)}</span></div>`}).join(""):'<p class="empty">Hali hech narsa tanlanmadi.</p>';
+ $("#list").innerHTML=M[cat].i.map(([n,d,p])=>`<div class="it"><h3>${n}</h3><p>${d}</p><span class="pr n">${fmt(p)}</span>${B[n]?`<div class="q"><button data-m="${n}" aria-label="Kamaytirish">−</button><span>${B[n]}</span><button data-p="${n}" aria-label="Ko'paytirish">+</button></div>`:`<button class="add" data-p="${n}" aria-label="${n} qo'shish">+</button>`}</div>`).join("");
+ const items=Object.entries(B).filter(([,q])=>q);let tot=0,cnt=0;
+ $("#bl").innerHTML=items.length?items.map(([n,q])=>{const p=all.find(x=>x[0]==n)[2]*q;tot+=p;cnt+=q;return`<div><span>${q} × ${n}</span><span class="n">${fmt(p)}</span></div>`}).join(""):'<p class="muted">Hali hech narsa tanlanmadi. Menyudan + ni bosing.</p>';
  $("#tot").textContent=fmt(tot);
- const txt="Assalomu alaykum! Buyurtma:\n"+items.map(([n,q])=>`${q} × ${n}`).join("\n")+`\nJami: ${fmt(tot)}\nManzil: ${$("#adr").value||"—"}`;
- const s=$("#send");s.href="https://t.me/share/url?url="+encodeURIComponent("Lola kafe")+"&text="+encodeURIComponent(txt);s.setAttribute("aria-disabled",!items.length)};
+ document.querySelectorAll("#mode button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m==mode));
+ const txt="Assalomu alaykum! Buyurtma:\n"+items.map(([n,q])=>`${q} × ${n}`).join("\n")+`\nJami: ${fmt(tot)}\n${mode}\nIzoh: ${$("#adr").value||"—"}`;
+ const s=$("#send");s.href="https://t.me/share/url?url="+encodeURIComponent("Kun nuri kafe")+"&text="+encodeURIComponent(txt);s.setAttribute("aria-disabled",!items.length);
+ $("#mbar").hidden=!items.length;$("#mbt").textContent=`${cnt} ta · ${fmt(tot)}`};
 $("#tabs").onclick=e=>{const b=e.target.closest("button");if(b){cat=+b.dataset.c;draw()}};
 $("#list").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.p)B[b.dataset.p]=(B[b.dataset.p]||0)+1;if(b.dataset.m)B[b.dataset.m]--;draw()};
+$("#mode").onclick=e=>{const b=e.target.closest("button");if(b){mode=b.dataset.m;$("#adr").placeholder=mode=="Olib ketaman"?"Ismingiz va izoh":"Manzil, ism va telefon";draw()}};
 $("#adr").oninput=draw;
-// rice and non dots
-let s=7;const R=()=>(s=s*16807%2147483647)/2147483647;
-document.getElementById("rice").innerHTML=Array.from({length:70},()=>{const x=110+R()*280,y=250+R()*40-(Math.abs(x-250)<120?R()*60:0);return`<ellipse cx="${x}" cy="${y}" rx="5" ry="2" fill="#fff3c8" transform="rotate(${R()*180} ${x} ${y})"/>`}).join("")+Array.from({length:18},()=>`<rect x="${130+R()*240}" y="${250+R()*30}" width="10" height="3" rx="1.5" fill="#f07a1a"/>`).join("");
-document.getElementById("dots").innerHTML=Array.from({length:14},(_,i)=>`<circle cx="${455+26*Math.cos(i/14*6.28)}" cy="${120+26*Math.sin(i/14*6.28)}" r="2.5" fill="#9a5a1e"/>`).join("")+`<circle cx="455" cy="120" r="3" fill="#9a5a1e"/>`;
+const now=new Date(Date.now()+5*36e5),d=now.getUTCDay(),h=now.getUTCHours()+now.getUTCMinutes()/60,we=d==0||d==6,o=we?8:7,c=we?22:21,isO=h>=o&&h<c;
+const op=$("#open");op.classList.toggle("no",!isO);op.querySelector("span").textContent=isO?`Hozir ochiq · ${c}:00 gacha`:`Yopiq · ${o}:00 da ochiladi`;
 draw();
 }
 </script>
