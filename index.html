@@ -123,7 +123,7 @@ a{color:inherit}
 <section class="band sec" id="ishlar">
   <div class="in">
     <h2>Tayyor ishlarim</h2>
-    <p class="lead">Ikkala sayt ham telefon va kompyuterda ishlaydi, internet sekin bo'lsa ham tez ochiladi. Shunga o'xshashini sizning biznesingiz uchun, sizning logotipingiz va ranglaringiz bilan qilaman.</p>
+    <p class="lead">Hamma saytlar telefon va kompyuterda ishlaydi, internet sekin bo'lsa ham tez ochiladi. Shunga o'xshashini sizning biznesingiz uchun, sizning logotipingiz va ranglaringiz bilan qilaman.</p>
     <div class="works" id="works"></div>
   </div>
 </section>
@@ -222,13 +222,14 @@ const $=s=>document.querySelector(s);
 document.getElementById("bars").innerHTML=Array.from({length:24},(_,i)=>{const h=120,int=h*(.8-i*.03),x=204+i*10.4;return`<rect x="${x}" y="${310-h}" width="7.5" height="${h-int}" fill="#0b4f8a"/><rect x="${x}" y="${310-int}" width="7.5" height="${int}" fill="#c1121f"/>`}).join("");
 
 const W=[
+ {t:"MINEDESIGN",d:"Arxitektura va interyer studiyasi sayti: interaktiv 3D uy, loyihalar portfoliosi va o'quv blogi. Bir necha tilda ishlaydi.",li:["Brauzerda aylantiriladigan 3D model","Oldin va keyin taqqoslash","Telefonga ilova kabi o'rnatiladi"],tags:["Arxitektor","Dizayn studiya","Quruvchi"],url:"ishlar/minedesign/",pv:"img",img:"ishlar/minedesign/images/hero.jpg"},
+ {t:"ASL TEXNO: kassa va ombor",d:"Do'kon uchun kassa, ombor va hisobot tizimi. Sotuv, chegirma, cheklar va qoldiqlar bitta joyda.",li:["Shtrix-kodni kamera bilan skanerlash","Bir nechta chekni kechiktirish","Kirish paroli va hisobotlar"],tags:["Do'kon","Market","Ulgurji savdo"],url:"https://dovudakramjonov4-cyber.github.io/Asl_tesno/",pv:"asl"},
+ {t:"Avtosalon sayti",d:"Modellar katalogi, rang tanlash, kreditga oylik to'lov hisobi va menejerga ariza yuborish.",li:["Mashina rangi bosganda o'zgaradi","Kredit kalkulyatori ichida","Ariza Telegramga boradi"],tags:["Avtosalon","Lizing"],url:"ishlar/avtosalon/",pv:"avto"},
+ {t:"Kafe sayti",d:"Menyu bo'limlari, narxlar, savatcha va Telegram orqali buyurtma. Manzil va ish vaqti bilan.",li:["Taomni bosib savatchaga qo'shish","Buyurtma tayyor matn bo'lib ketadi","Telefonda qulay"],tags:["Kafe","Restoran","Fast food"],url:"ishlar/kafe/",pv:"kafe"},
  {t:"Namoz vaqtlari",d:"14 hudud uchun besh vaqt namoz, keyingi namozgacha qolgan vaqt, Ramazon taqvimi va qibla kompasi.",li:["Internetsiz hisoblaydi","Oylik jadval va hijriy sana","Hudud eslab qolinadi"],tags:["Masjid","Halol do'kon","Ziyorat firmasi"],url:"namoz/",pv:"namoz"},
- {t:"Kredit va ipoteka kalkulyatori",d:"Oylik to'lov, ortiqcha to'lov, annuitet va differensial taqqoslash, muddatidan oldin to'lash hisobi.",li:["Jonli grafik","Oyma-oy to'lov jadvali","Bank shartlarini qo'yish mumkin"],tags:["Avtosalon","Quruvchi","Lizing"],url:"kredit/",pv:"kredit"}
+ {t:"Kredit va ipoteka kalkulyatori",d:"Oylik to'lov, ortiqcha to'lov, annuitet va differensial taqqoslash, muddatidan oldin to'lash hisobi.",li:["Jonli grafik","Oyma-oy to'lov jadvali","Bank shartlarini qo'yish mumkin"],tags:["Quruvchi","Bank","Lizing"],url:"kredit/",pv:"kredit"}
 ];
-const pv=k=>k=="namoz"
- ?`<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="#0f2557"/><rect width="320" height="34" fill="#1f4fa3"/><text x="16" y="22" font-family="Onest" font-weight="800" font-size="13" fill="#fff">Namoz vaqtlari</text><path d="M20 128Q160 20 300 128" fill="none" stroke="#5b8cf0" stroke-width="3"/><line x1="12" x2="308" y1="128" y2="128" stroke="#a9b7d8"/>${[40,120,160,215,280].map((x,i)=>`<circle cx="${x}" cy="${128-Math.sin((x-20)/280*Math.PI)*80}" r="5" fill="${i==2?"#f2a516":"#0f2557"}" stroke="#5b8cf0" stroke-width="2"/>`).join("")}${["06:06","12:15","15:13","16:55","18:16"].map((t,i)=>`<text x="${30+i*60}" y="160" font-family="Onest" font-weight="700" font-size="13" fill="#eef3ff">${t}</text>`).join("")}</svg>`
- :`<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="#fff"/><text x="16" y="28" font-family="Onest" font-weight="800" font-size="14" fill="#10131a">6 160 562 so'm / oy</text>${Array.from({length:30},(_,i)=>{const h=110,int=h*(.82-i*.025),x=16+i*9.6;return`<rect x="${x}" y="${170-h}" width="7" height="${h-int}" fill="#0b4f8a"/><rect x="${x}" y="${170-int}" width="7" height="${int}" fill="#c1121f"/>`}).join("")}</svg>`;
-$("#works").innerHTML=W.map(w=>`<article class="work"><div class="pv">${pv(w.pv)}</div><div class="tx"><h3>${w.t}</h3><p style="margin:0">${w.d}</p><ul>${w.li.map(x=>`<li>${x}</li>`).join("")}</ul><div class="tags">${w.tags.map(x=>`<span>${x} uchun</span>`).join("")}</div><a class="lk" href="${w.url}">Saytni ochish →</a></div></article>`).join("");
+$("#works").innerHTML=W.map(w=>`<article class="work"><div class="pv">${pv(w)}</div><div class="tx"><h3>${w.t}</h3><p style="margin:0">${w.d}</p><ul>${w.li.map(x=>`<li>${x}</li>`).join("")}</ul><div class="tags">${w.tags.map(x=>`<span>${x} uchun</span>`).join("")}</div><a class="lk" href="${w.url}">Saytni ochish →</a></div></article>`).join("");
 
 const S=[
  {t:"Vizitka sayt",p:"500 ming",d:"Kichik biznes uchun bir sahifa",li:["Xizmatlar va narxlar","Manzil va ish vaqti","Telegram va qo'ng'iroq tugmasi","Telefonga moslashgan"]},

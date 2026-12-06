@@ -1,0 +1,2241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MINEDESIGN | Architecture Studio</title>
+<meta name="description" content="MINEDESIGN — architecture, interior design and 3D visualization. Explore the interactive 3D Umbrella House, the portfolio and the learning blog. Build · Design · Create.">
+<meta name="theme-color" content="#0e151b">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://dovudakramjonov4-cyber.github.io/minedesigm-site/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MINEDESIGN">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MINEDESIGN">
+<meta property="og:title" content="MINEDESIGN | Architecture Studio">
+<meta property="og:description" content="3D architecture, the interactive Umbrella House and a learning blog. Build · Design · Create.">
+<meta property="og:url" content="https://dovudakramjonov4-cyber.github.io/minedesigm-site/">
+<meta property="og:image" content="https://dovudakramjonov4-cyber.github.io/minedesigm-site/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MINEDESIGN | Architecture Studio">
+<meta name="twitter:description" content="3D architecture, the interactive Umbrella House and a learning blog.">
+<meta name="twitter:image" content="https://dovudakramjonov4-cyber.github.io/minedesigm-site/og-image.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"WebSite","name":"MINEDESIGN","url":"https://dovudakramjonov4-cyber.github.io/minedesigm-site/","inLanguage":["uz","ru","en"],"description":"3D architecture, the interactive Umbrella House and a learning blog."},
+ {"@type":"Organization","name":"MINEDESIGN","url":"https://dovudakramjonov4-cyber.github.io/minedesigm-site/","logo":"https://dovudakramjonov4-cyber.github.io/minedesigm-site/icons/icon-512.png","email":"dovudakramjonov4@gmail.com","telephone":"+998917246627","slogan":"Build · Design · Create"},
+ {"@type":"CreativeWork","name":"Umbrella House","url":"https://dovudakramjonov4-cyber.github.io/minedesigm-site/#house","image":"https://dovudakramjonov4-cyber.github.io/minedesigm-site/og-image.jpg","about":"A house concept with a roof that opens like an umbrella over a round glass pavilion."}
+]}
+</script>
+<link rel="preload" as="image" href="images/hero.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+
+<style>
+:root {
+  --bg: #0e151b;
+  --bg-2: #141e26;
+  --bg-3: #1b2731;
+  --line: #2a3742;
+  --line-soft: #22303a;
+  --text: #eef0f1;
+  --muted: #9aa6ae;
+  --gold: #d6b46a;
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body { font-family: var(--sans); background: var(--bg); color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+button { font-family: inherit; }
+.wrap { width: min(1200px, 88%); margin: 0 auto; }
+
+/* ---------- HEADER ---------- */
+header { position: fixed; inset: 0 0 auto 0; z-index: 100; transition: background .3s, border-color .3s; border-bottom: 1px solid transparent; }
+header.scrolled { background: rgba(14,21,27,.88); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom-color: var(--line-soft); }
+.nav-inner { display: flex; justify-content: space-between; align-items: center; height: 78px; gap: 20px; }
+.logo { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 15px; letter-spacing: 4px; text-decoration: none; }
+.logo-mark { width: 30px; height: 30px; border: 1.5px solid var(--gold); display: grid; place-items: center; font-family: var(--serif); font-size: 18px; color: var(--gold); letter-spacing: 0; }
+.nav-right { display: flex; align-items: center; gap: 28px; }
+nav { display: flex; gap: 30px; }
+nav a { text-decoration: none; font-size: 12px; letter-spacing: 2px; color: var(--muted); position: relative; padding: 6px 0; transition: color .25s; white-space: nowrap; }
+nav a::after { content: ""; position: absolute; left: 0; bottom: 0; width: 0; height: 1px; background: var(--gold); transition: width .3s; }
+nav a:hover, nav a.active { color: var(--text); }
+nav a:hover::after, nav a.active::after { width: 100%; }
+.lang { display: flex; border: 1px solid var(--line); }
+.lang button { background: none; border: none; color: var(--muted); font-weight: 700; font-size: 11px; letter-spacing: 1.5px; padding: 7px 9px; cursor: pointer; transition: color .2s, background .2s; }
+.lang button:hover { color: var(--text); }
+.lang button.on { color: var(--bg); background: var(--gold); }
+.menu-btn { display: none; background: none; border: none; cursor: pointer; width: 36px; height: 36px; position: relative; }
+.menu-btn span { position: absolute; left: 6px; right: 6px; height: 1.5px; background: var(--text); transition: transform .3s, opacity .3s; }
+.menu-btn span:nth-child(1) { top: 12px; } .menu-btn span:nth-child(2) { top: 18px; } .menu-btn span:nth-child(3) { top: 24px; }
+.menu-open .menu-btn span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.menu-open .menu-btn span:nth-child(2) { opacity: 0; }
+.menu-open .menu-btn span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+/* ---------- BUTTONS ---------- */
+.button { display: inline-flex; align-items: center; gap: 12px; padding: 16px 28px; background: var(--gold); color: var(--bg); text-decoration: none; border: 1px solid var(--gold); cursor: pointer; font: 700 12px/1 var(--sans); letter-spacing: 2px; transition: background .25s, color .25s; }
+.button:hover { background: transparent; color: var(--gold); }
+.button .arrow { transition: transform .25s; }
+.button:hover .arrow { transform: translateX(4px); }
+.button.ghost { background: transparent; color: var(--text); border-color: var(--line); }
+.button.ghost:hover { border-color: var(--gold); color: var(--gold); }
+.button:disabled { opacity: .6; cursor: wait; }
+
+/* ---------- SKETCH (SVG drawing) ---------- */
+.sk { width: 100%; height: auto; display: block; overflow: visible; }
+.sk path, .sk circle { fill: none; stroke: var(--gold); stroke-width: .055; stroke-linecap: round; stroke-linejoin: round; }
+.sk .thin { stroke: #5b6a75; stroke-width: .03; }
+.sk .water { stroke: #5f8aa0; }
+.sk .rain { stroke: #4a5f6c; stroke-width: .025; }
+.sk circle.drip { fill: var(--gold); stroke: none; }
+.sk text { fill: var(--muted); font: 600 .34px var(--sans); letter-spacing: .06px; }
+.sk.anim .draw { stroke-dasharray: 1 1; stroke-dashoffset: 1; animation: draw 2.4s ease forwards; }
+.sk.anim .d2 { animation-delay: .4s; } .sk.anim .d3 { animation-delay: .9s; } .sk.anim .d4 { animation-delay: 1.4s; }
+.sk.anim .rain, .sk.anim .drip, .sk.anim text { opacity: 0; animation: fade 1.2s ease 2.2s forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes fade { to { opacity: 1; } }
+
+/* ---------- HERO ---------- */
+.hero { position: relative; min-height: 100vh; display: flex; align-items: center; overflow: hidden; padding: 120px 0 80px;
+  background: radial-gradient(ellipse at 75% 40%, rgba(214,180,106,.08), transparent 55%), linear-gradient(160deg, #15212a 0%, var(--bg) 60%); }
+.hero::before { content: ""; position: absolute; inset: 0;
+  background-image: linear-gradient(var(--line-soft) 1px, transparent 1px), linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
+  background-size: 64px 64px; opacity: .55;
+  mask-image: radial-gradient(ellipse at 70% 50%, #000 10%, transparent 70%);
+  -webkit-mask-image: radial-gradient(ellipse at 70% 50%, #000 10%, transparent 70%); }
+.hero-grid { position: relative; display: grid; grid-template-columns: 1fr 1.1fr; gap: 50px; align-items: center; }
+.eyebrow { display: inline-flex; align-items: center; gap: 14px; color: var(--gold); font-size: 12px; font-weight: 600; letter-spacing: 5px; }
+.eyebrow::before { content: ""; width: 40px; height: 1px; background: var(--gold); }
+.hero h1 { font-family: var(--serif); font-weight: 300; font-size: clamp(50px, 7.4vw, 108px); line-height: .98; letter-spacing: 1px; margin: 26px 0 28px; }
+.hero h1 em, .section-title em, .contact h2 em { font-style: italic; color: var(--gold); }
+.hero .intro { color: var(--muted); max-width: 480px; font-size: 17px; line-height: 1.8; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 40px; }
+.blueprint { width: 100%; max-width: 640px; justify-self: end; }
+.scroll-hint { position: absolute; left: 50%; bottom: 32px; transform: translateX(-50%); font-size: 10px; letter-spacing: 3px; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.scroll-hint::after { content: ""; width: 1px; height: 40px; background: linear-gradient(var(--gold), transparent); animation: pulse 2s ease-in-out infinite; }
+@keyframes pulse { 0%,100% { opacity: .3; } 50% { opacity: 1; } }
+
+/* ---------- SECTIONS ---------- */
+section { padding: 130px 0; position: relative; }
+.alt { background: var(--bg-2); }
+.section-head { margin-bottom: 60px; }
+.section-num { font-size: 12px; letter-spacing: 4px; color: var(--gold); margin-bottom: 18px; display: block; }
+.section-title { font-family: var(--serif); font-weight: 300; font-size: clamp(38px, 5vw, 64px); line-height: 1.05; }
+.lead { color: var(--muted); max-width: 640px; font-size: 17px; line-height: 1.85; margin-top: 22px; }
+
+/* ABOUT */
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+.about-block + .about-block { margin-top: 44px; }
+.about-block h3 { font-size: 12px; letter-spacing: 3px; color: var(--gold); margin-bottom: 14px; font-weight: 600; }
+.about-block p { color: var(--muted); line-height: 1.9; }
+.quote { border-left: 1px solid var(--gold); padding: 8px 0 8px 32px; font-family: var(--serif); font-style: italic; font-size: clamp(24px, 2.6vw, 32px); line-height: 1.4; }
+.quote .q-by { display: block; margin-top: 22px; font-family: var(--sans); font-style: normal; font-size: 11px; letter-spacing: 4px; color: var(--gold); }
+.services { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); margin-top: 100px; }
+.service { padding: 40px 30px 40px 0; border-right: 1px solid var(--line); }
+.service + .service { padding-left: 30px; }
+.service:last-child { border-right: none; }
+.service .num { font-family: var(--serif); font-size: 42px; color: var(--gold); font-weight: 300; line-height: 1; }
+.service h4 { font-size: 13px; letter-spacing: 2px; margin: 22px 0 12px; font-weight: 700; }
+.service p { color: var(--muted); font-size: 14px; line-height: 1.7; }
+
+/* UMBRELLA HOUSE 3D */
+.stage-wrap { position: relative; border: 1px solid var(--line); background: #0b1116; overflow: hidden; }
+.stage { width: 100%; aspect-ratio: 16 / 9; max-height: 80vh; min-height: 380px; position: relative; cursor: grab; touch-action: pan-y; }
+.stage:active { cursor: grabbing; }
+.stage canvas { display: block; }
+.stage-loading { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: 12px; letter-spacing: 3px; text-align: center; padding: 20px; pointer-events: none; }
+.stage-hint { position: absolute; top: 18px; left: 20px; font-size: 11px; letter-spacing: 2px; color: rgba(238,240,241,.8); display: flex; gap: 10px; align-items: center; pointer-events: none; text-shadow: 0 1px 6px rgba(0,0,0,.6); }
+.stage-hint svg { width: 18px; height: 18px; stroke: var(--gold); fill: none; stroke-width: 1.6; }
+.stage-ui { position: absolute; left: 20px; right: 20px; bottom: 20px; display: flex; justify-content: space-between; align-items: end; gap: 12px; pointer-events: none; }
+.stage-ui > * { pointer-events: auto; }
+.toggles { display: flex; gap: 8px; flex-wrap: wrap; }
+.tgl, .zoom button { background: rgba(14,21,27,.78); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid var(--line); color: var(--text); font: 700 11px var(--sans); letter-spacing: 2px; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+.tgl { padding: 11px 15px; display: inline-flex; gap: 9px; align-items: center; }
+.tgl svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; }
+.tgl:hover, .zoom button:hover { border-color: var(--gold); }
+.tgl.on { color: var(--bg); background: var(--gold); border-color: var(--gold); }
+.zoom { display: flex; flex-direction: column; gap: 6px; }
+.zoom button { width: 42px; height: 42px; font-size: 18px; letter-spacing: 0; }
+.stage-wrap.failed .stage-ui, .stage-wrap.failed .stage-hint { display: none; }
+.house-feats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 60px; }
+.house-feat h4 { font-size: 12px; letter-spacing: 3px; color: var(--gold); margin-bottom: 12px; }
+.house-feat p { color: var(--muted); line-height: 1.8; font-size: 15px; }
+.specs { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 60px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.spec { padding: 26px 0; }
+.spec + .spec { border-left: 1px solid var(--line); padding-left: 28px; }
+.spec span { display: block; font-size: 11px; letter-spacing: 3px; color: var(--muted); }
+.spec strong { display: block; font-family: var(--serif); font-weight: 400; font-size: 30px; margin-top: 6px; }
+
+/* PROCESS */
+.process { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 34px; }
+.process-line { position: absolute; top: 31px; left: 31px; right: 0; height: 1px; background: var(--line); }
+.process-line::after { content: ""; position: absolute; inset: 0; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform 2.6s ease; }
+.process.run .process-line::after { transform: scaleX(1); }
+.step { position: relative; opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+.process.run .step { opacity: 1; transform: none; }
+.process.run .step:nth-child(3) { transition-delay: .7s; }
+.process.run .step:nth-child(4) { transition-delay: 1.4s; }
+.process.run .step:nth-child(5) { transition-delay: 2.1s; }
+.step-icon { width: 62px; height: 62px; border: 1px solid var(--line); background: var(--bg); display: grid; place-items: center; position: relative; z-index: 1; transition: border-color .6s .3s; }
+.process.run .step-icon { border-color: var(--gold); }
+.step-icon svg { width: 28px; height: 28px; stroke: var(--gold); fill: none; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.step small { display: block; margin-top: 26px; font-size: 11px; letter-spacing: 3px; color: var(--muted); }
+.step h4 { font-family: var(--serif); font-weight: 400; font-size: 30px; margin: 4px 0 10px; }
+.step p { color: var(--muted); font-size: 15px; line-height: 1.75; }
+
+/* BEFORE / AFTER */
+.ba { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border: 1px solid var(--line); background: var(--bg-2); user-select: none; -webkit-user-select: none; --p: 50%; }
+.ba-after, .ba-before { position: absolute; inset: 0; }
+.ba-after img { width: 100%; height: 100%; object-fit: cover; }
+.ba-before { background: #0e151b; clip-path: inset(0 calc(100% - var(--p)) 0 0);
+  background-image: linear-gradient(var(--line-soft) 1px, transparent 1px), linear-gradient(90deg, var(--line-soft) 1px, transparent 1px); background-size: 40px 40px; }
+.ba-before .sk { width: 100%; height: 100%; }
+.ba .sk path, .ba .sk circle { stroke-width: .04; }
+.ba .sk .thin { stroke-width: .022; }
+.ba-handle { position: absolute; top: 0; bottom: 0; left: var(--p); width: 2px; background: var(--gold); transform: translateX(-1px); pointer-events: none; }
+.ba-handle::after { content: "⟷"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 50px; height: 50px; border-radius: 50%; background: var(--gold); color: var(--bg); display: grid; place-items: center; font-size: 20px; font-weight: 700; box-shadow: 0 6px 24px rgba(0,0,0,.4); }
+.ba input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
+.ba-label { position: absolute; top: 18px; font-size: 11px; letter-spacing: 3px; padding: 8px 12px; background: rgba(14,21,27,.75); pointer-events: none; font-weight: 700; }
+.ba-label.l { left: 18px; color: var(--gold); } .ba-label.r { right: 18px; }
+.ba-wait { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: 12px; letter-spacing: 3px; text-align: center; padding: 20px; }
+
+/* PROJECTS / GALLERY */
+.projects-head { display: flex; justify-content: space-between; align-items: end; gap: 30px; flex-wrap: wrap; }
+.filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 34px; }
+.filter { border: 1px solid var(--line); background: none; color: var(--muted); padding: 10px 16px; font-weight: 700; font-size: 11px; letter-spacing: 2px; cursor: pointer; transition: color .2s, border-color .2s; }
+.filter:hover { color: var(--text); }
+.filter.on { border-color: var(--gold); color: var(--gold); }
+.project-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 28px; }
+.project-card { background: var(--bg-3); border: 1px solid var(--line); overflow: hidden; display: flex; flex-direction: column; transition: transform .35s, border-color .35s, box-shadow .35s; animation: cardIn .5s ease both; }
+@keyframes cardIn { from { opacity: 0; transform: translateY(14px); } }
+.project-card:hover { transform: translateY(-6px); border-color: rgba(214,180,106,.5); box-shadow: 0 24px 50px -20px rgba(0,0,0,.6); }
+.project-media { aspect-ratio: 4 / 3; overflow: hidden; position: relative; }
+.project-media.zoomable { cursor: zoom-in; }
+.project-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+.project-card:hover .project-media img { transform: scale(1.05); }
+.project-media .view { position: absolute; right: 14px; top: 14px; width: 38px; height: 38px; display: grid; place-items: center; background: rgba(14,21,27,.75); color: var(--gold); font-size: 17px; opacity: 0; transform: translateY(-6px); transition: .3s; }
+.project-card:hover .view, .project-media:focus .view { opacity: 1; transform: none; }
+.placeholder { width: 100%; height: 100%; display: grid; place-items: center;
+  background: linear-gradient(var(--line-soft) 1px, transparent 1px) 0 0 / 28px 28px, linear-gradient(90deg, var(--line-soft) 1px, transparent 1px) 0 0 / 28px 28px, linear-gradient(135deg, #2a3843, #151f27);
+  color: var(--gold); font-family: var(--serif); font-size: 30px; letter-spacing: 4px; }
+.placeholder.rendering { font-family: var(--sans); font-size: 11px; letter-spacing: 3px; color: var(--muted); animation: pulse 1.6s ease-in-out infinite; }
+.project-info { padding: 24px 26px 26px; flex: 1; display: flex; flex-direction: column; }
+.project-tag { font-size: 11px; letter-spacing: 3px; color: var(--gold); }
+.project-info h3 { font-family: var(--serif); font-weight: 500; font-size: 28px; margin: 8px 0 10px; line-height: 1.15; }
+.project-info p { color: var(--muted); font-size: 15px; line-height: 1.7; }
+.like { align-self: flex-start; margin-top: 18px; background: none; border: 1px solid var(--line); color: var(--muted); padding: 7px 13px; font-weight: 700; font-size: 12px; display: inline-flex; gap: 8px; align-items: center; cursor: pointer; transition: .2s; }
+.like svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; }
+.like:hover { color: #e9897a; border-color: #e9897a; }
+.like.on { color: #e9897a; border-color: #e9897a; cursor: default; }
+.like.on svg { fill: currentColor; }
+.like.pop svg { animation: pop .4s ease; }
+@keyframes pop { 50% { transform: scale(1.4); } }
+.empty, .loading { color: var(--muted); font-size: 13px; letter-spacing: 2px; margin-top: 24px; }
+
+/* LIGHTBOX */
+.lb { position: fixed; inset: 0; z-index: 300; background: rgba(6,10,13,.95); display: none; align-items: center; justify-content: center; padding: 70px 90px; }
+.lb.open { display: flex; animation: fade .25s ease forwards; opacity: 0; }
+.lb figure { width: 100%; max-width: 1200px; text-align: center; }
+.lb img { max-height: 74vh; margin: 0 auto; object-fit: contain; box-shadow: 0 30px 80px rgba(0,0,0,.5); }
+.lb figcaption { margin-top: 22px; }
+.lb h3 { font-family: var(--serif); font-weight: 400; font-size: 30px; }
+.lb p { color: var(--muted); margin-top: 6px; }
+.lb-btn { position: absolute; width: 52px; height: 52px; border: 1px solid var(--line); background: rgba(14,21,27,.8); color: var(--text); font-size: 20px; cursor: pointer; transition: border-color .2s, color .2s; }
+.lb-btn:hover { border-color: var(--gold); color: var(--gold); }
+.lb-close { top: 18px; right: 18px; }
+.lb-prev { left: 20px; top: 50%; transform: translateY(-50%); }
+.lb-next { right: 20px; top: 50%; transform: translateY(-50%); }
+.lb-count { position: absolute; top: 34px; left: 24px; font-size: 12px; letter-spacing: 3px; color: var(--muted); }
+
+/* FORMS */
+.add-wrap { display: grid; grid-template-columns: 1fr 1.3fr; gap: 70px; margin-top: 120px; padding-top: 80px; border-top: 1px solid var(--line); }
+.form-grid { display: grid; gap: 20px; }
+.field label, .field .label { display: block; font-size: 11px; letter-spacing: 2px; color: var(--muted); margin-bottom: 8px; font-weight: 600; }
+input[type="text"], input[type="url"], textarea, select { width: 100%; padding: 15px 16px; background: var(--bg); border: 1px solid var(--line); color: var(--text); font: 15px var(--sans); transition: border-color .25s; border-radius: 0; }
+select { appearance: none; -webkit-appearance: none; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23d6b46a' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 16px center; }
+input:focus, textarea:focus, select:focus { outline: none; border-color: var(--gold); }
+textarea { min-height: 120px; resize: vertical; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.dropzone { display: flex; align-items: center; gap: 18px; padding: 18px; border: 1px dashed var(--line); cursor: pointer; transition: border-color .25s, background .25s; }
+.dropzone:hover, .dropzone.drag { border-color: var(--gold); background: rgba(214,180,106,.04); }
+.dropzone input { display: none; }
+.field label.dropzone { font-size: 14px; letter-spacing: 0; font-weight: 400; margin: 0; display: flex; color: inherit; }
+.drop-preview { width: 64px; height: 64px; flex-shrink: 0; background: var(--bg) center / cover no-repeat; border: 1px solid var(--line); display: grid; place-items: center; color: var(--gold); font-size: 22px; }
+.drop-text { font-size: 14px; color: var(--muted); }
+.drop-text strong { color: var(--text); font-weight: 600; word-break: break-all; }
+.or { text-align: center; font-size: 11px; letter-spacing: 3px; color: var(--muted); }
+.form-msg { font-size: 14px; min-height: 22px; }
+.form-msg.ok { color: var(--gold); }
+.form-msg.err { color: #e08b7a; }
+
+/* CONTACT */
+.contact { text-align: center; padding: 160px 0; overflow: hidden; }
+.contact .section-num { margin-bottom: 26px; }
+.contact h2 { font-family: var(--serif); font-weight: 300; font-size: clamp(46px, 7.5vw, 104px); line-height: 1; }
+.contact .lead { margin: 30px auto 0; }
+.contact-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; max-width: 760px; margin: 50px auto 0; }
+.contact-card { display: flex; flex-direction: column; gap: 10px; padding: 28px 24px; border: 1px solid var(--line); background: var(--bg); text-decoration: none; transition: border-color .3s, transform .3s, background .3s; }
+.contact-card:hover { border-color: var(--gold); transform: translateY(-4px); background: var(--bg-3); }
+.c-label { font-size: 11px; letter-spacing: 3px; color: var(--gold); font-weight: 600; }
+.c-value { font-size: clamp(16px, 1.7vw, 19px); font-weight: 500; letter-spacing: .3px; overflow-wrap: anywhere; }
+.msg-box { max-width: 760px; margin: 18px auto 0; text-align: left; padding: 34px; border: 1px solid var(--line); background: var(--bg); }
+.msg-box h3 { font-family: var(--serif); font-weight: 400; font-size: 30px; }
+.msg-box input, .msg-box textarea { background: var(--bg-2); }
+
+footer { border-top: 1px solid var(--line-soft); padding: 34px 0; background: #0a1015; }
+.foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; font-size: 11px; letter-spacing: 3px; color: var(--muted); }
+.foot a { text-decoration: none; }
+.foot a:hover { color: var(--gold); }
+.foot .gold { color: var(--gold); }
+
+/* REVEAL */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .9s ease, transform .9s ease; }
+.reveal.in { opacity: 1; transform: none; }
+
+/* RESPONSIVE */
+@media (max-width: 1080px) { nav { gap: 20px; } nav a { font-size: 11px; } .nav-right { gap: 18px; } }
+@media (max-width: 960px) {
+  .hero-grid, .about-grid, .add-wrap { grid-template-columns: 1fr; gap: 50px; }
+  .blueprint { justify-self: center; }
+  .services, .specs { grid-template-columns: 1fr 1fr; }
+  .service, .service + .service { padding: 34px 24px; border-bottom: 1px solid var(--line); }
+  .service:nth-child(2n) { border-right: none; }
+  .spec:nth-child(3) { border-left: none; padding-left: 0; }
+  .spec:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .house-feats { grid-template-columns: 1fr; gap: 30px; }
+  .process { grid-template-columns: 1fr; gap: 40px; }
+  .process-line { top: 0; bottom: 0; left: 31px; right: auto; width: 1px; height: auto; }
+  .process-line::after { transform: scaleY(0); transform-origin: top; }
+  .process.run .process-line::after { transform: scaleY(1); }
+  .step { display: grid; grid-template-columns: 62px 1fr; gap: 0 24px; }
+  .step small { margin-top: 4px; }
+}
+@media (max-width: 820px) {
+  .menu-btn { display: block; }
+  nav { position: fixed; inset: 78px 0 auto 0; flex-direction: column; gap: 0; background: rgba(14,21,27,.97); border-bottom: 1px solid var(--line); max-height: 0; overflow: hidden; transition: max-height .35s ease; }
+  nav a { padding: 18px 6%; border-top: 1px solid var(--line-soft); font-size: 12px; }
+  nav a::after { display: none; }
+  .menu-open nav { max-height: 400px; }
+  .menu-open header { background: rgba(14,21,27,.97); }
+}
+@media (max-width: 720px) {
+  section { padding: 90px 0; }
+  .services, .specs { grid-template-columns: 1fr; }
+  .service, .service + .service { border-right: none; padding: 30px 0; }
+  .spec, .spec + .spec { border-left: none; padding-left: 0; border-top: 1px solid var(--line); }
+  .spec:first-child { border-top: none; }
+  .project-grid { grid-template-columns: 1fr; }
+  .scroll-hint { display: none; }
+  .two, .contact-links { grid-template-columns: 1fr; }
+  .msg-box { padding: 24px 18px; }
+  .stage { aspect-ratio: 4 / 5; }
+  .tgl span { display: none; }
+  .ba { aspect-ratio: 4 / 3; }
+  .lb { padding: 70px 14px 100px; }
+  .lb-prev, .lb-next { top: auto; bottom: 22px; transform: none; }
+  .lb-prev { left: calc(50% - 62px); } .lb-next { right: calc(50% - 62px); }
+  .logo { font-size: 13px; letter-spacing: 3px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .sk.anim .draw { stroke-dashoffset: 0; }
+  .sk.anim .rain, .sk.anim .drip, .sk.anim text, .reveal, .step { opacity: 1; transform: none; }
+}
+
+/* ===================== GLASS THEME ===================== */
+:root { --glass-line: rgba(255,255,255,.14); --glass-blur: blur(18px) saturate(150%); --r: 18px; }
+body { background: #090d12; }
+body::before { content: ""; position: fixed; inset: -40px; z-index: -2; background: url(images/bg-blur.jpg) center / cover no-repeat; }
+body::after { content: ""; position: fixed; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(8,12,17,.62), rgba(8,12,17,.8)); }
+.alt { background: rgba(6,10,14,.35); }
+
+.glass, .project-card, .contact-card, .stage-wrap, .ba, .house-feat, .service, .tgl, .zoom button, .filter, .lb-btn, .g-nav button, .glass-btn, .lang {
+  background: linear-gradient(135deg, rgba(255,255,255,.11), rgba(255,255,255,.03));
+  border: 1px solid var(--glass-line);
+  backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: 0 24px 60px -24px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.14);
+}
+.glass, .project-card, .contact-card, .stage-wrap, .ba, .house-feat, .service { border-radius: var(--r); position: relative; overflow: hidden; }
+.house-feat { padding: 28px; }
+.glass::after, .project-card::after, .contact-card::after, .house-feat::after, .service::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 3;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, -30%), rgba(255,255,255,.13), transparent 45%);
+  opacity: 0; transition: opacity .35s;
+}
+.glass:hover::after, .project-card:hover::after, .contact-card:hover::after, .house-feat:hover::after, .service:hover::after { opacity: 1; }
+.tgl, .zoom button, .filter, .g-nav button, .lb-btn { border-radius: 12px; }
+.tgl.on, .filter.on { background: var(--gold); color: var(--bg); border-color: var(--gold); }
+.button { border-radius: 12px; }
+.glass-btn { color: var(--text); }
+.glass-btn:hover { border-color: var(--gold); color: var(--gold); background: rgba(255,255,255,.08); }
+input[type="text"], input[type="url"], textarea, select { background-color: rgba(0,0,0,.28) !important; border-color: rgba(255,255,255,.12); border-radius: 10px; }
+.dropzone { border-radius: 12px; border-color: rgba(255,255,255,.18); }
+.drop-preview { border-radius: 10px; background-color: rgba(0,0,0,.3); }
+
+/* header: floating glass bar */
+header { top: 14px; border: none !important; background: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+header .nav-inner { width: min(1240px, 94%); height: 64px; padding: 0 14px 0 22px; border-radius: 16px; transition: background .3s;
+  background: linear-gradient(135deg, rgba(255,255,255,.1), rgba(255,255,255,.03)); border: 1px solid var(--glass-line);
+  backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); box-shadow: 0 20px 50px -20px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.14); }
+header.scrolled .nav-inner { background: linear-gradient(135deg, rgba(14,21,27,.75), rgba(14,21,27,.55)); }
+.lang { border-radius: 10px; overflow: hidden; }
+
+/* hero with photo */
+.hero { background: #090d12; align-items: flex-end; padding-bottom: 110px; }
+.hero::before { display: none; }
+.hero-bg { position: absolute; inset: 0; background: url(images/hero.jpg) center / cover no-repeat; transform: scale(calc(1.04 + var(--hs, 0) * .12)); transform-origin: 60% 50%; will-change: transform; }
+.hero-bg::after { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(7,10,14,.88) 0%, rgba(7,10,14,.55) 38%, rgba(7,10,14,.05) 70%), linear-gradient(0deg, #090d12 0%, rgba(9,13,18,0) 30%); }
+.hero-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); align-items: end; }
+.hero-text { transform: translateY(calc(var(--hs, 0) * -60px)); opacity: calc(1 - var(--hs, 0) * 1.2); }
+.hero h1 { text-shadow: 0 10px 40px rgba(0,0,0,.4); }
+.hero .intro { color: #d3d9dd; }
+.hero-card { display: block; text-decoration: none; padding: 20px 22px 18px; justify-self: end; width: 100%; max-width: 430px; transition: transform .4s, border-color .4s; }
+.hero-card:hover { transform: translateY(-6px); border-color: rgba(214,180,106,.6); }
+.hc-label { font-size: 10px; letter-spacing: 3px; color: var(--gold); font-weight: 700; }
+.hero-card .blueprint { max-width: none; margin: 8px 0 4px; }
+.hc-foot { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; border-top: 1px solid var(--glass-line); padding-top: 12px; }
+.hc-foot strong { font-family: var(--serif); font-weight: 400; font-size: 26px; }
+.hc-foot strong em { color: var(--gold); }
+.hc-go { font-size: 11px; letter-spacing: 2px; font-weight: 700; color: var(--gold); white-space: nowrap; }
+.scroll-hint { bottom: 26px; }
+
+/* about: offset composition */
+.offset-art { position: relative; margin-top: 50px; aspect-ratio: 5 / 4; max-width: 520px; }
+.oa-frame { position: absolute; inset: 0 0 12% 14%; border: 1px solid rgba(214,180,106,.55); border-radius: 22px; transform: translate(18px, 18px); }
+.oa-img { position: absolute; inset: 0 14% 12% 0; border-radius: 22px; background: url(images/hero.jpg) 72% 45% / 260% no-repeat; box-shadow: 0 40px 80px -30px rgba(0,0,0,.7); }
+.oa-glass { position: absolute; right: 0; bottom: 0; width: 62%; padding: 22px 24px; }
+.oa-glass span { display: block; font-size: 10px; letter-spacing: 3px; color: var(--gold); font-weight: 700; }
+.oa-glass strong { display: block; font-family: var(--serif); font-weight: 400; font-size: 28px; line-height: 1.15; margin-top: 8px; }
+.reveal-clip { clip-path: inset(0 0 100% 0 round 22px); transition: clip-path 1.4s cubic-bezier(.7,0,.2,1) .2s; }
+.reveal.in .reveal-clip { clip-path: inset(0 0 0 0 round 22px); }
+
+/* services: stacked sticky glass cards */
+.services { display: block; border: none; margin-top: 110px; }
+.service, .service + .service { position: sticky; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 0; padding: 0; margin: 0 0 34px; min-height: 280px; border: 1px solid var(--glass-line); }
+.service:nth-child(1) { top: 110px; } .service:nth-child(2) { top: 132px; } .service:nth-child(3) { top: 154px; } .service:nth-child(4) { top: 176px; }
+.svc-img { background-image: url(images/hero.jpg); background-size: 320%; background-repeat: no-repeat; min-height: 240px; }
+.svc-body { padding: 44px; display: flex; flex-direction: column; justify-content: center; background: linear-gradient(135deg, rgba(14,21,27,.82), rgba(14,21,27,.6)); }
+.service .num { font-size: 64px; }
+.service h4 { font-size: 15px; letter-spacing: 3px; }
+.service p { font-size: 16px; max-width: 420px; }
+
+/* marquee */
+.marquee { overflow: hidden; padding: 26px 0; border-top: 1px solid var(--glass-line); border-bottom: 1px solid var(--glass-line); background: rgba(255,255,255,.03); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.mq-track { display: flex; width: max-content; animation: mq 38s linear infinite; }
+.mq-track span { font-family: var(--serif); font-size: clamp(36px, 5vw, 64px); font-weight: 300; white-space: nowrap; padding-right: .4em; color: transparent; -webkit-text-stroke: 1px rgba(238,240,241,.55); }
+.mq-track i { font-style: normal; color: var(--gold); -webkit-text-stroke: 0; font-size: .5em; vertical-align: middle; margin: 0 .3em; }
+@keyframes mq { to { transform: translateX(-50%); } }
+
+/* 3D tour caption */
+.tour-cap { position: absolute; top: 16px; right: 16px; padding: 14px 18px; max-width: min(360px, 70%); opacity: 0; transform: translateY(-8px); transition: opacity .5s, transform .5s; pointer-events: none; z-index: 4; }
+.tour-cap.on { opacity: 1; transform: none; }
+.tour-cap small { display: block; font-size: 10px; letter-spacing: 3px; color: var(--gold); font-weight: 700; }
+.tour-cap span { font-family: var(--serif); font-size: 22px; line-height: 1.2; }
+.stage-wrap { background: rgba(0,0,0,.35); }
+
+/* process visual */
+.proc-visual { aspect-ratio: 21 / 9; margin-bottom: 56px; }
+.pv-layer { position: absolute; inset: 0; opacity: 0; transition: opacity 1s ease; }
+.pv-layer.on { opacity: 1; }
+.pv-layer img { width: 100%; height: 100%; object-fit: cover; }
+.pv-sketch { background: #0e151b; display: grid; place-items: center; }
+.pv-sketch .sk { height: 100%; width: auto; max-width: 100%; }
+.pv-layer em { position: absolute; left: 20px; bottom: 22px; font-style: normal; font-size: 11px; letter-spacing: 3px; font-weight: 700; padding: 9px 13px; border-radius: 10px; background: rgba(8,12,17,.6); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid var(--glass-line); color: var(--gold); }
+.pv-wait { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: 11px; letter-spacing: 3px; }
+.pv-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255,255,255,.1); z-index: 2; }
+.pv-bar i { display: block; height: 100%; width: 0; background: var(--gold); }
+.step { cursor: pointer; padding: 14px; margin: -14px; border-radius: 14px; transition: background .3s, opacity .7s, transform .7s; }
+.step:hover { background: rgba(255,255,255,.04); }
+.step.active h4 { color: var(--gold); }
+.step.active .step-icon { background: var(--gold); }
+.step.active .step-icon svg { stroke: var(--bg); }
+.step-icon { border-radius: 16px; }
+
+.ba-label { border-radius: 10px; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+
+/* horizontal gallery */
+.g-head-r { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.g-nav { display: flex; gap: 8px; }
+.g-nav button { width: 52px; height: 52px; color: var(--text); font-size: 18px; cursor: pointer; }
+.g-nav button:hover { border-color: var(--gold); color: var(--gold); }
+.project-grid { display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding: 6px 4px 26px; margin: 0 -4px; scrollbar-width: none; cursor: grab; }
+.project-grid::-webkit-scrollbar { display: none; }
+.project-card { flex: 0 0 min(430px, 84%); scroll-snap-align: start; }
+.g-progress { height: 2px; background: rgba(255,255,255,.1); border-radius: 2px; overflow: hidden; }
+.g-progress i { display: block; height: 100%; width: 20%; background: var(--gold); }
+.form-box { padding: 34px; }
+
+/* contact with photo */
+.contact-bg { position: absolute; inset: 0; background: url(images/hero.jpg) center 70% / cover no-repeat; opacity: .35; mask-image: linear-gradient(180deg, transparent, #000 35%, #000 70%, transparent); -webkit-mask-image: linear-gradient(180deg, transparent, #000 35%, #000 70%, transparent); }
+.contact .wrap { position: relative; }
+footer { background: rgba(6,9,12,.85); }
+
+@media (max-width: 960px) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .hero { align-items: center; padding-bottom: 80px; }
+  .hero-card { justify-self: start; max-width: 520px; }
+  .service, .service + .service { grid-template-columns: 1fr; min-height: 0; }
+  .svc-img { min-height: 160px; }
+  .svc-body { padding: 28px; }
+  .proc-visual { aspect-ratio: 16 / 9; }
+}
+@media (max-width: 820px) {
+  nav { inset: 86px 3% auto 3% !important; border-radius: 16px; background: rgba(14,21,27,.92) !important; backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+  nav { border: 0 !important; }
+  .menu-open nav { border: 1px solid var(--glass-line) !important; }
+}
+@media (max-width: 720px) {
+  .service:nth-child(n) { top: 96px; }
+  .offset-art { margin-top: 36px; }
+  .oa-glass { width: 78%; padding: 16px; }
+  .oa-glass strong { font-size: 22px; }
+  .tour-cap { left: 12px; right: 12px; max-width: none; top: 12px; }
+  .proc-visual { aspect-ratio: 4 / 3; }
+  .form-box { padding: 22px 16px; }
+  header .nav-inner { padding: 0 8px 0 14px; }
+  .lang button { padding: 7px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mq-track { animation: none; }
+  .hero-bg, .hero-text { transform: none; opacity: 1; }
+  .reveal-clip { clip-path: none; }
+}
+
+/* ===================== JOURNEY / BLOG ===================== */
+[hidden] { display: none !important; }
+input[type="email"], input[type="password"] { width: 100%; padding: 15px 16px; color: var(--text); font: 15px var(--sans); border: 1px solid rgba(255,255,255,.12); border-radius: 10px; background: rgba(0,0,0,.28); }
+input[type="email"]:focus, input[type="password"]:focus { outline: none; border-color: var(--gold); }
+.j-profile { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 34px; align-items: center; padding: 34px 38px; margin-bottom: 34px; }
+.j-avatar { width: 116px; height: 116px; border-radius: 50%; padding: 4px; background: conic-gradient(from 200deg, #ff8a4c, #d6b46a, #f2d8a0, #ff8a4c); flex-shrink: 0; }
+.j-avatar span { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; background: #10171e; border: 3px solid #10171e; font-family: var(--serif); font-size: 48px; color: var(--gold); }
+.j-avatar.sm { width: 38px; height: 38px; padding: 2px; }
+.j-avatar.sm span { font-size: 17px; border-width: 2px; }
+.j-name { font-weight: 700; font-size: 20px; letter-spacing: 3px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.j-badge { font-size: 10px; letter-spacing: 2px; padding: 5px 10px; border-radius: 99px; background: rgba(214,180,106,.15); color: var(--gold); border: 1px solid rgba(214,180,106,.4); }
+.j-bio { color: var(--muted); margin: 8px 0 18px; max-width: 520px; }
+.j-stats { display: flex; gap: 36px; }
+.j-stats div { display: flex; flex-direction: column; }
+.j-stats b { font-family: var(--serif); font-weight: 400; font-size: 34px; line-height: 1; }
+.j-stats span { font-size: 11px; letter-spacing: 2px; color: var(--muted); margin-top: 6px; }
+.j-actions { display: flex; flex-direction: column; gap: 10px; }
+.j-actions .button { justify-content: center; }
+.j-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.j-cell { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: 14px; border: 1px solid var(--glass-line); cursor: pointer; background: #10171e; padding: 0; animation: cardIn .5s ease both; }
+.j-cell img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; display: block; }
+.j-cell:hover img, .j-cell:focus-visible img { transform: scale(1.06); }
+.j-ov { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; padding: 16px; background: linear-gradient(0deg, rgba(6,9,12,.85), rgba(6,9,12,0) 60%); opacity: 0; transition: opacity .3s; color: var(--text); text-align: left; }
+.j-cell:hover .j-ov, .j-cell:focus-visible .j-ov { opacity: 1; }
+.j-ov p { font-size: 13px; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.j-ov b { display: flex; align-items: center; gap: 6px; font-size: 13px; white-space: nowrap; }
+.j-ov svg { width: 15px; height: 15px; fill: #e9897a; }
+.j-date { position: absolute; top: 12px; left: 12px; font-size: 10px; letter-spacing: 2px; font-weight: 700; padding: 6px 9px; border-radius: 8px; background: rgba(8,12,17,.6); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.j-empty { grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 40px; }
+
+/* modals */
+.pm { position: fixed; inset: 0; z-index: 320; display: none; align-items: center; justify-content: center; padding: 30px; background: rgba(4,7,10,.72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.pm.open { display: flex; animation: fade .25s ease forwards; opacity: 0; }
+.pm-box { width: min(1080px, 100%); max-height: 90vh; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); overflow: hidden; background: linear-gradient(135deg, rgba(20,28,36,.92), rgba(14,21,27,.88)); }
+.pm-x { position: absolute; top: 12px; right: 12px; z-index: 5; width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--glass-line); background: rgba(8,12,17,.6); color: var(--text); cursor: pointer; font-size: 16px; }
+.pm-x:hover { border-color: var(--gold); color: var(--gold); }
+.pm-img { background: #05080b; display: grid; place-items: center; min-height: 0; }
+.pm-img img { width: 100%; height: 100%; max-height: 90vh; object-fit: contain; }
+.pm-side { padding: 26px 26px 22px; display: flex; flex-direction: column; min-height: 0; }
+.pm-head { display: flex; align-items: center; gap: 12px; padding-right: 44px; padding-bottom: 16px; border-bottom: 1px solid var(--glass-line); }
+.pm-head b { letter-spacing: 2px; font-size: 13px; }
+.pm-head time { margin-left: auto; font-size: 12px; color: var(--muted); }
+.pm-cap { margin: 18px 0 14px; color: #d3d9dd; line-height: 1.75; white-space: pre-wrap; overflow-y: auto; flex: 1; }
+.pm-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+.pm-tags span { font-size: 12px; color: var(--gold); }
+.pm-foot { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--glass-line); padding-top: 16px; }
+.pm-foot .like { margin: 0; }
+.pm-foot { gap: 8px; flex-wrap: wrap; }
+.pm-nav { display: flex; gap: 8px; }
+.pm-nav button { width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--glass-line); background: rgba(255,255,255,.05); color: var(--text); cursor: pointer; }
+.pm-nav button:hover { border-color: var(--gold); color: var(--gold); }
+.pm-del { margin-top: 14px; align-self: flex-start; background: none; border: none; color: #e08b7a; font-size: 12px; letter-spacing: 1px; cursor: pointer; text-decoration: underline; }
+.cm-box { display: grid; grid-template-columns: 1fr; width: min(560px, 100%); padding: 34px; overflow-y: auto; position: relative; }
+.cm-box h3 { font-family: var(--serif); font-weight: 400; font-size: 30px; }
+.lm-note { color: var(--muted); font-size: 14px; margin-top: -8px; }
+.foot-lock { background: none; border: none; color: var(--muted); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; font: 600 11px var(--sans); letter-spacing: 2px; }
+.foot-lock svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; }
+.foot-lock:hover { color: var(--gold); }
+
+@media (max-width: 820px) {
+  .j-profile { grid-template-columns: auto minmax(0, 1fr); padding: 24px; gap: 20px; }
+  .j-actions { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; }
+  .j-avatar { width: 84px; height: 84px; }
+  .j-avatar span { font-size: 34px; }
+  .j-stats { gap: 22px; }
+  .j-stats b { font-size: 26px; }
+  .pm { padding: 0; align-items: stretch; }
+  .pm-box { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); max-height: none; height: 100%; border-radius: 0; }
+  .pm-img img { max-height: 55vh; }
+  .cm-box { height: auto; max-height: 100%; align-self: center; border-radius: 18px; margin: 12px; }
+}
+@media (max-width: 560px) {
+  .j-grid { gap: 4px; }
+  .j-cell { border-radius: 6px; }
+  .j-date { display: none; }
+  .j-profile { grid-template-columns: minmax(0, 1fr); text-align: left; }
+}
+
+/* install app pill */
+.install { position: fixed; left: 16px; bottom: 16px; z-index: 250; display: flex; align-items: center; gap: 14px; padding: 12px 14px 12px 12px; max-width: min(460px, calc(100% - 32px)); animation: cardIn .5s ease both; border-radius: 16px; }
+.install img { border-radius: 10px; flex-shrink: 0; }
+.install b { display: block; font-size: 14px; }
+.install span { display: block; font-size: 12px; color: var(--muted); }
+.install .button { padding: 12px 16px; white-space: nowrap; }
+.inst-x { background: none; border: none; color: var(--muted); cursor: pointer; font-size: 14px; padding: 6px; }
+.report { margin-top: 10px; align-self: flex-start; background: none; border: none; padding: 0; color: var(--muted); font-size: 12px; text-decoration: underline; cursor: pointer; }
+.report:hover { color: #e08b7a; }
+@media (max-width: 560px) { .install { left: 10px; right: 10px; bottom: 10px; max-width: none; } .install span { display: none; } }
+</style>
+</head>
+
+<body>
+
+<header id="header">
+  <div class="wrap nav-inner">
+    <a class="logo" href="#home"><span class="logo-mark">M</span>MINEDESIGN</a>
+    <div class="nav-right">
+      <nav id="nav">
+        <a href="#home" data-i18n="nav_home"></a>
+        <a href="#about" data-i18n="nav_about"></a>
+        <a href="#house" data-i18n="nav_house"></a>
+        <a href="#projects" data-i18n="nav_projects"></a>
+        <a href="#journey" data-i18n="nav_journey"></a>
+        <a href="#contact" data-i18n="nav_contact"></a>
+      </nav>
+      <div class="lang" id="lang">
+        <button data-lang="uz">UZ</button><button data-lang="ru">RU</button><button data-lang="en">EN</button>
+      </div>
+      <button class="menu-btn" id="menuBtn" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg" id="heroBg"></div>
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <span class="eyebrow" data-i18n="hero_eyebrow"></span>
+        <h1 data-i18n-html="hero_title"></h1>
+        <p class="intro" data-i18n="hero_intro"></p>
+        <div class="hero-actions">
+          <a class="button" href="#projects"><span data-i18n="hero_btn1"></span> <span class="arrow">→</span></a>
+          <a class="button ghost glass-btn" href="#house" data-i18n="hero_btn2"></a>
+        </div>
+      </div>
+      <a class="hero-card glass" href="#house">
+        <span class="hc-label" data-i18n="hero_feat"></span>
+        <div class="blueprint" id="heroSketch" aria-hidden="true"></div>
+        <div class="hc-foot"><strong data-i18n-html="house_title"></strong><span class="hc-go" data-i18n="hero_feat_btn"></span></div>
+      </a>
+    </div>
+    <div class="scroll-hint" data-i18n="scroll"></div>
+  </section>
+
+  <!-- 01 ABOUT -->
+  <section id="about">
+    <div class="wrap">
+      <div class="about-grid">
+        <div class="reveal">
+          <span class="section-num" data-i18n="about_num"></span>
+          <h2 class="section-title" data-i18n-html="about_title"></h2>
+          <p class="lead" data-i18n="about_lead"></p>
+          <div class="offset-art">
+            <div class="oa-frame"></div>
+            <div class="oa-img reveal-clip"></div>
+            <div class="oa-glass glass"><span>BUILD · DESIGN · CREATE</span><strong data-i18n="oa_cap"></strong></div>
+          </div>
+        </div>
+        <div class="reveal">
+          <div class="about-block"><h3 data-i18n="approach_h"></h3><p data-i18n="approach_p"></p></div>
+          <div class="about-block"><h3 data-i18n="vision_h"></h3><p data-i18n="vision_p"></p></div>
+          <div class="about-block"><blockquote class="quote"><span data-i18n="quote"></span><span class="q-by">BUILD · DESIGN · CREATE</span></blockquote></div>
+        </div>
+      </div>
+      <div class="services">
+        <div class="service"><div class="svc-img" style="background-position:30% 40%"></div><div class="svc-body"><div class="num">01</div><h4 data-i18n="s1_h"></h4><p data-i18n="s1_p"></p></div></div>
+        <div class="service"><div class="svc-img" style="background-position:62% 60%"></div><div class="svc-body"><div class="num">02</div><h4 data-i18n="s2_h"></h4><p data-i18n="s2_p"></p></div></div>
+        <div class="service"><div class="svc-img" style="background-position:48% 30%"></div><div class="svc-body"><div class="num">03</div><h4 data-i18n="s3_h"></h4><p data-i18n="s3_p"></p></div></div>
+        <div class="service"><div class="svc-img" style="background-position:85% 50%"></div><div class="svc-body"><div class="num">04</div><h4 data-i18n="s4_h"></h4><p data-i18n="s4_p"></p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="mq-track"><span>MINEDESIGN <i>✦</i> BUILD <i>✦</i> DESIGN <i>✦</i> CREATE <i>✦</i> MINEDESIGN <i>✦</i> BUILD <i>✦</i> DESIGN <i>✦</i> CREATE <i>✦</i> MINEDESIGN <i>✦</i> BUILD <i>✦</i> DESIGN <i>✦</i> CREATE <i>✦</i> </span><span>MINEDESIGN <i>✦</i> BUILD <i>✦</i> DESIGN <i>✦</i> CREATE <i>✦</i> MINEDESIGN <i>✦</i> BUILD <i>✦</i> DESIGN <i>✦</i> CREATE <i>✦</i> MINEDESIGN <i>✦</i> BUILD <i>✦</i> DESIGN <i>✦</i> CREATE <i>✦</i> </span></div></div>
+
+  <!-- 02 UMBRELLA HOUSE -->
+  <section class="alt" id="house">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="section-num" data-i18n="house_num"></span>
+        <h2 class="section-title" data-i18n-html="house_title"></h2>
+        <p class="lead" data-i18n="house_lead"></p>
+      </div>
+
+      <div class="stage-wrap reveal" id="stageWrap">
+        <div class="stage" id="stage"><div class="stage-loading" id="stageLoading" data-i18n="loading3d"></div></div>
+        <div class="tour-cap glass" id="tourCap"><small id="tourNum"></small><span id="tourText"></span></div>
+        <div class="stage-hint"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"/></svg><span data-i18n="hint"></span></div>
+        <div class="stage-ui">
+          <div class="toggles">
+            <button class="tgl on" data-act="rain"><svg viewBox="0 0 24 24"><path d="M7 14l-1.5 4M12 14l-1.5 4M17 14l-1.5 4M5 10.5a5 5 0 0 1 9.6-2A3.8 3.8 0 0 1 19 12"/></svg><span data-i18n="btn_rain"></span></button>
+            <button class="tgl" data-act="night"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span data-i18n="btn_night"></span></button>
+            <button class="tgl tour-btn" data-act="tour"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span data-i18n="btn_tour"></span></button>
+            <button class="tgl on" data-act="rotate"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v4h-4"/></svg><span data-i18n="btn_rotate"></span></button>
+          </div>
+          <div class="zoom"><button data-act="zin" aria-label="Zoom in">+</button><button data-act="zout" aria-label="Zoom out">−</button></div>
+        </div>
+      </div>
+
+      <div class="house-feats">
+        <div class="house-feat reveal"><h4 data-i18n="f1_h"></h4><p data-i18n="f1_p"></p></div>
+        <div class="house-feat reveal"><h4 data-i18n="f2_h"></h4><p data-i18n="f2_p"></p></div>
+        <div class="house-feat reveal"><h4 data-i18n="f3_h"></h4><p data-i18n="f3_p"></p></div>
+      </div>
+      <div class="specs reveal">
+        <div class="spec"><span data-i18n="sp_canopy"></span><strong data-i18n="sp_canopy_v"></strong></div>
+        <div class="spec"><span data-i18n="sp_ribs"></span><strong>8</strong></div>
+        <div class="spec"><span data-i18n="sp_column"></span><strong data-i18n="sp_column_v"></strong></div>
+        <div class="spec"><span data-i18n="sp_pav"></span><strong data-i18n="sp_pav_v"></strong></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 PROCESS -->
+  <section id="process">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="section-num" data-i18n="process_num"></span>
+        <h2 class="section-title" data-i18n-html="process_title"></h2>
+      </div>
+      <div class="proc-visual glass reveal" id="procVisual">
+        <div class="pv-layer on" data-s="0"><img src="images/hero.jpg" alt=""><em data-i18n="pv_0"></em></div>
+        <div class="pv-layer pv-sketch" data-s="1" id="procSketch"><em data-i18n="pv_1"></em></div>
+        <div class="pv-layer" data-s="2"><img id="procClay" alt=""><div class="pv-wait" data-i18n="rendering"></div><em data-i18n="pv_2"></em></div>
+        <div class="pv-layer" data-s="3"><img id="procFinal" alt=""><div class="pv-wait" data-i18n="rendering"></div><em data-i18n="pv_3"></em></div>
+        <div class="pv-bar"><i id="pvBar"></i></div>
+      </div>
+      <div class="process" id="processEl">
+        <div class="process-line"></div>
+        <div class="step" tabindex="0" role="button">
+          <div class="step-icon"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></div>
+          <div><small>01</small><h4 data-i18n="p1_h"></h4><p data-i18n="p1_p"></p></div>
+        </div>
+        <div class="step" tabindex="0" role="button">
+          <div class="step-icon"><svg viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19l-4 1zM14 7l3 3"/></svg></div>
+          <div><small>02</small><h4 data-i18n="p2_h"></h4><p data-i18n="p2_p"></p></div>
+        </div>
+        <div class="step" tabindex="0" role="button">
+          <div class="step-icon"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zM12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></div>
+          <div><small>03</small><h4 data-i18n="p3_h"></h4><p data-i18n="p3_p"></p></div>
+        </div>
+        <div class="step" tabindex="0" role="button">
+          <div class="step-icon"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 9.5V20h14V9.5M9 15l2 2 4-4"/></svg></div>
+          <div><small>04</small><h4 data-i18n="p4_h"></h4><p data-i18n="p4_p"></p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 BEFORE / AFTER -->
+  <section class="alt" id="compare">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="section-num" data-i18n="ba_num"></span>
+        <h2 class="section-title" data-i18n-html="ba_title"></h2>
+        <p class="lead" data-i18n="ba_lead"></p>
+      </div>
+      <div class="ba reveal" id="ba">
+        <div class="ba-after"><img id="baImg" alt=""><div class="ba-wait" id="baWait" data-i18n="rendering"></div></div>
+        <div class="ba-before" id="baSketch"></div>
+        <div class="ba-handle"></div>
+        <span class="ba-label l" data-i18n="ba_before"></span>
+        <span class="ba-label r" data-i18n="ba_after"></span>
+        <input type="range" min="0" max="100" value="50" id="baRange" aria-label="Sketch / render">
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 PROJECTS -->
+  <section id="projects">
+    <div class="wrap">
+      <div class="projects-head section-head reveal">
+        <div>
+          <span class="section-num" data-i18n="proj_num"></span>
+          <h2 class="section-title" data-i18n-html="proj_title"></h2>
+        </div>
+        <div class="g-head-r">
+          <a class="button ghost glass-btn" href="#add"><span data-i18n="proj_add_btn"></span> <span class="arrow">+</span></a>
+          <div class="g-nav"><button id="gPrev" aria-label="Previous">←</button><button id="gNext" aria-label="Next">→</button></div>
+        </div>
+      </div>
+
+      <div class="filters" id="filters">
+        <button class="filter on" data-f="all" data-i18n="filter_all"></button>
+        <button class="filter" data-f="exterior" data-i18n="cat_exterior"></button>
+        <button class="filter" data-f="interior" data-i18n="cat_interior"></button>
+        <button class="filter" data-f="3d" data-i18n="cat_3d"></button>
+        <button class="filter" data-f="concept" data-i18n="cat_concept"></button>
+      </div>
+      <div class="project-grid" id="projectList"></div>
+      <div class="g-progress"><i id="gProg"></i></div>
+      <p class="empty" id="emptyMsg" data-i18n="empty" hidden></p>
+      <p class="loading" id="loading" data-i18n="loading_projects"></p>
+
+      <!-- 06 ADD PROJECT -->
+      <div class="add-wrap" id="add">
+        <div class="reveal">
+          <span class="section-num" data-i18n="add_num"></span>
+          <h2 class="section-title" data-i18n-html="add_title"></h2>
+          <p class="lead" data-i18n="add_lead"></p>
+        </div>
+        <form class="form-grid reveal glass form-box" id="projectForm">
+          <div class="field">
+            <label for="projectTitle" data-i18n="lbl_name"></label>
+            <input id="projectTitle" type="text" maxlength="80" data-i18n-ph="ph_name" required>
+          </div>
+          <div class="field">
+            <label for="projectDescription" data-i18n="lbl_desc"></label>
+            <textarea id="projectDescription" maxlength="500" data-i18n-ph="ph_desc" required></textarea>
+          </div>
+          <div class="field">
+            <label for="projectCat" data-i18n="lbl_cat"></label>
+            <select id="projectCat">
+              <option value="exterior" data-i18n="cat_exterior"></option>
+              <option value="interior" data-i18n="cat_interior"></option>
+              <option value="3d" data-i18n="cat_3d"></option>
+              <option value="concept" data-i18n="cat_concept" selected></option>
+            </select>
+          </div>
+          <div class="field">
+            <span class="label" data-i18n="lbl_image"></span>
+            <label class="dropzone" id="dropzone">
+              <input id="projectImageFile" type="file" accept="image/*">
+              <div class="drop-preview" id="dropPreview">+</div>
+              <div class="drop-text" id="dropText"></div>
+            </label>
+          </div>
+          <div class="or" data-i18n="or"></div>
+          <div class="field">
+            <label for="projectImageUrl" data-i18n="lbl_link"></label>
+            <input id="projectImageUrl" type="url" placeholder="https://…">
+          </div>
+          <div><button class="button" type="submit" id="submitBtn"><span data-i18n="btn_publish"></span> <span class="arrow">→</span></button></div>
+          <p class="form-msg" id="formMessage"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 JOURNEY / BLOG -->
+  <section id="journey">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="section-num" data-i18n="j_num"></span>
+        <h2 class="section-title" data-i18n-html="j_title"></h2>
+        <p class="lead" data-i18n="j_lead"></p>
+      </div>
+
+      <div class="j-profile glass reveal">
+        <div class="j-avatar"><span>M</span></div>
+        <div class="j-info">
+          <div class="j-name">MINEDESIGN <span class="j-badge" data-i18n="j_badge"></span></div>
+          <p class="j-bio" data-i18n="j_bio"></p>
+          <div class="j-stats">
+            <div><b id="jPosts">0</b><span data-i18n="j_posts"></span></div>
+            <div><b id="jLikes">0</b><span data-i18n="j_likes"></span></div>
+            <div><b id="jDays">1</b><span data-i18n="j_days"></span></div>
+          </div>
+        </div>
+        <div class="j-actions">
+          <button class="button" id="jNew" hidden>+ <span data-i18n="j_new"></span></button>
+          <a class="button ghost glass-btn" href="#contact" data-i18n="j_follow"></a>
+        </div>
+      </div>
+
+      <div class="j-grid" id="jGrid"></div>
+    </div>
+  </section>
+
+  <!-- 08 CONTACT -->
+  <section class="contact" id="contact">
+    <div class="contact-bg"></div>
+    <div class="wrap">
+      <div class="reveal">
+        <span class="section-num" data-i18n="contact_num"></span>
+        <h2 data-i18n-html="contact_title"></h2>
+        <p class="lead" data-i18n="contact_lead"></p>
+      </div>
+      <div class="contact-links reveal">
+        <a class="contact-card" href="tel:+998917246627">
+          <span class="c-label" data-i18n="c_phone"></span>
+          <span class="c-value">+998 91 724 66 27</span>
+        </a>
+        <a class="contact-card" href="mailto:dovudakramjonov4@gmail.com">
+          <span class="c-label" data-i18n="c_email"></span>
+          <span class="c-value">dovudakramjonov4@gmail.com</span>
+        </a>
+      </div>
+      <form class="msg-box form-grid reveal glass" id="msgForm">
+        <h3 data-i18n="msg_h"></h3>
+        <div class="two">
+          <div class="field"><label for="mName" data-i18n="lbl_yourname"></label><input id="mName" type="text" maxlength="80" required></div>
+          <div class="field"><label for="mReply" data-i18n="lbl_reply"></label><input id="mReply" type="text" maxlength="120" required></div>
+        </div>
+        <div class="field"><label for="mText" data-i18n="lbl_message"></label><textarea id="mText" maxlength="2000" data-i18n-ph="ph_message" required></textarea></div>
+        <div><button class="button" type="submit" id="msgBtn"><span data-i18n="btn_send"></span> <span class="arrow">→</span></button></div>
+        <p class="form-msg" id="msgStatus"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© <span id="year"></span> <span class="gold">MINEDESIGN</span></span>
+    <span><a href="tel:+998917246627">+998 91 724 66 27</a> · <a href="mailto:dovudakramjonov4@gmail.com">EMAIL</a> · <a href="privacy.html" data-i18n="privacy"></a></span>
+    <span>BUILD · DESIGN · CREATE</span>
+    <button class="foot-lock" id="adminBtn" type="button"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span id="adminLabel" data-i18n="j_owner"></span></button>
+  </div>
+</footer>
+
+
+<!-- BLOG POST VIEW -->
+<div class="pm" id="pm" role="dialog" aria-modal="true">
+  <div class="pm-box glass">
+    <button class="pm-x" id="pmClose" aria-label="Close">✕</button>
+    <div class="pm-img"><img id="pmImg" alt=""></div>
+    <div class="pm-side">
+      <div class="pm-head"><span class="j-avatar sm"><span>M</span></span><b>MINEDESIGN</b><time id="pmDate"></time></div>
+      <p class="pm-cap" id="pmCap"></p>
+      <div class="pm-tags" id="pmTags"></div>
+      <div class="pm-foot">
+        <button class="like" id="pmLike"><svg viewBox="0 0 24 24"><path d="M12 20.3 4.3 12.8a4.9 4.9 0 0 1 7.7-6 4.9 4.9 0 0 1 7.7 6z"/></svg><span></span></button>
+        <button class="like" id="pmShare" type="button"><svg viewBox="0 0 24 24"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></svg><span data-i18n="share"></span></button>
+        <div class="pm-nav"><button id="pmPrev" aria-label="Previous">←</button><button id="pmNext" aria-label="Next">→</button></div>
+      </div>
+      <button class="pm-del" id="pmDel" hidden data-i18n="j_delete"></button>
+    </div>
+  </div>
+</div>
+
+<!-- NEW POST (owner only) -->
+<div class="pm" id="cm" role="dialog" aria-modal="true">
+  <form class="pm-box glass cm-box form-grid" id="cmForm">
+    <button type="button" class="pm-x" data-close="cm" aria-label="Close">✕</button>
+    <h3 data-i18n="j_new"></h3>
+    <label class="dropzone" id="cmDrop">
+      <input id="cmFile" type="file" accept="image/*" required>
+      <div class="drop-preview" id="cmPrev">+</div>
+      <div class="drop-text" id="cmDropText"></div>
+    </label>
+    <div class="field"><label for="cmCap" data-i18n="j_caption"></label><textarea id="cmCap" maxlength="1500" data-i18n-ph="j_caption_ph" required></textarea></div>
+    <div class="field"><label for="cmTags" data-i18n="j_tags"></label><input id="cmTags" type="text" maxlength="120" placeholder="Blender, 3D, Interior"></div>
+    <div><button class="button" type="submit" id="cmBtn"><span data-i18n="j_publish"></span> <span class="arrow">→</span></button></div>
+    <p class="form-msg" id="cmMsg"></p>
+  </form>
+</div>
+
+<!-- OWNER LOGIN -->
+<div class="pm" id="lm" role="dialog" aria-modal="true">
+  <form class="pm-box glass cm-box form-grid" id="lmForm">
+    <button type="button" class="pm-x" data-close="lm" aria-label="Close">✕</button>
+    <h3 data-i18n="j_login"></h3>
+    <p class="lm-note" data-i18n="j_login_note"></p>
+    <div class="field"><label for="lmEmail">EMAIL</label><input id="lmEmail" type="email" autocomplete="username" required></div>
+    <div class="field"><label for="lmPass" data-i18n="j_pass"></label><input id="lmPass" type="password" autocomplete="current-password" required></div>
+    <div><button class="button" type="submit" id="lmBtn"><span data-i18n="j_signin"></span> <span class="arrow">→</span></button></div>
+    <p class="form-msg" id="lmMsg"></p>
+  </form>
+</div>
+
+<!-- INSTALL APP -->
+<div class="install glass" id="installBar" hidden>
+  <img src="icons/icon-192.png" alt="" width="40" height="40">
+  <div><b data-i18n="inst_t"></b><span data-i18n="inst_d"></span></div>
+  <button class="button" id="installBtn" data-i18n="inst_btn"></button>
+  <button class="inst-x" id="installX" aria-label="Close">✕</button>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lb" id="lb" role="dialog" aria-modal="true">
+  <span class="lb-count" id="lbCount"></span>
+  <button class="lb-btn lb-close" id="lbClose" aria-label="Close">✕</button>
+  <button class="lb-btn lb-prev" id="lbPrev" aria-label="Previous">←</button>
+  <button class="lb-btn lb-next" id="lbNext" aria-label="Next">→</button>
+  <figure>
+    <img id="lbImg" alt="">
+    <figcaption><h3 id="lbTitle"></h3><p id="lbDesc"></p></figcaption>
+  </figure>
+</div>
+
+<!-- ============ UI, LANGUAGES, GALLERY ============ -->
+<script>
+window.MD = window.MD || {};
+(function () {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  };
+
+  /* ---------- TRANSLATIONS: [English, O'zbek, Русский] ---------- */
+  const D = {
+    nav_home: ["HOME", "BOSH SAHIFA", "ГЛАВНАЯ"],
+    nav_about: ["ABOUT", "BIZ HAQIMIZDA", "О НАС"],
+    nav_house: ["3D HOUSE", "3D UY", "3D ДОМ"],
+    nav_projects: ["PROJECTS", "LOYIHALAR", "ПРОЕКТЫ"],
+    nav_contact: ["CONTACT", "ALOQA", "КОНТАКТЫ"],
+    hero_eyebrow: ["ARCHITECTURE STUDIO", "ARXITEKTURA STUDIYASI", "АРХИТЕКТУРНАЯ СТУДИЯ"],
+    hero_title: ["Build.<br>Design.<br><em>Create.</em>", "Qur.<br>Loyihala.<br><em>Yarat.</em>", "Строй.<br>Проектируй.<br><em>Создавай.</em>"],
+    hero_intro: ["We transform creative ideas into beautiful architectural designs — from first concept to realistic 3D architecture.",
+      "Biz ijodiy g‘oyalarni chiroyli arxitektura loyihalariga aylantiramiz — birinchi eskizdan tortib real ko‘rinishdagi 3D arxitekturagacha.",
+      "Мы превращаем творческие идеи в красивые архитектурные проекты — от первого эскиза до реалистичной 3D-архитектуры."],
+    hero_btn1: ["EXPLORE PROJECTS", "LOYIHALARNI KO‘RISH", "СМОТРЕТЬ ПРОЕКТЫ"],
+    hero_btn2: ["SEE THE 3D HOUSE", "3D UYNI KO‘RISH", "СМОТРЕТЬ 3D ДОМ"],
+    scroll: ["SCROLL", "PASTGA", "ЛИСТАЙТЕ"],
+    hero_feat: ["FEATURED CONCEPT", "ASOSIY KONSEPSIYA", "ГЛАВНАЯ КОНЦЕПЦИЯ"],
+    hero_feat_btn: ["VIEW IN 3D →", "3D’DA KO‘RISH →", "СМОТРЕТЬ В 3D →"],
+    oa_cap: ["Light, glass and shelter", "Yorug‘lik, shisha va panoh", "Свет, стекло и укрытие"],
+    btn_tour: ["TOUR", "SAYOHAT", "ТУР"],
+    tour_1: ["Arrival — the canopy opens over the garden path", "Kirish — soyabon-tom bog‘ yo‘lagi ustida ochiladi", "Прибытие — купол раскрывается над садовой дорожкой"],
+    tour_2: ["Under the umbrella — ribs meet at the column", "Soyabon ostida — qovurg‘alar ustunda birlashadi", "Под зонтом — рёбра сходятся у колонны"],
+    tour_3: ["Inside — rain on every side", "Ichkarida — har tomonda yomg‘ir", "Внутри — дождь со всех сторон"],
+    tour_4: ["From above — eight panels and the water ring", "Yuqoridan — sakkiz panel va suv halqasi", "Сверху — восемь панелей и водное кольцо"],
+    pv_0: ["01 · Reference and mood", "01 · Namuna va kayfiyat", "01 · Референс и настроение"],
+    pv_1: ["02 · First sketch", "02 · Birinchi eskiz", "02 · Первый эскиз"],
+    pv_2: ["03 · Clay 3D model", "03 · Oq 3D model", "03 · Белая 3D-модель"],
+    pv_3: ["04 · Final render", "04 · Yakuniy render", "04 · Финальный рендер"],
+
+    about_num: ["01 — WHO WE ARE", "01 — BIZ KIMMIZ", "01 — КТО МЫ"],
+    about_title: ["A studio where ideas<br>become <em>spaces.</em>", "G‘oyalar <em>makonga</em><br>aylanadigan studiya.", "Студия, где идеи<br>становятся <em>пространством.</em>"],
+    about_lead: ["MINEDESIGN is a creative architecture and interior design studio focused on transforming ideas into beautiful spaces. We combine creativity, modern design and 3D visualization to bring architectural concepts to life.",
+      "MINEDESIGN — g‘oyalarni chiroyli makonlarga aylantirishga qaratilgan ijodiy arxitektura va interyer dizayn studiyasi. Biz ijod, zamonaviy dizayn va 3D vizualizatsiyani birlashtirib, arxitektura g‘oyalariga jon bag‘ishlaymiz.",
+      "MINEDESIGN — творческая студия архитектуры и дизайна интерьера, которая превращает идеи в красивые пространства. Мы объединяем креативность, современный дизайн и 3D-визуализацию, чтобы оживить архитектурные концепции."],
+    approach_h: ["OUR APPROACH", "BIZNING YONDASHUV", "НАШ ПОДХОД"],
+    approach_p: ["We bring ideas to life through thoughtful architecture, modern interiors and creative 3D visualization.",
+      "G‘oyalarni puxta o‘ylangan arxitektura, zamonaviy interyer va ijodiy 3D vizualizatsiya orqali hayotga tatbiq etamiz.",
+      "Мы воплощаем идеи через продуманную архитектуру, современные интерьеры и творческую 3D-визуализацию."],
+    vision_h: ["VISION & PHILOSOPHY", "MAQSAD VA FALSAFA", "ВИДЕНИЕ И ФИЛОСОФИЯ"],
+    vision_p: ["Our vision is to transform creative ideas into meaningful architectural spaces, combining modern technology, imagination and design to create inspiring environments.",
+      "Maqsadimiz — zamonaviy texnologiya, tasavvur va dizaynni birlashtirib, ijodiy g‘oyalardan ma’noli va ilhomlantiruvchi makonlar yaratish.",
+      "Наша цель — превращать творческие идеи в осмысленные архитектурные пространства, объединяя технологии, воображение и дизайн."],
+    quote: ["“Great architecture begins with imagination, grows through creativity, and comes to life through thoughtful design.”",
+      "“Buyuk arxitektura tasavvurdan boshlanadi, ijod bilan o‘sadi va puxta dizayn orqali hayotga kiradi.”",
+      "«Великая архитектура начинается с воображения, растёт через творчество и оживает благодаря продуманному дизайну.»"],
+    s1_h: ["ARCHITECTURAL DESIGN", "ARXITEKTURA LOYIHASI", "АРХИТЕКТУРНОЕ ПРОЕКТИРОВАНИЕ"],
+    s1_p: ["Houses and buildings shaped from the first sketch to a complete concept.", "Uylar va binolar — birinchi eskizdan to‘liq konsepsiyagacha.", "Дома и здания — от первого эскиза до готовой концепции."],
+    s2_h: ["INTERIOR DESIGN", "INTERYER DIZAYNI", "ДИЗАЙН ИНТЕРЬЕРА"],
+    s2_p: ["Modern interiors where light, material and comfort work together.", "Yorug‘lik, material va qulaylik uyg‘unlashgan zamonaviy interyerlar.", "Современные интерьеры, где свет, материалы и комфорт работают вместе."],
+    s3_h: ["3D VISUALIZATION", "3D VIZUALIZATSIYA", "3D-ВИЗУАЛИЗАЦИЯ"],
+    s3_p: ["Realistic 3D views that show a project before it is built.", "Loyiha qurilishidan oldin uni ko‘rsatadigan real 3D tasvirlar.", "Реалистичные 3D-виды, которые показывают проект ещё до стройки."],
+    s4_h: ["CREATIVE CONCEPTS", "IJODIY KONSEPSIYALAR", "КРЕАТИВНЫЕ КОНЦЕПЦИИ"],
+    s4_p: ["Bold ideas and experiments that push a design further.", "Dizaynni yangi bosqichga olib chiqadigan dadil g‘oyalar va tajribalar.", "Смелые идеи и эксперименты, которые развивают дизайн."],
+
+    house_num: ["02 — FEATURED CONCEPT", "02 — ASOSIY KONSEPSIYA", "02 — ГЛАВНАЯ КОНЦЕПЦИЯ"],
+    house_title: ["The <em>Umbrella</em> House", "<em>Soyabon</em> uy", "Дом-<em>зонт</em>"],
+    house_lead: ["A roof that opens like an umbrella over a round glass pavilion. Eight ribs carry the canopy on a single central column, and the rain runs off the rib tips into a ring-shaped rain garden around the house.",
+      "Dumaloq shisha pavilyon ustida soyabondek ochilgan tom. Sakkizta qovurg‘a tomni bitta markaziy ustunda ushlab turadi, yomg‘ir suvi esa qovurg‘a uchlaridan uy atrofidagi halqasimon yomg‘ir bog‘iga oqib tushadi.",
+      "Крыша раскрывается, как зонт, над круглым стеклянным павильоном. Восемь рёбер держат купол на одной центральной колонне, а дождь стекает с концов рёбер в кольцевой дождевой сад вокруг дома."],
+    hint: ["DRAG TO ROTATE", "AYLANTIRISH UCHUN SURING", "ПОТЯНИТЕ, ЧТОБЫ ВРАЩАТЬ"],
+    btn_rain: ["RAIN", "YOMG‘IR", "ДОЖДЬ"],
+    btn_night: ["NIGHT", "TUN", "НОЧЬ"],
+    btn_rotate: ["ROTATE", "AYLANISH", "ВРАЩЕНИЕ"],
+    loading3d: ["LOADING 3D MODEL…", "3D MODEL YUKLANMOQDA…", "ЗАГРУЗКА 3D-МОДЕЛИ…"],
+    webgl_fail: ["The 3D view could not start in this browser.", "Bu brauzerda 3D ko‘rinish ishga tushmadi.", "3D-просмотр не запустился в этом браузере."],
+    f1_h: ["ROOF AS SHELTER", "TOM — PANOH", "КРЫША-УКРЫТИЕ"],
+    f1_p: ["A 16 m canopy covers the house and the terrace, so the outdoor space stays dry in any weather.",
+      "16 metrli soyabon-tom uyni ham, ayvonni ham yopadi, shuning uchun hovli har qanday ob-havoda quruq qoladi.",
+      "Купол диаметром 16 м накрывает дом и террасу, поэтому она остаётся сухой в любую погоду."],
+    f2_h: ["BASE SHAPED BY THE ROOF", "TOMGA MOS POYDEVOR", "ОСНОВАНИЕ ПО ФОРМЕ КРЫШИ"],
+    f2_p: ["The pavilion has eight glass facets, one under each rib, and sits on a raised round plinth so water never reaches the floor.",
+      "Pavilyon sakkiz qirrali shishadan iborat — har bir qirra bitta qovurg‘a ostida. U ko‘tarilgan dumaloq supada turadi, shuning uchun suv polga yetib kelmaydi.",
+      "У павильона восемь стеклянных граней — по одной под каждым ребром. Он стоит на приподнятом круглом цоколе, поэтому вода не доходит до пола."],
+    f3_h: ["WATER AS A FEATURE", "SUV — BEZAK", "ВОДА КАК ДЕКОР"],
+    f3_p: ["Rain dripping from the eight rib tips falls into the rain-garden ring, and the garden path curls like an umbrella handle.",
+      "Sakkizta qovurg‘a uchidan tomgan yomg‘ir halqasimon bog‘ga tushadi, bog‘ yo‘lagi esa soyabon dastasidek egilib boradi.",
+      "Капли с восьми рёбер падают в кольцевой дождевой сад, а садовая дорожка изгибается, как ручка зонта."],
+    sp_canopy: ["CANOPY", "SOYABON-TOM", "КУПОЛ"],
+    sp_canopy_v: ["Ø 16 m", "Ø 16 m", "Ø 16 м"],
+    sp_ribs: ["RIBS", "QOVURG‘ALAR", "РЁБРА"],
+    sp_column: ["COLUMN", "USTUN", "КОЛОННА"],
+    sp_column_v: ["1, central", "1 ta, markaziy", "1, центральная"],
+    sp_pav: ["PAVILION", "PAVILYON", "ПАВИЛЬОН"],
+    sp_pav_v: ["Ø 9 m, glass", "Ø 9 m, shisha", "Ø 9 м, стекло"],
+
+    process_num: ["03 — HOW WE WORK", "03 — QANDAY ISHLAYMIZ", "03 — КАК МЫ РАБОТАЕМ"],
+    process_title: ["From idea to <em>reality</em>", "G‘oyadan <em>haqiqatga</em>", "От идеи к <em>реальности</em>"],
+    p1_h: ["Idea", "G‘oya", "Идея"],
+    p1_p: ["We listen, collect references and find the main idea of the project.", "Tinglaymiz, namunalar yig‘amiz va loyihaning asosiy g‘oyasini topamiz.", "Слушаем, собираем референсы и находим главную идею проекта."],
+    p2_h: ["Sketch", "Eskiz", "Эскиз"],
+    p2_p: ["The idea becomes lines: plans, sections and the first proportions.", "G‘oya chiziqlarga aylanadi: rejalar, kesimlar va dastlabki proporsiyalar.", "Идея превращается в линии: планы, разрезы и первые пропорции."],
+    p3_h: ["3D model", "3D model", "3D-модель"],
+    p3_p: ["We build the project in 3D to test form, light and materials.", "Shakl, yorug‘lik va materiallarni sinash uchun loyihani 3D’da quramiz.", "Строим проект в 3D, чтобы проверить форму, свет и материалы."],
+    p4_h: ["Result", "Natija", "Результат"],
+    p4_p: ["Final renders and drawings, ready to show, discuss and build.", "Ko‘rsatish, muhokama qilish va qurishga tayyor yakuniy renderlar va chizmalar.", "Финальные рендеры и чертежи — готовы к показу, обсуждению и строительству."],
+
+    ba_num: ["04 — SKETCH VS RENDER", "04 — ESKIZ VA RENDER", "04 — ЭСКИЗ И РЕНДЕР"],
+    ba_title: ["Drag to see the <em>difference</em>", "Farqni ko‘rish uchun <em>suring</em>", "Потяните, чтобы увидеть <em>разницу</em>"],
+    ba_lead: ["The same Umbrella House: on one side the first sketch, on the other the 3D render.", "Bitta Soyabon uy: bir tomonda birinchi eskiz, ikkinchi tomonda 3D render.", "Один и тот же Дом-зонт: с одной стороны первый эскиз, с другой — 3D-рендер."],
+    ba_before: ["SKETCH", "ESKIZ", "ЭСКИЗ"],
+    ba_after: ["RENDER", "RENDER", "РЕНДЕР"],
+    rendering: ["RENDERING…", "RENDER QILINMOQDA…", "РЕНДЕРИНГ…"],
+
+    proj_num: ["05 — PORTFOLIO", "05 — PORTFOLIO", "05 — ПОРТФОЛИО"],
+    proj_title: ["Selected <em>projects</em>", "Tanlangan <em>loyihalar</em>", "Избранные <em>проекты</em>"],
+    proj_add_btn: ["ADD YOUR PROJECT", "LOYIHA QO‘SHISH", "ДОБАВИТЬ ПРОЕКТ"],
+    filter_all: ["ALL", "HAMMASI", "ВСЕ"],
+    cat_exterior: ["EXTERIOR", "EKSTERYER", "ЭКСТЕРЬЕР"],
+    cat_interior: ["INTERIOR", "INTERYER", "ИНТЕРЬЕР"],
+    cat_3d: ["3D", "3D", "3D"],
+    cat_concept: ["CONCEPT", "KONSEPSIYA", "КОНЦЕПЦИЯ"],
+    tag_community: ["COMMUNITY", "HAMJAMIYAT", "СООБЩЕСТВО"],
+    empty: ["No projects in this category yet.", "Bu bo‘limda hozircha loyiha yo‘q.", "В этой категории пока нет проектов."],
+    loading_projects: ["LOADING PROJECTS…", "LOYIHALAR YUKLANMOQDA…", "ЗАГРУЗКА ПРОЕКТОВ…"],
+    g_day_t: ["Umbrella House — Day", "Soyabon uy — kunduz", "Дом-зонт — день"],
+    g_day_d: ["The canopy opens over the glass pavilion and the terrace.", "Soyabon-tom shisha pavilyon va ayvon ustida ochilgan.", "Купол раскрыт над стеклянным павильоном и террасой."],
+    g_night_t: ["Rainy Night", "Yomg‘irli tun", "Дождливая ночь"],
+    g_night_d: ["Warm light inside, rain running off the eight rib tips.", "Ichkarida iliq yorug‘lik, sakkiz qovurg‘a uchidan yomg‘ir oqmoqda.", "Тёплый свет внутри, дождь стекает с восьми рёбер."],
+    g_under_t: ["Under the Canopy", "Soyabon ostida", "Под куполом"],
+    g_under_d: ["Ribs and struts meet at the central column, like a real umbrella.", "Qovurg‘alar va tayanchlar markaziy ustunda birlashadi — xuddi haqiqiy soyabondek.", "Рёбра и спицы сходятся у центральной колонны, как у настоящего зонта."],
+    g_inside_t: ["Inside the Pavilion", "Pavilyon ichida", "Внутри павильона"],
+    g_inside_d: ["A round living space with a view of the rain on every side.", "Har tomondan yomg‘ir ko‘rinib turadigan dumaloq yashash xonasi.", "Круглая гостиная с видом на дождь со всех сторон."],
+    g_aerial_t: ["Aerial View", "Yuqoridan ko‘rinish", "Вид сверху"],
+    g_aerial_d: ["Eight panels, the rain-garden ring and the handle-shaped path.", "Sakkiz panel, yomg‘ir bog‘i halqasi va dastasimon yo‘lak.", "Восемь панелей, кольцо дождевого сада и дорожка в форме ручки."],
+    g_sketch_t: ["Concept Sketch", "Konsepsiya eskizi", "Эскиз концепции"],
+    g_sketch_d: ["The first elevation drawing of the Umbrella House.", "Soyabon uyning birinchi fasad chizmasi.", "Первый чертёж фасада Дома-зонта."],
+    g_donut_t: ["Donut & Coffee", "Donut va qahva", "Пончик и кофе"],
+    g_donut_d: ["A still life modelled and shaded in Blender: a glazed donut on a plate next to a coffee mug.", "Blender’da modellashtirilgan natyurmort: likopchadagi glazurli donut va qahva krujkasi.", "Натюрморт, смоделированный в Blender: пончик в глазури на тарелке рядом с кофейной кружкой."],
+    g_first_t: ["My First House", "Mening birinchi uyim", "Мой первый дом"],
+    g_first_d: ["A modern house design created from a Minecraft concept.", "Minecraft g‘oyasi asosida yaratilgan zamonaviy uy loyihasi.", "Современный дом, созданный на основе идеи из Minecraft."],
+
+    add_num: ["06 — COMMUNITY", "06 — HAMJAMIYAT", "06 — СООБЩЕСТВО"],
+    add_title: ["Add your <em>project</em>", "Loyihangizni <em>qo‘shing</em>", "Добавьте свой <em>проект</em>"],
+    add_lead: ["Share your project idea with the MINEDESIGN community. It will appear in the portfolio for everyone.",
+      "Loyiha g‘oyangizni MINEDESIGN hamjamiyati bilan ulashing. U hamma uchun portfolioda paydo bo‘ladi.",
+      "Поделитесь идеей проекта с сообществом MINEDESIGN. Он появится в портфолио для всех."],
+    lbl_name: ["PROJECT NAME", "LOYIHA NOMI", "НАЗВАНИЕ ПРОЕКТА"],
+    ph_name: ["e.g. Lake House", "masalan, Ko‘l bo‘yidagi uy", "например, Дом у озера"],
+    lbl_desc: ["DESCRIPTION", "TAVSIF", "ОПИСАНИЕ"],
+    ph_desc: ["A few words about the idea…", "G‘oya haqida bir necha so‘z…", "Пара слов об идее…"],
+    lbl_cat: ["CATEGORY", "BO‘LIM", "КАТЕГОРИЯ"],
+    lbl_image: ["IMAGE", "RASM", "ИЗОБРАЖЕНИЕ"],
+    drop_title: ["Upload an image", "Rasm yuklang", "Загрузите изображение"],
+    drop_sub: ["Click or drag a file here", "Bosing yoki faylni shu yerga tashlang", "Нажмите или перетащите файл сюда"],
+    drop_change: ["Click to change", "O‘zgartirish uchun bosing", "Нажмите, чтобы заменить"],
+    or: ["— OR —", "— YOKI —", "— ИЛИ —"],
+    lbl_link: ["IMAGE LINK", "RASM HAVOLASI", "ССЫЛКА НА ИЗОБРАЖЕНИЕ"],
+    btn_publish: ["PUBLISH PROJECT", "LOYIHANI JOYLASH", "ОПУБЛИКОВАТЬ"],
+    msg_publishing: ["Publishing…", "Joylanmoqda…", "Публикация…"],
+    msg_published: ["Published! Your project is now in the portfolio.", "Joylandi! Loyihangiz endi portfolioda.", "Опубликовано! Ваш проект теперь в портфолио."],
+    msg_local: ["Shown here only — could not save to the database.", "Faqat shu yerda ko‘rinadi — bazaga saqlab bo‘lmadi.", "Показано только здесь — не удалось сохранить в базу."],
+    msg_badimg: ["Could not read that image. Try another file.", "Bu rasmni o‘qib bo‘lmadi. Boshqa fayl tanlang.", "Не удалось прочитать изображение. Попробуйте другой файл."],
+
+    contact_num: ["08 — GET IN TOUCH", "08 — BOG‘LANISH", "08 — СВЯЗАТЬСЯ"],
+    nav_journey: ["BLOG", "BLOG", "БЛОГ"],
+    share: ["Share", "Ulashish", "Поделиться"],
+    copied: ["Link copied", "Havola nusxalandi", "Ссылка скопирована"],
+    privacy: ["PRIVACY", "MAXFIYLIK", "КОНФИДЕНЦИАЛЬНОСТЬ"],
+    inst_t: ["Install the MINEDESIGN app", "MINEDESIGN ilovasini o‘rnating", "Установите приложение MINEDESIGN"],
+    inst_d: ["Opens from your home screen, works offline.", "Bosh ekrandan ochiladi, internetsiz ham ishlaydi.", "Открывается с главного экрана, работает офлайн."],
+    inst_btn: ["INSTALL", "O‘RNATISH", "УСТАНОВИТЬ"],
+    report: ["Report", "Shikoyat", "Пожаловаться"],
+    j_num: ["07 — MY JOURNEY", "07 — MENING YO‘LIM", "07 — МОЙ ПУТЬ"],
+    j_title: ["Learning 3D, <em>one post</em> at a time", "3D’ni o‘rganish, <em>post</em>ma-post", "Учусь 3D — <em>пост</em> за постом"],
+    j_lead: ["A diary of my progress in Blender and architecture: every new model, render and idea goes here.", "Blender va arxitekturada qanday o‘sib borayotganim kundaligi: har bir yangi model, render va g‘oya shu yerda.", "Дневник моего прогресса в Blender и архитектуре: здесь каждая новая модель, рендер и идея."],
+    j_badge: ["LEARNING", "O‘RGANYAPMAN", "УЧУСЬ"],
+    j_bio: ["Learning 3D architecture in Blender, one project at a time. Follow along and watch the progress.", "Blender’da 3D arxitekturani loyihama-loyiha o‘rganyapman. Kuzatib boring va o‘sishimni ko‘ring.", "Изучаю 3D-архитектуру в Blender, проект за проектом. Следите за прогрессом."],
+    j_posts: ["POSTS", "POSTLAR", "ПОСТЫ"],
+    j_likes: ["LIKES", "LIKELAR", "ЛАЙКИ"],
+    j_days: ["DAYS", "KUN", "ДНЕЙ"],
+    j_new: ["NEW POST", "YANGI POST", "НОВЫЙ ПОСТ"],
+    j_follow: ["GET IN TOUCH", "BOG‘LANISH", "СВЯЗАТЬСЯ"],
+    j_empty: ["No posts yet.", "Hozircha post yo‘q.", "Пока нет постов."],
+    j_delete: ["Delete post", "Postni o‘chirish", "Удалить пост"],
+    j_delete_sure: ["Click again to delete for good", "Butunlay o‘chirish uchun yana bosing", "Нажмите ещё раз, чтобы удалить навсегда"],
+    j_caption: ["CAPTION", "MATN", "ПОДПИСЬ"],
+    j_caption_ph: ["What did you make? What did you learn?", "Nima qildingiz? Nimani o‘rgandingiz?", "Что сделали? Чему научились?"],
+    j_tags: ["TAGS (comma separated)", "TEGLAR (vergul bilan)", "ТЕГИ (через запятую)"],
+    j_publish: ["PUBLISH", "JOYLASH", "ОПУБЛИКОВАТЬ"],
+    j_err: ["Could not publish. Check that you are signed in and the Firebase rules allow it.", "Joylab bo‘lmadi. Kirganingizni va Firebase qoidalari ruxsat berishini tekshiring.", "Не удалось опубликовать. Проверьте вход и правила Firebase."],
+    j_owner: ["OWNER", "EGASI", "ВЛАДЕЛЕЦ"],
+    j_logout: ["SIGN OUT", "CHIQISH", "ВЫЙТИ"],
+    j_login: ["Owner sign-in", "Egasi uchun kirish", "Вход для владельца"],
+    j_login_note: ["Only the site owner can publish posts.", "Post joylashni faqat sayt egasi qila oladi.", "Публиковать посты может только владелец сайта."],
+    j_pass: ["PASSWORD", "PAROL", "ПАРОЛЬ"],
+    j_signin: ["SIGN IN", "KIRISH", "ВОЙТИ"],
+    j_login_err: ["Wrong email or password.", "Email yoki parol noto‘g‘ri.", "Неверный email или пароль."],
+    jp_donut: ["My first Blender still life: a glazed donut on a plate and a coffee mug. Modelling, glaze and materials — step by step.", "Blender’dagi birinchi natyurmortim: likopchadagi glazurli donut va qahva krujkasi. Modellashtirish, glazur va materiallar — qadamma-qadam.", "Мой первый натюрморт в Blender: пончик в глазури на тарелке и кофейная кружка. Моделирование, глазурь и материалы — шаг за шагом."],
+    jp_umb: ["New idea: a house with a roof that opens like an umbrella over a round glass pavilion. Rain runs off the ribs into a water ring around the house.", "Yangi g‘oya: dumaloq shisha pavilyon ustida soyabondek ochiladigan tomli uy. Yomg‘ir qovurg‘alardan uy atrofidagi suv halqasiga oqib tushadi.", "Новая идея: дом с крышей, раскрывающейся как зонт над круглым стеклянным павильоном. Дождь стекает с рёбер в водное кольцо вокруг дома."],
+    contact_title: ["Let’s create<br>something <em>great.</em>", "Keling, birga<br><em>ajoyib</em> narsa yaratamiz.", "Давайте создадим<br>что-то <em>великое.</em>"],
+    contact_lead: ["We are always open to new ideas, creative collaborations and architectural projects.", "Biz har doim yangi g‘oyalar, ijodiy hamkorlik va arxitektura loyihalariga ochiqmiz.", "Мы всегда открыты новым идеям, творческому сотрудничеству и архитектурным проектам."],
+    c_phone: ["PHONE", "TELEFON", "ТЕЛЕФОН"],
+    c_email: ["EMAIL", "EMAIL", "ПОЧТА"],
+    msg_h: ["Send a message", "Xabar yuborish", "Написать сообщение"],
+    lbl_yourname: ["YOUR NAME", "ISMINGIZ", "ВАШЕ ИМЯ"],
+    lbl_reply: ["PHONE OR EMAIL", "TELEFON YOKI EMAIL", "ТЕЛЕФОН ИЛИ ПОЧТА"],
+    lbl_message: ["MESSAGE", "XABAR", "СООБЩЕНИЕ"],
+    ph_message: ["Tell us about your project…", "Loyihangiz haqida yozing…", "Расскажите о своём проекте…"],
+    btn_send: ["SEND MESSAGE", "YUBORISH", "ОТПРАВИТЬ"],
+    msg_sending: ["Sending…", "Yuborilmoqda…", "Отправка…"],
+    msg_sent: ["Thank you! Your message has been sent.", "Rahmat! Xabaringiz yuborildi.", "Спасибо! Сообщение отправлено."],
+    msg_mail: ["Opening your email app to send the message…", "Xabarni yuborish uchun pochta dasturi ochilmoqda…", "Открываем почтовое приложение для отправки…"]
+  };
+  const LANGS = ["en", "uz", "ru"];
+  let lang = store.get("md_lang");
+  if (!LANGS.includes(lang)) {
+    const n = (navigator.language || "en").slice(0, 2).toLowerCase();
+    lang = n === "ru" ? "ru" : n === "uz" ? "uz" : "en";
+  }
+  const t = k => { const r = D[k]; return r ? (r[LANGS.indexOf(lang)] || r[0]) : k; };
+  MD.t = t;
+
+  /* ---------- SHARED GEOMETRY (used by the sketch and the 3D model) ---------- */
+  const G = { R: 8, N: 8, APEX: 7.4, TIP: 5.2, HEM: 0.35, PR: 4.5, PH: 3.1, PL: 0.45, RUN: 4.3 };
+  G.canopyY = r => G.APEX - (G.APEX - G.TIP) * Math.pow(Math.min(r / G.R, 1), 1.3);
+  MD.geo = G;
+
+  /* ---------- ELEVATION SKETCH (SVG, world units) ---------- */
+  function buildSketch(anim) {
+    const f = n => (+n).toFixed(3), P = [];
+    const L = pts => "M" + pts.map(p => f(p[0]) + " " + f(-p[1])).join(" L");
+    const add = (d, cls = "", dl = 1) => P.push(`<path class="draw ${cls} d${dl}" pathLength="1" d="${d}"/>`);
+    const { R, APEX, TIP, HEM, PR, PH, PL, RUN, canopyY } = G;
+    const top = PL + PH, roof = top + .28;
+    add(L([[-12.4, 0], [12.4, 0]]), "thin", 1);
+    add(L([[-7.4, 0], [-7.4, PL], [7.4, PL], [7.4, 0]]), "", 1);
+    [-1, 1].forEach(s => { add(L([[s * 7.6, .12], [s * 9.4, .12]]), "water", 2); add(L([[s * 7.9, .26], [s * 9.1, .26]]), "water", 3); });
+    const xm = [22.5, 67.5].map(a => PR * Math.cos(a * Math.PI / 180));
+    add(L([[-xm[0], PL], [-xm[0], top], [xm[0], top], [xm[0], PL]]), "", 1);
+    add(L([[-4.5, top], [-4.5, roof], [4.5, roof], [4.5, top]]), "", 2);
+    add(L([[-xm[1], PL], [-xm[1], top]]), "thin", 2);
+    add(L([[xm[1], PL], [xm[1], top]]), "thin", 2);
+    add(L([[-.7, PL], [-.7, PL + 2.3], [.7, PL + 2.3], [.7, PL]]), "", 3);
+    add(L([[-.22, roof], [-.22, APEX]]), "thin", 2);
+    add(L([[.22, roof], [.22, APEX]]), "thin", 2);
+    add(L([[-.16, APEX], [-.16, APEX + .9], [0, APEX + 1.6], [.16, APEX + .9], [.16, APEX]]), "", 3);
+    [-1, 1].forEach(s => add(L([[s * .22, RUN], [s * R * .5, canopyY(R * .5)]]), "thin", 3));
+    for (let k = 0; k <= 4; k++) {
+      const a = k * Math.PI / 4, pts = [];
+      for (let i = 0; i <= 20; i++) { const u = i / 20; pts.push([Math.cos(a) * u * R, canopyY(u * R)]); }
+      add(L(pts), "", 2);
+    }
+    const hem = [];
+    for (let d = 0; d <= 180; d += 2) {
+      const a = d * Math.PI / 180, i = Math.min(Math.floor(d / 45), 3), v = (d - i * 45) / 45, s = Math.sin(Math.PI * v);
+      hem.push([Math.cos(a) * R * (1 - .075 * s), TIP + HEM * s]);
+    }
+    add(L(hem), "", 3);
+    let extra = "";
+    [-R, R].forEach(x => { for (let y = TIP - .5; y > .45; y -= .55) extra += `<circle class="drip" cx="${f(x)}" cy="${f(-y)}" r=".05"/>`; });
+    const px = 6.0, fy = PL;
+    add(`M${f(px)} ${f(-(fy + 1.05))} L${f(px)} ${f(-(fy + 1.6))} M${f(px)} ${f(-(fy + 1.05))} L${f(px - .22)} ${f(-fy)} M${f(px)} ${f(-(fy + 1.05))} L${f(px + .22)} ${f(-fy)} M${f(px - .3)} ${f(-(fy + 1.35))} L${f(px + .3)} ${f(-(fy + 1.35))}`, "thin", 3);
+    P.push(`<circle class="draw thin d3" pathLength="1" cx="${f(px)}" cy="${f(-(fy + 1.78))}" r=".16"/>`);
+    add(L([[-R, -1.1], [R, -1.1]]) + ` M${f(-R)} 0.9 L${f(-R)} 1.3 M${f(R)} 0.9 L${f(R)} 1.3`, "thin", 4);
+    const H = APEX + 1.6;
+    add(L([[11, 0], [11, H]]) + ` M10.8 0 L11.2 0 M10.8 ${f(-H)} L11.2 ${f(-H)}`, "thin", 4);
+    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < 80; i++) {
+      const x = -12 + rnd() * 23.5, y = 1 + rnd() * 10.4, ax = Math.abs(x);
+      if (ax < R + .4 && y < canopyY(Math.min(ax, R)) + .4) continue;
+      if (x > 10.4 && x < 11.8) continue;
+      extra += `<path class="rain" d="M${f(x)} ${f(-y)} L${f(x - .15)} ${f(-(y - .55))}"/>`;
+    }
+    const txt = `<text x="-12.3" y="3.5">UMBRELLA HOUSE — ELEVATION 1:100</text>` +
+      `<text x="0" y="1.85" text-anchor="middle">16.00 M</text>` +
+      `<text x="11.6" y="${f(-H / 2)}" transform="rotate(90 11.6 ${f(-H / 2)})" text-anchor="middle">9.00 M</text>`;
+    return `<svg class="sk${anim ? " anim" : ""}" viewBox="-12.8 -12.2 25.6 16" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">${P.join("")}${extra}${txt}</svg>`;
+  }
+  function sketchDataURL() {
+    const css = `<style>path,circle{fill:none;stroke:#d6b46a;stroke-width:.045;stroke-linecap:round;stroke-linejoin:round}.thin{stroke:#5f6f7a;stroke-width:.026}.water{stroke:#5f8aa0}.rain{stroke:#4f6573;stroke-width:.022}circle.drip{fill:#d6b46a;stroke:none}text{fill:#9aa6ae;font:600 .34px sans-serif;letter-spacing:.06px}</style>`;
+    const s = buildSketch(false).replace(/^<svg /, '<svg width="1600" height="1000" ')
+      .replace(/(<svg[^>]*>)/, `$1${css}<rect x="-12.8" y="-12.2" width="25.6" height="16" fill="#0e151b"/>`);
+    return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(s);
+  }
+  $("#heroSketch").innerHTML = buildSketch(true);
+  $("#procSketch").insertAdjacentHTML("afterbegin", buildSketch(false));
+  $("#baSketch").innerHTML = buildSketch(false);
+
+  /* ---------- GALLERY ---------- */
+  const items = [
+    { id: "donut", key: "g_donut", cat: "3d", image: "images/donut.jpg", pos: "62% 50%" },
+    { id: "day", key: "g_day", cat: "exterior", render: true },
+    { id: "night", key: "g_night", cat: "exterior", render: true },
+    { id: "under", key: "g_under", cat: "3d", render: true },
+    { id: "inside", key: "g_inside", cat: "interior", render: true },
+    { id: "aerial", key: "g_aerial", cat: "3d", render: true },
+    { id: "sketch", key: "g_sketch", cat: "concept", image: sketchDataURL() },
+    { id: "first", key: "g_first", cat: "concept" }
+  ];
+  let filter = "all", lbList = [], lbIdx = 0;
+  let liked;
+  try { liked = new Set(JSON.parse(store.get("md_liked") || "[]")); } catch (e) { liked = new Set(); }
+  const titleOf = it => it.key ? t(it.key + "_t") : it.title;
+  const descOf = it => it.key ? t(it.key + "_d") : it.desc;
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+  function placeholder(n, rendering) {
+    return el("div", "placeholder" + (rendering ? " rendering" : ""), rendering ? t("rendering") : String(n + 1).padStart(2, "0"));
+  }
+
+  function renderGallery() {
+    const grid = $("#projectList");
+    grid.innerHTML = "";
+    const list = items.filter(it => filter === "all" || it.cat === filter);
+    $("#emptyMsg").hidden = list.length > 0;
+    lbList = list.filter(it => it.image);
+    list.forEach((it, n) => {
+      const card = el("article", "project-card");
+      card.style.animationDelay = Math.min(n * 60, 400) + "ms";
+      const media = el("div", "project-media");
+      if (it.image) {
+        const img = document.createElement("img");
+        img.src = it.image; img.alt = titleOf(it); img.loading = "lazy"; if (it.pos) img.style.objectPosition = it.pos;
+        img.onerror = () => { media.innerHTML = ""; media.classList.remove("zoomable"); media.append(placeholder(n)); };
+        media.append(img, el("span", "view", "⤢"));
+        media.classList.add("zoomable");
+        media.tabIndex = 0;
+        media.setAttribute("role", "button");
+        const open = () => openLB(lbList.indexOf(it));
+        media.addEventListener("click", open);
+        media.addEventListener("keydown", e => { if (e.key === "Enter") open(); });
+      } else {
+        media.append(placeholder(n, it.render));
+      }
+      const info = el("div", "project-info");
+      info.append(
+        el("span", "project-tag", t("cat_" + it.cat) + (it.community ? " · " + t("tag_community") : "")),
+        el("h3", "", titleOf(it)),
+        el("p", "", descOf(it))
+      );
+      if (it.community && it.docId) {
+        const on = liked.has(it.docId);
+        const b = el("button", "like" + (on ? " on" : ""));
+        b.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 20.3 4.3 12.8a4.9 4.9 0 0 1 7.7-6 4.9 4.9 0 0 1 7.7 6z"/></svg>';
+        b.append(el("span", "", String(it.likes || 0)));
+        b.setAttribute("aria-label", "Like");
+        b.addEventListener("click", () => {
+          if (liked.has(it.docId)) return;
+          liked.add(it.docId);
+          store.set("md_liked", JSON.stringify([...liked]));
+          it.likes = (it.likes || 0) + 1;
+          b.classList.add("on", "pop");
+          b.querySelector("span").textContent = it.likes;
+          if (MD.like) MD.like(it.docId).catch(e => console.log("like", e));
+        });
+        info.append(b);
+      }
+      if (it.community) {
+        const r = el("button", "report", t("report"));
+        r.type = "button";
+        r.addEventListener("click", () => {
+          location.href = "mailto:dovudakramjonov4@gmail.com?subject=" + encodeURIComponent("MINEDESIGN report: " + (it.docId || it.title)) +
+            "&body=" + encodeURIComponent("Project: " + it.title + "\nID: " + (it.docId || "-") + "\nReason: ");
+        });
+        info.append(r);
+      }
+      card.append(media, info);
+      grid.append(card);
+    });
+  }
+
+  $$("#filters .filter").forEach(b => b.addEventListener("click", () => {
+    filter = b.dataset.f;
+    $$("#filters .filter").forEach(x => x.classList.toggle("on", x === b));
+    renderGallery();
+  }));
+
+  /* ---------- LIGHTBOX ---------- */
+  const lb = $("#lb");
+  function showLB() {
+    const it = lbList[lbIdx];
+    $("#lbImg").src = it.image; $("#lbImg").alt = titleOf(it);
+    $("#lbTitle").textContent = titleOf(it);
+    $("#lbDesc").textContent = descOf(it);
+    $("#lbCount").textContent = (lbIdx + 1) + " / " + lbList.length;
+    const multi = lbList.length > 1;
+    $("#lbPrev").style.display = $("#lbNext").style.display = multi ? "" : "none";
+  }
+  function openLB(i) { if (i < 0) return; lbIdx = i; showLB(); lb.classList.add("open"); document.body.style.overflow = "hidden"; $("#lbClose").focus(); }
+  function closeLB() { lb.classList.remove("open"); document.body.style.overflow = ""; }
+  function stepLB(d) { lbIdx = (lbIdx + d + lbList.length) % lbList.length; showLB(); }
+  $("#lbClose").onclick = closeLB;
+  $("#lbPrev").onclick = () => stepLB(-1);
+  $("#lbNext").onclick = () => stepLB(1);
+  lb.addEventListener("click", e => { if (e.target === lb || e.target.tagName === "FIGURE") closeLB(); });
+  document.addEventListener("keydown", e => {
+    if (!lb.classList.contains("open")) return;
+    if (e.key === "Escape") closeLB();
+    if (e.key === "ArrowLeft") stepLB(-1);
+    if (e.key === "ArrowRight") stepLB(1);
+  });
+  let tx = null;
+  lb.addEventListener("touchstart", e => tx = e.touches[0].clientX, { passive: true });
+  lb.addEventListener("touchend", e => { if (tx == null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) stepLB(dx < 0 ? 1 : -1); tx = null; });
+
+  /* ---------- API for the 3D and Firebase modules ---------- */
+  MD.setRender = (id, url) => { const it = items.find(i => i.id === id); if (it) { it.image = url; renderGallery(); } };
+  MD.setBA = url => { $("#baImg").src = url; const w = $("#baWait"); if (w) w.remove(); };
+  MD.setProc = (which, url) => {
+    const img = $(which === "clay" ? "#procClay" : "#procFinal");
+    img.src = url; const w = img.nextElementSibling; if (w && w.classList.contains("pv-wait")) w.remove();
+  };
+  MD.renderFailed = () => {
+    ["clay", "final"].forEach(k => MD.setProc(k, "images/hero.jpg"));
+    for (let i = items.length - 1; i >= 0; i--) if (items[i].render) items.splice(i, 1);
+    renderGallery();
+    const w = $("#baWait"); if (w) { w.dataset.i18n = "webgl_fail"; w.textContent = t("webgl_fail"); }
+  };
+  MD.addCommunity = (arr, prepend) => {
+    const mapped = arr.map(x => ({ ...x, id: "c_" + (x.docId || Math.random().toString(36).slice(2)), community: true }));
+    if (prepend) {
+      let at = items.findIndex(i => i.community);
+      if (at < 0) at = items.length;
+      items.splice(at, 0, ...mapped);
+    } else items.push(...mapped);
+    renderGallery();
+  };
+  MD.projectsLoaded = () => { const l = $("#loading"); if (l) l.remove(); };
+  setTimeout(MD.projectsLoaded, 10000);
+
+  /* ---------- BEFORE / AFTER ---------- */
+  const ba = $("#ba");
+  $("#baRange").addEventListener("input", e => ba.style.setProperty("--p", e.target.value + "%"));
+
+  /* ---------- ADD PROJECT FORM ---------- */
+  const form = $("#projectForm"), msg = $("#formMessage"), fileInput = $("#projectImageFile"),
+        urlInput = $("#projectImageUrl"), dropzone = $("#dropzone"), preview = $("#dropPreview"), submitBtn = $("#submitBtn");
+  let chosenName = "";
+  function updateDropText() {
+    const d = $("#dropText"); d.innerHTML = "";
+    const s = el("strong", "", chosenName || t("drop_title"));
+    d.append(s, document.createElement("br"), document.createTextNode(chosenName ? t("drop_change") : t("drop_sub")));
+  }
+  function showPreview(file) {
+    if (!file) return;
+    preview.style.backgroundImage = `url(${URL.createObjectURL(file)})`;
+    preview.textContent = "";
+    chosenName = file.name; updateDropText();
+  }
+  function resetPreview() { preview.style.backgroundImage = ""; preview.textContent = "+"; chosenName = ""; updateDropText(); }
+  fileInput.addEventListener("change", () => showPreview(fileInput.files[0]));
+  ["dragover", "dragenter"].forEach(ev => dropzone.addEventListener(ev, e => { e.preventDefault(); dropzone.classList.add("drag"); }));
+  ["dragleave", "drop"].forEach(ev => dropzone.addEventListener(ev, () => dropzone.classList.remove("drag")));
+  dropzone.addEventListener("drop", e => {
+    e.preventDefault();
+    const f = e.dataTransfer.files[0];
+    if (f && f.type.startsWith("image/")) {
+      try { const dt = new DataTransfer(); dt.items.add(f); fileInput.files = dt.files; } catch (err) {}
+      showPreview(f);
+    }
+  });
+  // Shrink an uploaded image so it fits in Firestore (1 MB per document)
+  function compressImage(file, maxSide = 1000, quality = .75) {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => {
+        const k = Math.min(1, maxSide / Math.max(img.width, img.height));
+        const c = document.createElement("canvas");
+        c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(img.src);
+        resolve(c.toDataURL("image/jpeg", quality));
+      };
+      img.onerror = reject;
+      img.src = URL.createObjectURL(file);
+    });
+  }
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const title = $("#projectTitle").value.trim(), description = $("#projectDescription").value.trim(), cat = $("#projectCat").value;
+    if (!title || !description) return;
+    submitBtn.disabled = true; msg.className = "form-msg"; msg.textContent = t("msg_publishing");
+    let image = urlInput.value.trim();
+    try { if (fileInput.files[0]) image = await compressImage(fileInput.files[0]); }
+    catch (err) { msg.className = "form-msg err"; msg.textContent = t("msg_badimg"); submitBtn.disabled = false; return; }
+    let docId = null;
+    if (MD.saveProject) {
+      try { docId = await MD.saveProject({ title, description, category: cat, image }); msg.className = "form-msg ok"; msg.textContent = t("msg_published"); }
+      catch (err) { console.log(err); msg.className = "form-msg err"; msg.textContent = t("msg_local"); }
+    } else { msg.className = "form-msg err"; msg.textContent = t("msg_local"); }
+    filter = "all";
+    $$("#filters .filter").forEach(x => x.classList.toggle("on", x.dataset.f === "all"));
+    MD.addCommunity([{ title, desc: description, cat, image, likes: 0, docId }], true);
+    form.reset(); resetPreview(); submitBtn.disabled = false;
+    $("#filters").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  /* ---------- CONTACT FORM ---------- */
+  const mForm = $("#msgForm"), mStatus = $("#msgStatus"), mBtn = $("#msgBtn");
+  mForm.addEventListener("submit", async e => {
+    e.preventDefault();
+    const name = $("#mName").value.trim(), reply = $("#mReply").value.trim(), text = $("#mText").value.trim();
+    if (!name || !reply || !text) return;
+    mBtn.disabled = true; mStatus.className = "form-msg"; mStatus.textContent = t("msg_sending");
+    if (MD.sendMessage) {
+      try {
+        await MD.sendMessage({ name, reply, message: text, lang });
+        mStatus.className = "form-msg ok"; mStatus.textContent = t("msg_sent");
+        mForm.reset(); mBtn.disabled = false; return;
+      } catch (err) { console.log(err); }
+    }
+    // Fallback: open the visitor's email app with the message filled in
+    mStatus.className = "form-msg ok"; mStatus.textContent = t("msg_mail");
+    const body = encodeURIComponent(text + "\n\n— " + name + "\n" + reply);
+    location.href = "mailto:dovudakramjonov4@gmail.com?subject=" + encodeURIComponent("MINEDESIGN — " + name) + "&body=" + body;
+    mBtn.disabled = false;
+  });
+
+
+  /* ---------- JOURNEY / BLOG (Instagram-style) ---------- */
+  const seedPosts = [
+    { id: "s-umbrella", key: "jp_umb", image: sketchDataURL(), tags: ["Idea", "Architecture"], date: "2026-12-03", seed: true },
+    { id: "s-donut", key: "jp_donut", image: "images/donut.jpg", tags: ["Blender", "3D"], date: "2026-12-03", seed: true }
+  ];
+  let posts = [...seedPosts], pmIdx = -1, isAdmin = false;
+  let seedLikes;
+  try { seedLikes = JSON.parse(store.get("md_seedlikes") || "{}"); } catch (e) { seedLikes = {}; }
+  const postDate = p => p.createdAt ? new Date(p.createdAt) : new Date(p.date + "T12:00:00");
+  const postCap = p => p.key ? t(p.key) : p.caption;
+  const postLikes = p => p.seed ? (seedLikes[p.id] || 0) : (p.likes || 0);
+  const locale = () => ({ uz: "uz-UZ", ru: "ru-RU", en: "en-GB" })[lang];
+  const fmtDate = d => { try { return d.toLocaleDateString(locale(), { day: "numeric", month: "short", year: "numeric" }); } catch (e) { return d.toDateString(); } };
+  const heart = '<svg viewBox="0 0 24 24"><path d="M12 20.3 4.3 12.8a4.9 4.9 0 0 1 7.7-6 4.9 4.9 0 0 1 7.7 6z"/></svg>';
+
+  function sortPosts() { posts.sort((a, b) => postDate(b) - postDate(a) || (a.seed ? 1 : 0) - (b.seed ? 1 : 0)); }
+  function renderJourney() {
+    sortPosts();
+    const grid = $("#jGrid"); grid.innerHTML = "";
+    posts.forEach((p, i) => {
+      const c = el("button", "j-cell"); c.type = "button";
+      c.style.animationDelay = Math.min(i * 50, 400) + "ms";
+      const img = document.createElement("img"); img.src = p.image; img.alt = postCap(p).slice(0, 80); img.loading = "lazy";
+      const d = el("span", "j-date", fmtDate(postDate(p)));
+      const ov = el("div", "j-ov");
+      const b = el("b"); b.innerHTML = heart; b.append(String(postLikes(p)));
+      ov.append(el("p", "", postCap(p)), b);
+      c.append(img, d, ov);
+      c.addEventListener("click", () => openPost(i));
+      grid.append(c);
+    });
+    if (!posts.length) grid.append(el("p", "j-empty", t("j_empty")));
+    $("#jPosts").textContent = posts.length;
+    $("#jLikes").textContent = posts.reduce((s, p) => s + postLikes(p), 0);
+    const first = posts.length ? Math.min(...posts.map(p => +postDate(p))) : Date.now();
+    $("#jDays").textContent = Math.max(1, Math.floor((Date.now() - first) / 864e5) + 1);
+  }
+
+  const pm = $("#pm");
+  function showPost() {
+    const p = posts[pmIdx];
+    $("#pmImg").src = p.image; $("#pmImg").alt = postCap(p).slice(0, 80);
+    $("#pmDate").textContent = fmtDate(postDate(p));
+    $("#pmCap").textContent = postCap(p);
+    const tg = $("#pmTags"); tg.innerHTML = "";
+    (p.tags || []).forEach(x => tg.append(el("span", "", "#" + x)));
+    const lk = $("#pmLike"), key = p.seed ? p.id : p.docId;
+    lk.classList.toggle("on", liked.has(key));
+    lk.querySelector("span").textContent = postLikes(p);
+    $("#pmDel").hidden = !(isAdmin && !p.seed);
+    $("#pmPrev").style.visibility = $("#pmNext").style.visibility = posts.length > 1 ? "" : "hidden";
+  }
+  function openPost(i) { pmIdx = i; showPost(); pm.classList.add("open"); document.body.style.overflow = "hidden"; $("#pmClose").focus(); }
+  function closeModal(m) { m.classList.remove("open"); if (!$$(".pm.open").length && !lb.classList.contains("open")) document.body.style.overflow = ""; }
+  $("#pmClose").onclick = () => closeModal(pm);
+  $("#pmPrev").onclick = () => { pmIdx = (pmIdx - 1 + posts.length) % posts.length; showPost(); };
+  $("#pmNext").onclick = () => { pmIdx = (pmIdx + 1) % posts.length; showPost(); };
+  $$(".pm").forEach(m => m.addEventListener("click", e => { if (e.target === m) closeModal(m); }));
+  $$("[data-close]").forEach(b => b.addEventListener("click", () => closeModal($("#" + b.dataset.close))));
+  document.addEventListener("keydown", e => {
+    const open = $(".pm.open"); if (!open) return;
+    if (e.key === "Escape") closeModal(open);
+    if (open === pm && e.key === "ArrowLeft") $("#pmPrev").click();
+    if (open === pm && e.key === "ArrowRight") $("#pmNext").click();
+  });
+  $("#pmLike").addEventListener("click", () => {
+    const p = posts[pmIdx], key = p.seed ? p.id : p.docId;
+    if (!key || liked.has(key)) return;
+    liked.add(key); store.set("md_liked", JSON.stringify([...liked]));
+    if (p.seed) { seedLikes[p.id] = (seedLikes[p.id] || 0) + 1; store.set("md_seedlikes", JSON.stringify(seedLikes)); }
+    else { p.likes = (p.likes || 0) + 1; if (MD.likePost) MD.likePost(p.docId).catch(err => console.log("like", err)); }
+    const lk = $("#pmLike"); lk.classList.add("on", "pop"); setTimeout(() => lk.classList.remove("pop"), 400);
+    showPost(); renderJourney();
+  });
+  $("#pmShare").addEventListener("click", async () => {
+    const p = posts[pmIdx], url = location.origin + location.pathname + "#journey";
+    const text = "MINEDESIGN — " + postCap(p).slice(0, 120);
+    try {
+      if (navigator.share) { await navigator.share({ title: "MINEDESIGN", text, url }); return; }
+      await navigator.clipboard.writeText(text + "\n" + url);
+      const sp = $("#pmShare span"); sp.textContent = t("copied"); setTimeout(() => sp.textContent = t("share"), 1800);
+    } catch (e) {}
+  });
+  $("#pmDel").addEventListener("click", async () => {
+    const p = posts[pmIdx];
+    if (!isAdmin || p.seed || !MD.deletePost) return;
+    const btn = $("#pmDel");
+    if (btn.dataset.confirm !== "1") { btn.dataset.confirm = "1"; btn.textContent = t("j_delete_sure"); return; }
+    btn.dataset.confirm = ""; btn.textContent = t("j_delete");
+    try { await MD.deletePost(p.docId); posts.splice(pmIdx, 1); closeModal(pm); renderJourney(); } catch (err) { console.log(err); }
+  });
+
+  /* owner: new post */
+  const cm = $("#cm"), cmFile = $("#cmFile"), cmPrev = $("#cmPrev");
+  let cmName = "";
+  function cmDropText() { const d = $("#cmDropText"); d.innerHTML = ""; d.append(el("strong", "", cmName || t("drop_title")), document.createElement("br"), document.createTextNode(cmName ? t("drop_change") : t("drop_sub"))); }
+  cmFile.addEventListener("change", () => { const f = cmFile.files[0]; if (!f) return; cmPrev.style.backgroundImage = `url(${URL.createObjectURL(f)})`; cmPrev.textContent = ""; cmName = f.name; cmDropText(); });
+  $("#jNew").addEventListener("click", () => { cm.classList.add("open"); document.body.style.overflow = "hidden"; });
+  $("#cmForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const f = cmFile.files[0], caption = $("#cmCap").value.trim(), msgEl = $("#cmMsg"), btn = $("#cmBtn");
+    if (!f || !caption || !MD.savePost) return;
+    btn.disabled = true; msgEl.className = "form-msg"; msgEl.textContent = t("msg_publishing");
+    try {
+      const image = await compressImage(f, 1080, .8);
+      const tags = $("#cmTags").value.split(",").map(x => x.trim().replace(/^#/, "")).filter(Boolean).slice(0, 8);
+      const docId = await MD.savePost({ image, caption, tags });
+      posts.push({ id: docId, docId, image, caption, tags, likes: 0, createdAt: Date.now() });
+      renderJourney();
+      msgEl.className = "form-msg ok"; msgEl.textContent = t("msg_published");
+      $("#cmForm").reset(); cmPrev.style.backgroundImage = ""; cmPrev.textContent = "+"; cmName = ""; cmDropText();
+      setTimeout(() => { closeModal(cm); msgEl.textContent = ""; }, 900);
+    } catch (err) { console.log(err); msgEl.className = "form-msg err"; msgEl.textContent = t("j_err"); }
+    btn.disabled = false;
+  });
+
+  /* owner: login */
+  const lm = $("#lm");
+  $("#adminBtn").addEventListener("click", async () => {
+    if (isAdmin) { if (MD.logout) await MD.logout(); return; }
+    lm.classList.add("open"); document.body.style.overflow = "hidden"; $("#lmEmail").focus();
+  });
+  $("#lmForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const m = $("#lmMsg");
+    if (!MD.login) { m.className = "form-msg err"; m.textContent = t("j_err"); return; }
+    m.className = "form-msg"; m.textContent = "…";
+    try { await MD.login($("#lmEmail").value.trim(), $("#lmPass").value); m.textContent = ""; $("#lmPass").value = ""; closeModal(lm); }
+    catch (err) { console.log(err); m.className = "form-msg err"; m.textContent = t("j_login_err"); }
+  });
+
+  MD.addPosts = list => { const have = new Set(posts.map(p => p.docId)); posts.push(...list.filter(p => !have.has(p.docId))); renderJourney(); };
+  MD.setAdmin = on => {
+    isAdmin = on;
+    $("#jNew").hidden = !on;
+    $("#adminLabel").textContent = on ? t("j_logout") : t("j_owner");
+    if (pm.classList.contains("open")) showPost();
+  };
+
+  /* ---------- APP: offline + install ---------- */
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+    addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(err => console.log("SW", err)));
+  }
+  let installEvt = null;
+  const instBar = $("#installBar");
+  addEventListener("beforeinstallprompt", e => {
+    e.preventDefault(); installEvt = e;
+    if (store.get("md_inst_x") !== "1") setTimeout(() => { instBar.hidden = false; }, 6000);
+  });
+  $("#installBtn").addEventListener("click", async () => {
+    if (!installEvt) return;
+    instBar.hidden = true; installEvt.prompt();
+    try { await installEvt.userChoice; } catch (e) {}
+    installEvt = null;
+  });
+  $("#installX").addEventListener("click", () => { instBar.hidden = true; store.set("md_inst_x", "1"); });
+  addEventListener("appinstalled", () => { instBar.hidden = true; });
+
+  /* ---------- LANGUAGE ---------- */
+  function applyLang() {
+    document.documentElement.lang = lang;
+    $$("[data-i18n]").forEach(e => e.textContent = t(e.dataset.i18n));
+    $$("[data-i18n-html]").forEach(e => e.innerHTML = t(e.dataset.i18nHtml));
+    $$("[data-i18n-ph]").forEach(e => e.placeholder = t(e.dataset.i18nPh));
+    $$("#lang button").forEach(b => b.classList.toggle("on", b.dataset.lang === lang));
+    updateDropText();
+    renderGallery();
+    renderJourney(); cmDropText();
+    $("#adminLabel").textContent = isAdmin ? t("j_logout") : t("j_owner");
+    if (pm.classList.contains("open")) showPost();
+    if (lb.classList.contains("open")) showLB();
+  }
+  $$("#lang button").forEach(b => b.addEventListener("click", () => { lang = b.dataset.lang; store.set("md_lang", lang); applyLang(); }));
+  applyLang();
+
+  /* ---------- HEADER, MENU, SCROLL EFFECTS ---------- */
+  const header = $("#header");
+  $("#year").textContent = new Date().getFullYear();
+  addEventListener("scroll", () => header.classList.toggle("scrolled", scrollY > 30), { passive: true });
+  $("#menuBtn").addEventListener("click", () => document.body.classList.toggle("menu-open"));
+  $$("#nav a").forEach(a => a.addEventListener("click", () => document.body.classList.remove("menu-open")));
+  const links = $$("#nav a");
+  const spyMap = { process: "house", compare: "house" };
+  const spy = new IntersectionObserver(entries => entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const id = spyMap[e.target.id] || e.target.id;
+    links.forEach(l => l.classList.toggle("active", l.hash === "#" + id));
+  }), { rootMargin: "-45% 0px -50% 0px" });
+  $$("main > section[id]").forEach(s => spy.observe(s));
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  }), { threshold: .12 });
+  $$(".reveal").forEach(x => io.observe(x));
+  const pio = new IntersectionObserver(([e]) => { if (e.isIntersecting) { e.target.classList.add("run"); pio.disconnect(); } }, { threshold: .3 });
+  pio.observe($("#processEl"));
+
+  /* hero parallax */
+  const hero = $("#home");
+  const onScroll = () => { const k = Math.min(Math.max(scrollY / innerHeight, 0), 1); hero.style.setProperty("--hs", k.toFixed(3)); };
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+  /* glass spotlight follows the pointer */
+  const GLASS = ".glass, .project-card, .contact-card, .house-feat, .service";
+  document.addEventListener("pointermove", e => {
+    const g = e.target.closest && e.target.closest(GLASS); if (!g) return;
+    const r = g.getBoundingClientRect();
+    g.style.setProperty("--mx", (e.clientX - r.left) + "px"); g.style.setProperty("--my", (e.clientY - r.top) + "px");
+  }, { passive: true });
+
+  /* process: stages cycle like a slideshow */
+  const steps = $$("#processEl .step"), layers = $$("#procVisual .pv-layer"), bar = $("#pvBar");
+  let cur = 0, procVisible = false, t0 = 0;
+  const DUR = 3800;
+  function setStage(i) {
+    cur = i; t0 = performance.now();
+    layers.forEach(l => l.classList.toggle("on", +l.dataset.s === i));
+    steps.forEach((s, k) => s.classList.toggle("active", k === i));
+  }
+  function tick(now) {
+    if (procVisible) {
+      const p = Math.min((now - t0) / DUR, 1);
+      bar.style.width = (p * 100) + "%";
+      if (p >= 1) setStage((cur + 1) % 4);
+    }
+    requestAnimationFrame(tick);
+  }
+  steps.forEach((s, k) => {
+    s.addEventListener("click", () => setStage(k));
+    s.addEventListener("keydown", e => { if (e.key === "Enter") setStage(k); });
+  });
+  const procObs = new IntersectionObserver(([e]) => { procVisible = e.isIntersecting; if (procVisible) t0 = performance.now(); }, { threshold: .25 });
+  procObs.observe($("#process"));
+  setStage(0); requestAnimationFrame(tick);
+
+  /* horizontal gallery: arrows, progress bar, mouse drag */
+  const track = $("#projectList"), prog = $("#gProg");
+  const cardW = () => { const c = track.querySelector(".project-card"); return c ? c.getBoundingClientRect().width + 24 : 400; };
+  $("#gPrev").onclick = () => track.scrollBy({ left: -cardW(), behavior: "smooth" });
+  $("#gNext").onclick = () => track.scrollBy({ left: cardW(), behavior: "smooth" });
+  const updProg = () => {
+    const max = track.scrollWidth - track.clientWidth;
+    const vis = track.scrollWidth ? Math.max(track.clientWidth / track.scrollWidth, .08) : 1;
+    prog.style.width = (vis * 100) + "%";
+    prog.style.transform = `translateX(${max > 0 ? (track.scrollLeft / max) * (1 / vis - 1) * 100 : 0}%)`;
+  };
+  track.addEventListener("scroll", updProg, { passive: true });
+  const trackRO = new ResizeObserver(updProg); trackRO.observe(track);
+  const trackMO = new MutationObserver(updProg); trackMO.observe(track, { childList: true });
+  let drag = null;
+  track.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse" || e.button !== 0) return; drag = { x: e.clientX, s: track.scrollLeft, moved: false }; });
+  addEventListener("pointermove", e => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x;
+    if (Math.abs(dx) > 5) { drag.moved = true; track.style.scrollSnapType = "none"; track.style.scrollBehavior = "auto"; track.scrollLeft = drag.s - dx; }
+  });
+  addEventListener("pointerup", () => {
+    if (!drag) return;
+    const moved = drag.moved; drag = null;
+    track.style.scrollSnapType = ""; track.style.scrollBehavior = "";
+    if (moved) {
+      const stop = ev => { ev.stopPropagation(); ev.preventDefault(); };
+      track.addEventListener("click", stop, { capture: true, once: true });
+      setTimeout(() => track.removeEventListener("click", stop, { capture: true }), 60);
+    }
+  });
+  track.addEventListener("dragstart", e => e.preventDefault());
+
+})();
+</script>
+
+<!-- ============ 3D UMBRELLA HOUSE (three.js) ============ -->
+<script type="module">
+(async () => {
+  const host = document.getElementById("stage");
+  const wrap = document.getElementById("stageWrap");
+  const loadingEl = document.getElementById("stageLoading");
+  const G = MD.geo;
+  const fail = (e) => {
+    if (e) console.log("3D:", e);
+    wrap.classList.add("failed");
+    loadingEl.dataset.i18n = "webgl_fail";
+    loadingEl.textContent = MD.t("webgl_fail");
+    MD.renderFailed();
+  };
+
+  let THREE, OrbitControls;
+  try {
+    THREE = await import("three");
+    ({ OrbitControls } = await import("three/addons/controls/OrbitControls.js"));
+  } catch (e) { fail(e); return; }
+
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+  } catch (e) { fail(e); return; }
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  host.appendChild(renderer.domElement);
+  loadingEl.remove();
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(38, 16 / 9, 0.1, 400);
+  camera.position.set(19, 7.5, 21);
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.target.set(0, 3.4, 0);
+  controls.enableDamping = true;
+  controls.enablePan = false;
+  controls.enableZoom = false;
+  controls.minPolarAngle = 0.12;
+  controls.maxPolarAngle = 1.5;
+  controls.autoRotate = true;
+  controls.autoRotateSpeed = 0.55;
+
+  const { R, N, APEX, TIP, HEM, PR, PH, PL, RUN, canopyY } = G;
+  const TAU = Math.PI * 2;
+
+  /* ----- materials ----- */
+  const M = {
+    fabric: new THREE.MeshStandardMaterial({ vertexColors: true, side: THREE.DoubleSide, roughness: .78 }),
+    gold: new THREE.MeshStandardMaterial({ color: 0xc9a35a, metalness: .85, roughness: .3 }),
+    steel: new THREE.MeshStandardMaterial({ color: 0x2b3136, metalness: .6, roughness: .4 }),
+    stone: new THREE.MeshStandardMaterial({ color: 0xc4bcad, roughness: .9 }),
+    edge: new THREE.MeshStandardMaterial({ color: 0x8a8478, roughness: .9 }),
+    water: new THREE.MeshStandardMaterial({ color: 0x1d3a49, metalness: .5, roughness: .1 }),
+    grass: new THREE.MeshStandardMaterial({ color: 0x3e4f3d, roughness: 1 }),
+    glass: new THREE.MeshStandardMaterial({ color: 0xbfdbe4, transparent: true, opacity: .26, roughness: .05, metalness: .1, side: THREE.DoubleSide, depthWrite: false, emissive: 0xffb35c, emissiveIntensity: 0 }),
+    wood: new THREE.MeshStandardMaterial({ color: 0x8a6a48, roughness: .7 }),
+    sofa: new THREE.MeshStandardMaterial({ color: 0xd9cdb6, roughness: .95 }),
+    rug: new THREE.MeshStandardMaterial({ color: 0x6b5a49, roughness: 1 }),
+    path: new THREE.MeshStandardMaterial({ color: 0xa9a192, roughness: .95, side: THREE.DoubleSide }),
+    leaf: new THREE.MeshStandardMaterial({ color: 0x506d46, roughness: .9, flatShading: true }),
+    trunk: new THREE.MeshStandardMaterial({ color: 0x4a3a2c, roughness: 1 }),
+    glow: new THREE.MeshBasicMaterial({ color: 0xffd59a })
+  };
+  const mesh = (geo, mat, { cast = false, receive = false } = {}) => { const m = new THREE.Mesh(geo, mat); m.castShadow = cast; m.receiveShadow = receive; return m; };
+
+  /* ----- ground, rain garden ----- */
+  const ground = mesh(new THREE.CircleGeometry(90, 72), M.grass, { receive: true });
+  ground.rotation.x = -Math.PI / 2; scene.add(ground);
+  const water = mesh(new THREE.RingGeometry(7.55, 9.4, 128), M.water, { receive: true });
+  water.rotation.x = -Math.PI / 2; water.position.y = .05; scene.add(water);
+  const rim = mesh(new THREE.RingGeometry(9.4, 9.85, 128), M.edge, { receive: true });
+  rim.rotation.x = -Math.PI / 2; rim.position.y = .07; scene.add(rim);
+
+  /* ----- plinth + terrace ----- */
+  const plinth = mesh(new THREE.CylinderGeometry(7.4, 7.5, PL, 96), M.stone, { cast: true, receive: true });
+  plinth.position.y = PL / 2; scene.add(plinth);
+  const step = mesh(new THREE.BoxGeometry(1.8, .22, .7), M.stone, { receive: true });
+  step.position.set(0, .11, 7.75); scene.add(step);
+
+  /* ----- glass pavilion (8 facets, one under each rib) ----- */
+  const thetaStart = 3 * Math.PI / 8;
+  const glass = mesh(new THREE.CylinderGeometry(PR, PR, PH, 8, 1, true, thetaStart), M.glass);
+  glass.position.y = PL + PH / 2; glass.renderOrder = 2; scene.add(glass);
+  for (let k = 0; k < 8; k++) {
+    const a = (k + .5) / 8 * TAU;
+    const mull = mesh(new THREE.BoxGeometry(.1, PH, .1), M.steel, { cast: true });
+    mull.position.set(Math.cos(a) * PR, PL + PH / 2, Math.sin(a) * PR); scene.add(mull);
+  }
+  const proof = mesh(new THREE.CylinderGeometry(PR + .35, PR + .35, .28, 8, 1, false, thetaStart), M.stone, { cast: true, receive: true });
+  proof.position.y = PL + PH + .14; scene.add(proof);
+  const ring = mesh(new THREE.CylinderGeometry(PR + .05, PR + .05, .12, 8, 1, false, thetaStart), M.steel);
+  ring.position.y = PL + .06; scene.add(ring);
+
+  /* ----- interior ----- */
+  const rug = mesh(new THREE.CircleGeometry(2.9, 48), M.rug, { receive: true });
+  rug.rotation.x = -Math.PI / 2; rug.position.y = PL + .01; scene.add(rug);
+  const sofa = mesh(new THREE.TorusGeometry(2.45, .32, 12, 60, Math.PI * 1.25), M.sofa, { cast: true, receive: true });
+  sofa.rotation.x = Math.PI / 2; sofa.rotation.z = Math.PI * .9; sofa.position.y = PL + .32; scene.add(sofa);
+  const table = mesh(new THREE.CylinderGeometry(1.05, 1.05, .08, 40), M.wood, { cast: true, receive: true });
+  table.position.y = PL + .72; scene.add(table);
+  const tleg = mesh(new THREE.CylinderGeometry(.5, .6, .7, 24), M.wood);
+  tleg.position.y = PL + .35; scene.add(tleg);
+  [[-3.2, 1.2], [2.8, -2.2]].forEach(([x, z]) => {
+    const pot = mesh(new THREE.CylinderGeometry(.3, .24, .5, 16), M.stone, { cast: true }); pot.position.set(x, PL + .25, z); scene.add(pot);
+    const pl = mesh(new THREE.IcosahedronGeometry(.55, 1), M.leaf, { cast: true }); pl.position.set(x, PL + .95, z); scene.add(pl);
+  });
+
+  /* ----- central column (umbrella shaft) ----- */
+  const colH = APEX + .9;
+  const column = mesh(new THREE.CylinderGeometry(.2, .28, colH, 24), M.steel, { cast: true });
+  column.position.y = colH / 2; scene.add(column);
+  const finial = mesh(new THREE.ConeGeometry(.17, .75, 20), M.gold, { cast: true });
+  finial.position.y = colH + .37; scene.add(finial);
+  const runner = mesh(new THREE.TorusGeometry(.32, .08, 10, 28), M.gold, { cast: true });
+  runner.rotation.x = Math.PI / 2; runner.position.y = RUN; scene.add(runner);
+
+  /* ----- canopy: 8 panels with scalloped hem ----- */
+  const US = 22, VS = 14, pos = [], col = [], idx = [];
+  const cA = new THREE.Color(0xf0ebdf), cB = new THREE.Color(0xe0d4bb);
+  for (let i = 0; i < N; i++) {
+    const base = pos.length / 3, c = i % 2 ? cB : cA;
+    for (let a = 0; a <= US; a++) {
+      const u = a / US;
+      for (let b = 0; b <= VS; b++) {
+        const v = b / VS, s = Math.sin(Math.PI * v);
+        const ang = (i + v) / N * TAU;
+        const r = u * R * (1 - .075 * s * Math.pow(u, 1.2));
+        const y = canopyY(u * R) + HEM * s * Math.pow(u, 3);
+        pos.push(Math.cos(ang) * r, y, Math.sin(ang) * r);
+        col.push(c.r, c.g, c.b);
+      }
+    }
+    for (let a = 0; a < US; a++) for (let b = 0; b < VS; b++) {
+      const p = base + a * (VS + 1) + b, q = p + VS + 1;
+      idx.push(p, q, p + 1, p + 1, q, q + 1);
+    }
+  }
+  const cg = new THREE.BufferGeometry();
+  cg.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  cg.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
+  cg.setIndex(idx); cg.computeVertexNormals();
+  scene.add(mesh(cg, M.fabric, { cast: true }));
+
+  /* ----- ribs, struts, tips ----- */
+  const tipGlows = new THREE.Group(); scene.add(tipGlows);
+  const tips = [];
+  for (let i = 0; i < N; i++) {
+    const a = i / N * TAU, ca = Math.cos(a), sa = Math.sin(a), pts = [];
+    for (let k = 0; k <= 16; k++) { const u = k / 16; pts.push(new THREE.Vector3(ca * u * R, canopyY(u * R), sa * u * R)); }
+    scene.add(mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 32, .07, 6), M.gold, { cast: true }));
+    const mid = new THREE.Vector3(ca * R * .5, canopyY(R * .5) - .05, sa * R * .5);
+    scene.add(mesh(new THREE.TubeGeometry(new THREE.LineCurve3(new THREE.Vector3(ca * .3, RUN, sa * .3), mid), 4, .045, 6), M.gold, { cast: true }));
+    const tip = new THREE.Vector3(ca * R, TIP, sa * R); tips.push(tip);
+    const cap = mesh(new THREE.SphereGeometry(.13, 12, 10), M.gold); cap.position.copy(tip); scene.add(cap);
+    const g = new THREE.Mesh(new THREE.SphereGeometry(.09, 10, 8), M.glow); g.position.set(ca * (R - .35), TIP - .12, sa * (R - .35)); tipGlows.add(g);
+  }
+
+  /* ----- garden path curling like an umbrella handle ----- */
+  const pc = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(0, 0, 8.1), new THREE.Vector3(0, 0, 10.5), new THREE.Vector3(0, 0, 13.5),
+    new THREE.Vector3(.5, 0, 16.4), new THREE.Vector3(2.5, 0, 18.3), new THREE.Vector3(4.7, 0, 17.4), new THREE.Vector3(5.3, 0, 15.2)
+  ]);
+  const PS = 120, pp = [], pi = [];
+  for (let k = 0; k <= PS; k++) {
+    const p = pc.getPointAt(k / PS), tg = pc.getTangentAt(k / PS), w = .75;
+    const sx = tg.z * w, sz = -tg.x * w;
+    pp.push(p.x + sx, .1, p.z + sz, p.x - sx, .1, p.z - sz);
+    if (k < PS) { const o = k * 2; pi.push(o, o + 2, o + 1, o + 1, o + 2, o + 3); }
+  }
+  const pg = new THREE.BufferGeometry();
+  pg.setAttribute("position", new THREE.Float32BufferAttribute(pp, 3)); pg.setIndex(pi); pg.computeVertexNormals();
+  scene.add(mesh(pg, M.path, { receive: true }));
+
+  /* ----- trees ----- */
+  [[14, -9, 1.2], [-15, -6, 1.4], [-12, 12, 1.1], [15.5, 8, 1.3], [3, -16, 1.5], [-5, 17, 1.2], [-19, 3, 1.0]].forEach(([x, z, s]) => {
+    const tr = mesh(new THREE.CylinderGeometry(.12 * s, .18 * s, 1.7 * s, 8), M.trunk, { cast: true }); tr.position.set(x, .85 * s, z); scene.add(tr);
+    const cr = mesh(new THREE.IcosahedronGeometry(1.35 * s, 1), M.leaf, { cast: true }); cr.position.set(x, 2.5 * s, z); scene.add(cr);
+  });
+
+  /* ----- lights ----- */
+  const hemi = new THREE.HemisphereLight(0xdfe9ef, 0x3c4436, 1.5); scene.add(hemi);
+  const sun = new THREE.DirectionalLight(0xffffff, 2.2);
+  sun.position.set(14, 24, 10); sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048);
+  Object.assign(sun.shadow.camera, { left: -22, right: 22, top: 22, bottom: -22, near: 1, far: 80 });
+  sun.shadow.camera.updateProjectionMatrix();
+  sun.shadow.bias = -.0004; sun.shadow.normalBias = .03;
+  scene.add(sun);
+  const inner = new THREE.PointLight(0xffc982, 8, 14, 2); inner.position.set(0, PL + 2.4, 0); scene.add(inner);
+  const under = new THREE.PointLight(0xffd9a0, 0, 16, 2); under.position.set(0, 5.6, 0); scene.add(under);
+
+  /* ----- rain ----- */
+  const rainGroup = new THREE.Group(); scene.add(rainGroup);
+  const RN = 2600, rp = new Float32Array(RN * 6), rd = new Float32Array(RN * 4);
+  const spawn = (i, top) => {
+    const a = Math.random() * TAU, r = Math.sqrt(Math.random()) * 30;
+    rd[i * 4] = Math.cos(a) * r; rd[i * 4 + 2] = Math.sin(a) * r;
+    rd[i * 4 + 1] = top ? 18 + Math.random() * 6 : Math.random() * 24;
+    rd[i * 4 + 3] = 16 + Math.random() * 7;
+  };
+  for (let i = 0; i < RN; i++) spawn(i, false);
+  const rgeo = new THREE.BufferGeometry(); rgeo.setAttribute("position", new THREE.BufferAttribute(rp, 3));
+  const rmat = new THREE.LineBasicMaterial({ color: 0xcfdbe3, transparent: true, opacity: .45 });
+  const rainLines = new THREE.LineSegments(rgeo, rmat); rainLines.frustumCulled = false; rainGroup.add(rainLines);
+
+  const DP = 7, dp = new Float32Array(N * DP * 6);
+  const dgeo = new THREE.BufferGeometry(); dgeo.setAttribute("position", new THREE.BufferAttribute(dp, 3));
+  const drips = new THREE.LineSegments(dgeo, new THREE.LineBasicMaterial({ color: 0xe6eef2, transparent: true, opacity: .8 }));
+  drips.frustumCulled = false; rainGroup.add(drips);
+
+  const ripples = [];
+  const rippleGeo = new THREE.RingGeometry(.22, .28, 40);
+  tips.forEach((tp, i) => {
+    for (let j = 0; j < 2; j++) {
+      const m = new THREE.Mesh(rippleGeo, new THREE.MeshBasicMaterial({ color: 0xdfe9ef, transparent: true, opacity: 0, depthWrite: false }));
+      m.rotation.x = -Math.PI / 2; m.position.set(tp.x, .07, tp.z);
+      ripples.push({ m, off: j * .5 + i * .13 }); rainGroup.add(m);
+    }
+  });
+
+  let time = 0;
+  function updateRain(dt) {
+    for (let i = 0; i < RN; i++) {
+      const o = i * 4;
+      rd[o + 1] -= rd[o + 3] * dt;
+      const x = rd[o], z = rd[o + 2], r = Math.hypot(x, z);
+      const floor = r < R * .98 ? canopyY(r) : (r > 7.4 && r < 9.85 ? .06 : 0);
+      if (rd[o + 1] < floor) { spawn(i, true); }
+      const p = i * 6, y = rd[o + 1];
+      rp[p] = rd[o]; rp[p + 1] = y; rp[p + 2] = rd[o + 2];
+      rp[p + 3] = rd[o] + .06; rp[p + 4] = y + .6; rp[p + 5] = rd[o + 2] + .03;
+    }
+    rgeo.attributes.position.needsUpdate = true;
+    const H = TIP - .06;
+    tips.forEach((tp, i) => {
+      for (let k = 0; k < DP; k++) {
+        const ph = ((time * 1.3 + k / DP + i * .17) % 1);
+        const y = TIP - .05 - ph * ph * H;
+        const p = (i * DP + k) * 6;
+        dp[p] = tp.x; dp[p + 1] = y; dp[p + 2] = tp.z;
+        dp[p + 3] = tp.x; dp[p + 4] = y + .28; dp[p + 5] = tp.z;
+      }
+    });
+    dgeo.attributes.position.needsUpdate = true;
+    ripples.forEach(({ m, off }) => {
+      const ph = (time * .7 + off) % 1;
+      m.scale.setScalar(1 + ph * 5); m.material.opacity = (1 - ph) * .55;
+    });
+  }
+  updateRain(0);
+
+  /* ----- day / night ----- */
+  const state = { night: false };
+  function setNight(n) {
+    const bg = new THREE.Color(n ? 0x0b1218 : 0x9fadb6);
+    scene.background = bg;
+    scene.fog = new THREE.Fog(bg, 45, 120);
+    hemi.color.set(n ? 0x2f4258 : 0xdfe9ef); hemi.groundColor.set(n ? 0x0b0f12 : 0x3c4436); hemi.intensity = n ? .35 : 1.5;
+    sun.color.set(n ? 0x9fb4d6 : 0xffffff); sun.intensity = n ? .35 : 2.2;
+    inner.intensity = n ? 55 : 8;
+    under.intensity = n ? 40 : 0;
+    M.glass.emissiveIntensity = n ? .32 : 0;
+    tipGlows.visible = n;
+    rmat.opacity = n ? .3 : .45;
+    renderer.toneMappingExposure = n ? 1.2 : .95;
+  }
+  setNight(false);
+
+  /* ----- size, loop ----- */
+  function resize() {
+    const w = host.clientWidth, h = host.clientHeight;
+    if (!w || !h) return;
+    renderer.setSize(w, h);
+    camera.aspect = w / h; camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(resize).observe(host); resize();
+
+  let visible = true;
+  new IntersectionObserver(([e]) => visible = e.isIntersecting).observe(host);
+  const clock = new THREE.Clock();
+  renderer.setAnimationLoop(() => {
+    const dt = Math.min(clock.getDelta(), .05);
+    if (!visible) return;
+    time += dt;
+    if (rainGroup.visible) updateRain(dt);
+    if (tour) stepTour(dt); else controls.update();
+    renderer.render(scene, camera);
+  });
+
+  /* ----- controls UI ----- */
+  /* ----- guided tour ----- */
+  const tourBtn = wrap.querySelector('[data-act="tour"]'), cap = document.getElementById("tourCap");
+  const capNum = document.getElementById("tourNum"), capText = document.getElementById("tourText");
+  const V = a => new THREE.Vector3(...a);
+  const HOME = { p: V([19, 7.5, 21]), t: V([0, 3.4, 0]) };
+  const WPS = [
+    { p: V([0, 3.2, 23]), t: V([0, 3.6, 0]) },
+    { p: V([6.3, 4.4, 2.4]), t: V([0, 6.5, 0]) },
+    { p: V([2.6, 1.9, 1.2]), t: V([-2, 2.6, 3.8]) },
+    { p: V([.01, 38, 9]), t: V([0, 0, 0]) }
+  ];
+  let tour = null, rotatePref = true;
+  const lookT = new THREE.Vector3();
+  const ease = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+  function startTour() {
+    tour = { legs: [...WPS.map((w, i) => ({ to: w, cap: i + 1, dur: 3.2, hold: 2.4 })), { to: HOME, cap: 0, dur: 2.6, hold: 0 }],
+             i: 0, el: 0, shown: false, from: { p: camera.position.clone(), t: controls.target.clone() } };
+    controls.enabled = false; controls.autoRotate = false; tourBtn.classList.add("on");
+  }
+  function cancelTour() {
+    if (!tour) return;
+    cap.classList.remove("on");
+    tour = { legs: [{ to: HOME, cap: 0, dur: 1.4, hold: 0 }], i: 0, el: 0, shown: false, from: { p: camera.position.clone(), t: lookT.clone() } };
+  }
+  function stepTour(dt) {
+    const L = tour.legs[tour.i];
+    tour.el += dt;
+    const k = Math.min(tour.el / L.dur, 1), e = ease(k);
+    camera.position.lerpVectors(tour.from.p, L.to.p, e);
+    lookT.lerpVectors(tour.from.t, L.to.t, e);
+    camera.lookAt(lookT);
+    if (L.cap && !tour.shown && k > .35) {
+      tour.shown = true;
+      capNum.textContent = "0" + L.cap + " / 0" + WPS.length;
+      capText.dataset.i18n = "tour_" + L.cap; capText.textContent = MD.t("tour_" + L.cap);
+      cap.classList.add("on");
+    }
+    if (tour.el >= L.dur + L.hold) {
+      cap.classList.remove("on");
+      tour.from = { p: L.to.p.clone(), t: L.to.t.clone() };
+      tour.i++; tour.el = 0; tour.shown = false;
+      if (tour.i >= tour.legs.length) {
+        tour = null;
+        controls.target.copy(HOME.t); camera.position.copy(HOME.p);
+        controls.enabled = true; controls.autoRotate = rotatePref; tourBtn.classList.remove("on");
+      }
+    }
+  }
+  renderer.domElement.addEventListener("pointerdown", cancelTour);
+
+  wrap.querySelectorAll("[data-act]").forEach(b => b.addEventListener("click", () => {
+    const act = b.dataset.act;
+    if (act === "tour") { if (tour) cancelTour(); else startTour(); return; }
+    if (tour && (act === "zin" || act === "zout")) return;
+    if (act === "rotate") { rotatePref = !rotatePref; b.classList.toggle("on", rotatePref); if (!tour) controls.autoRotate = rotatePref; return; }
+    if (act === "rain") { rainGroup.visible = !rainGroup.visible; b.classList.toggle("on", rainGroup.visible); }
+    if (act === "night") { state.night = !state.night; setNight(state.night); b.classList.toggle("on", state.night); }
+    if (act === "zin" || act === "zout") {
+      const v = camera.position.clone().sub(controls.target);
+      v.setLength(Math.min(50, Math.max(11, v.length() * (act === "zin" ? .82 : 1.22))));
+      camera.position.copy(controls.target).add(v);
+    }
+  }));
+
+  /* ----- renders for the gallery and the sketch/render slider ----- */
+  const clayMat = new THREE.MeshStandardMaterial({ color: 0xebe6dc, roughness: .92 });
+  function capture({ pos, target, night, rain, fov = 38, w = 1200, h = 900, fog = true, clay = false }) {
+    const size = renderer.getSize(new THREE.Vector2()), pr = renderer.getPixelRatio();
+    const keep = { pos: camera.position.clone(), fov: camera.fov, aspect: camera.aspect, q: camera.quaternion.clone(), rain: rainGroup.visible };
+    renderer.setPixelRatio(1); renderer.setSize(w, h, false);
+    setNight(night); rainGroup.visible = rain; if (!fog) scene.fog = null;
+    camera.position.set(...pos); camera.fov = fov; camera.aspect = w / h; camera.updateProjectionMatrix();
+    camera.lookAt(new THREE.Vector3(...target));
+    if (clay) { scene.overrideMaterial = clayMat; glass.visible = false; }
+    renderer.render(scene, camera);
+    const url = renderer.domElement.toDataURL("image/jpeg", .86);
+    scene.overrideMaterial = null; glass.visible = true;
+    renderer.setPixelRatio(pr); renderer.setSize(size.x, size.y, false);
+    camera.position.copy(keep.pos); camera.quaternion.copy(keep.q); camera.fov = keep.fov; camera.aspect = keep.aspect; camera.updateProjectionMatrix();
+    rainGroup.visible = keep.rain; setNight(state.night);
+    return url;
+  }
+  const shots = [
+    ["day", { pos: [17, 6.5, 19], target: [0, 3.6, 0], night: false, rain: false }],
+    ["night", { pos: [-19, 4.2, 15], target: [0, 3.8, 0], night: true, rain: true }],
+    ["under", { pos: [6.3, 4.4, 2.4], target: [0, 6.5, 0], night: true, rain: true, fov: 66 }],
+    ["inside", { pos: [3.2, 1.9, .8], target: [-2, 2.8, 3.8], night: true, rain: true, fov: 64 }],
+    ["aerial", { pos: [.01, 36, 10], target: [0, 0, 1], night: false, rain: false, fov: 40 }]
+  ];
+  setTimeout(() => {
+    try {
+      shots.forEach(([id, o], k) => setTimeout(() => {
+        const url = capture(o); MD.setRender(id, url);
+        if (id === "day") MD.setProc("final", url);
+      }, k * 120));
+      setTimeout(() => MD.setProc("clay", capture({ pos: [17, 6.5, 19], target: [0, 3.6, 0], night: false, rain: false, clay: true, w: 1600, h: 900 })), shots.length * 120 + 60);
+      setTimeout(() => MD.setBA(capture({ pos: [0, 4.2, 70], target: [0, 4.2, 0], night: false, rain: true, fov: 13, w: 1600, h: 1000, fog: false })), shots.length * 120);
+    } catch (e) { console.log("capture", e); }
+  }, 400);
+})();
+</script>
+
+<!-- ============ FIREBASE (projects, likes, messages) ============ -->
+<script type="module">
+(async () => {
+  const firebaseConfig = {
+    apiKey: "AIzaSyA1tpxY6qZJqxFdNGPkpuEvsy3xAV0GZM",
+    authDomain: "minedesign-22b18.firebaseapp.com",
+    projectId: "minedesign-22b18",
+    storageBucket: "minedesign-22b18.firebasestorage.app",
+    messagingSenderId: "839587424393",
+    appId: "1:839587424393:web:49e61a2baca4855170be58",
+    measurementId: "G-X5QSCDJTV"
+  };
+  try {
+    const [{ initializeApp }, fs] = await Promise.all([
+      import("https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js"),
+      import("https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js")
+    ]);
+    const { getFirestore, collection, addDoc, getDocs, query, orderBy, serverTimestamp, doc, updateDoc, deleteDoc, increment } = fs;
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    // Blog posts + owner sign-in
+    MD.likePost = id => updateDoc(doc(db, "posts", id), { likes: increment(1) });
+    import("https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js").then(({ getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged }) => {
+      const auth = getAuth(app);
+      MD.login = (email, pass) => signInWithEmailAndPassword(auth, email, pass);
+      MD.logout = () => signOut(auth);
+      onAuthStateChanged(auth, u => MD.setAdmin(!!u));
+      MD.savePost = async p => (await addDoc(collection(db, "posts"), { ...p, likes: 0, createdAt: serverTimestamp() })).id;
+      MD.deletePost = id => deleteDoc(doc(db, "posts", id));
+    }).catch(e => console.log("Auth:", e));
+    getDocs(query(collection(db, "posts"), orderBy("createdAt", "desc"))).then(ps => {
+      const list = [];
+      ps.forEach(d => { const x = d.data(); list.push({ id: d.id, docId: d.id, image: x.image || "", caption: x.caption || "", tags: x.tags || [], likes: x.likes || 0, createdAt: x.createdAt && x.createdAt.toMillis ? x.createdAt.toMillis() : Date.now() }); });
+      if (list.length) MD.addPosts(list);
+    }).catch(e => console.log("Posts:", e));
+
+    MD.saveProject = async p => (await addDoc(collection(db, "projects"), { ...p, likes: 0, createdAt: serverTimestamp() })).id;
+    MD.like = id => updateDoc(doc(db, "projects", id), { likes: increment(1) });
+    MD.sendMessage = m => addDoc(collection(db, "messages"), { ...m, createdAt: serverTimestamp() });
+
+    let snap;
+    try { snap = await getDocs(query(collection(db, "projects"), orderBy("createdAt", "desc"))); }
+    catch (e) { snap = await getDocs(collection(db, "projects")); }
+    const list = [];
+    snap.forEach(d => {
+      const x = d.data();
+      list.push({ title: x.title || "", desc: x.description || "", cat: x.category || "concept", image: x.image || "", likes: x.likes || 0, docId: d.id });
+    });
+    if (list.length) MD.addCommunity(list, false);
+  } catch (e) {
+    console.log("Firebase:", e);
+  }
+  MD.projectsLoaded();
+})();
+</script>
+</body>
+</html>

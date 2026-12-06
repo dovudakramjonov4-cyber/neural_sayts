@@ -1,0 +1,27 @@
+{
+  "name": "MINEDESIGN — Architecture Studio",
+  "short_name": "MINEDESIGN",
+  "description": "3D architecture, the Umbrella House concept and a learning blog. Build · Design · Create.",
+  "id": "./",
+  "start_url": "./?source=app",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0e151b",
+  "theme_color": "#0e151b",
+  "lang": "uz",
+  "dir": "ltr",
+  "categories": ["design", "lifestyle", "education"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    { "src": "og-image.jpg", "sizes": "1200x630", "type": "image/jpeg", "form_factor": "wide", "label": "MINEDESIGN home page" }
+  ],
+  "shortcuts": [
+    { "name": "3D Umbrella House", "short_name": "3D House", "url": "./#house", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Blog", "short_name": "Blog", "url": "./#journey", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

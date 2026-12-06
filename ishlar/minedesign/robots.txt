@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dovudakramjonov4-cyber.github.io/minedesigm-site/sitemap.xml

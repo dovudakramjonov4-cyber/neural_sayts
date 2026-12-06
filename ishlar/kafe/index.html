@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lola kafe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a warm neighbourhood kafe, appetising and homely
+   IDEA a printed paper menu on the table, with a tandir-baked lepyoshka stamp
+   PICTURE a big steaming plov dish with a non and tea pot drawn on a tile-red field
+   COLOUR pomegranate red #b8232f dominant, warm white ground, saffron #f2b134 accent, deep brown ink
+   TYPE Yeseva One display + Nunito Sans
+   LAYOUT nav, hero split title/picture on red field, menu with tabs and a sticky basket, info band, footer */
+:root{color-scheme:light dark;--bg:light-dark(#fffaf3,#1d1412);--bg2:light-dark(#fbeee0,#2a1d1a);--ink:light-dark(#3a1f17,#f6e9de);--mute:light-dark(#7a5a4c,#c7ad9e);--red:#b8232f;--sf:#f2b134;--line:light-dark(#ecd9c6,#3e2b26)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Yeseva One",Georgia,serif;font-weight:400;letter-spacing:-.01em;line-height:1.05;margin:0}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.in{max-width:1180px;margin-inline:auto}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sf);outline-offset:2px}
+.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.demo{background:#3a1f17;color:#f6e9de;text-align:center;font-size:14px;padding:8px 16px}
+.demo a{color:var(--sf)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="demo">Namuna sayt: kafe, taomlar va narxlar o'ylab topilgan · <a href="../../">NEURALsayts</a> ishi</div>
+
+<style>
+.hero{background:var(--red);color:#fff;overflow:hidden}
+.nav{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;padding-bottom:clamp(20px,3vw,40px)}
+.nav b{font-family:"Yeseva One",serif;font-size:28px;font-weight:400}
+.nav nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:4px 20px}
+.nav a{color:#fff;text-decoration:none;opacity:.9;padding:6px 0}
+.hg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px 40px;align-items:center}
+.hero h1{font-size:clamp(42px,6.4vw,78px)}
+.hero p{font-size:19px;color:#ffe3d6;max-width:40ch;margin:16px 0 24px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 22px;border-radius:999px;font-weight:800;text-decoration:none;border:0}
+.btn.s{background:var(--sf);color:#3a1f17}
+.btn.w{background:rgba(255,255,255,.14);color:#fff;border:2px solid rgba(255,255,255,.5)}
+.chips{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;color:#ffe3d6;font-size:15px}
+.chips b{color:#fff;display:block;font-size:20px}
+.pic svg{display:block;width:100%;height:auto}
+@media(max-width:780px){.hg{grid-template-columns:1fr}.pic{max-width:520px}}
+</style>
+<header class="hero band">
+  <div class="in">
+    <div class="nav"><b>Lola kafe</b><nav><a href="#menu">Menyu</a><a href="#info">Manzil</a><a href="#info">Aloqa</a></nav></div>
+    <div class="hg">
+      <div>
+        <h1>Uydagidek osh, tandirdan issiq non</h1>
+        <p>Chirchiq markazidagi oilaviy kafe. Har kuni ertalab damlangan osh, kabob va lag'mon. Buyurtmani shu yerda yig'ib, Telegram orqali yuboring.</p>
+        <div class="cta"><a class="btn s" href="#menu">Menyuni ko'rish</a><a class="btn w" href="#info">Qayerdamiz</a></div>
+        <div class="chips"><span><b>08:00–23:00</b>har kuni</span><span><b>30–40 daq</b>yetkazib berish</span><span><b>120 o'rin</b>to'y va ziyofatlar</span></div>
+      </div>
+      <div class="pic" aria-hidden="true">
+        <svg viewBox="0 0 520 400">
+          <defs><radialGradient id="pl" cx=".45" cy=".4"><stop offset="0" stop-color="#ffd36b"/><stop offset=".7" stop-color="#e59a2b"/><stop offset="1" stop-color="#b86a14"/></radialGradient>
+          <linearGradient id="dish" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e6ddd3"/></linearGradient></defs>
+          <ellipse cx="250" cy="330" rx="230" ry="44" fill="#8f1621"/>
+          <ellipse cx="250" cy="300" rx="210" ry="70" fill="url(#dish)"/>
+          <ellipse cx="250" cy="292" rx="210" ry="66" fill="none" stroke="#1f4fa3" stroke-width="6" stroke-dasharray="20 10"/>
+          <path d="M80 290 Q250 120 420 290 Q250 330 80 290Z" fill="url(#pl)"/>
+                    <g id="rice"></g>
+          <path d="M175 236 l40 -22 l18 30 l-42 18z" fill="#6e2a12"/><path d="M255 222 l42 -8 l6 32 l-44 6z" fill="#7a3216"/><path d="M300 250 l36 -16 l14 28 l-38 14z" fill="#6e2a12"/>
+          <ellipse cx="240" cy="200" rx="22" ry="16" fill="#f3e6c6"/><ellipse cx="240" cy="196" rx="14" ry="9" fill="#fff6dc"/>
+          <g stroke="#fff" stroke-width="3" fill="none" opacity=".75" stroke-linecap="round"><path d="M200 170 q-10 -20 0 -40 q10 -20 0 -40"><animate attributeName="opacity" values=".2;.8;.2" dur="3s" repeatCount="indefinite"/></path><path d="M260 160 q-10 -20 0 -40 q10 -20 0 -40"><animate attributeName="opacity" values=".8;.2;.8" dur="3s" repeatCount="indefinite"/></path></g>
+          <!-- non -->
+          <circle cx="455" cy="120" r="58" fill="#c97a2b"/><circle cx="455" cy="120" r="40" fill="#e9b26a"/>
+          <g id="dots"></g>
+          <!-- choynak -->
+          <g transform="translate(20 70)"><ellipse cx="60" cy="96" rx="52" ry="12" fill="#8f1621"/><path d="M20 90 Q10 30 60 28 Q110 30 100 90Z" fill="#fff"/><path d="M20 70 h80" stroke="#1f4fa3" stroke-width="8"/><path d="M100 50 q30 -6 34 -30" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round"/><rect x="50" y="16" width="20" height="14" rx="5" fill="#1f4fa3"/></g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+.mh{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin-bottom:18px}
+.mh h2{font-size:clamp(34px,4.4vw,52px)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs button{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:none;font-weight:700}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.mg{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px;align-items:start}
+.list{display:grid;gap:0}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px 16px;align-items:center;padding:16px 0;border-bottom:2px dotted var(--line)}
+.it h3{font-family:"Nunito Sans",sans-serif;font-weight:800;font-size:19px}
+.it p{grid-column:1;margin:0;color:var(--mute);font-size:15px}
+.it .pr{grid-row:1/3;grid-column:2;font-weight:800;font-size:18px}
+.it .add{grid-row:1/3;grid-column:3;width:44px;height:44px;border-radius:50%;border:0;background:var(--red);color:#fff;font-size:24px;line-height:1}
+.it .q{grid-row:1/3;grid-column:3;display:flex;align-items:center;gap:6px}
+.it .q button{width:36px;height:36px;border-radius:50%;border:2px solid var(--red);background:none;color:var(--red);font-weight:800;font-size:18px}
+.it .q span{min-width:1.4em;text-align:center;font-weight:800}
+.bask{position:sticky;top:16px;background:var(--bg2);border-radius:20px;padding:22px;display:grid;gap:12px}
+.bask h3{font-size:26px}
+.bl{display:grid;gap:6px;font-size:15px;max-height:260px;overflow:auto}
+.bl div{display:flex;justify-content:space-between;gap:10px}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:20px;border-top:2px solid var(--line);padding-top:10px}
+.bask input{min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-size:16px;padding:0 12px;width:100%}
+.send{min-height:52px;border:0;border-radius:999px;background:var(--red);color:#fff;font-weight:800;text-align:center;text-decoration:none;display:grid;place-items:center}
+.send[aria-disabled=true]{opacity:.45;pointer-events:none}
+.empty{color:var(--mute);font-size:15px;margin:0}
+@media(max-width:860px){.mg{grid-template-columns:1fr}.bask{position:static}}
+</style>
+<main class="band" id="menu">
+  <div class="in">
+    <div class="mh"><h2>Menyu</h2><div class="tabs" id="tabs"></div></div>
+    <div class="mg">
+      <div class="list" id="list"></div>
+      <aside class="bask" aria-live="polite">
+        <h3>Buyurtmangiz</h3>
+        <div class="bl" id="bl"></div>
+        <div class="tot"><span>Jami</span><span class="n" id="tot">0 so'm</span></div>
+        <input id="adr" placeholder="Manzil yoki «Olib ketaman»" aria-label="Manzil">
+        <a class="send" id="send" href="#" aria-disabled="true">Telegram orqali buyurtma</a>
+        <p class="empty">Buyurtma tayyor matn bo'lib Telegramda ochiladi, siz faqat «Yuborish»ni bosasiz.</p>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<style>
+.info{background:var(--ink);color:var(--bg)}
+.ig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.ig h3{font-size:26px;margin-bottom:8px;color:var(--sf)}
+.ig p{margin:0;opacity:.85}
+@media(max-width:780px){.ig{grid-template-columns:1fr}}
+</style>
+<section class="info band" id="info">
+  <div class="in ig">
+    <div><h3>Manzil</h3><p>Chirchiq sh., Amir Temur ko'chasi, 12-uy. Mo'ljal: markaziy bozor yonida.</p></div>
+    <div><h3>Ish vaqti</h3><p>Har kuni 08:00 dan 23:00 gacha. Osh 11:00 dan, tugaguncha.</p></div>
+    <div><h3>Aloqa</h3><p>Telefon va Telegram shu yerda turadi. Namuna saytda haqiqiy raqam yo'q.</p></div>
+  </div>
+</section>
+<footer class="band" style="padding-block:20px;font-size:14px;color:var(--mute)"><div class="in">© Lola kafe (namuna) · Sayt: <a href="../../" style="color:inherit">NEURALsayts</a></div></footer>
+
+<script>
+{
+const M=[
+ {c:"Milliy taomlar",i:[["Choyxona oshi","Qo'y go'shti, devzira guruch, bedana tuxumi",38000],["Lag'mon","Qo'lda cho'zilgan, qovurilgan",32000],["Manti (5 dona)","Qo'y go'shti va piyoz",30000],["Mastava","Guruchli sho'rva",24000]]},
+ {c:"Kabob",i:[["Jaz kabob","Qo'y go'shti, 1 six",22000],["Lula kabob","Qiyma, 1 six",18000],["Tovuq qanoti","4 dona, sous bilan",26000]]},
+ {c:"Salatlar",i:[["Achchiq-chuchuk","Pomidor, piyoz, rayhon",12000],["Olivye","Klassik",18000]]},
+ {c:"Non va ichimlik",i:[["Tandir non","Issiq, kunjutli",5000],["Ko'k choy (choynak)","",6000],["Kompot (1 l)","Uy kompoti",14000]]}
+];
+const $=s=>document.querySelector(s),fmt=v=>v.toLocaleString("ru-RU").replace(/,/g," ")+" so'm";
+let cat=0;const B={};
+const all=M.flatMap(g=>g.i);
+const draw=()=>{
+ $("#tabs").innerHTML=M.map((g,i)=>`<button aria-pressed="${i==cat}" data-c="${i}">${g.c}</button>`).join("");
+ $("#list").innerHTML=M[cat].i.map(([n,d,p])=>`<div class="it"><h3>${n}</h3>${d?`<p>${d}</p>`:"<p></p>"}<span class="pr n">${fmt(p)}</span>${B[n]?`<div class="q"><button data-m="${n}" aria-label="Kamaytirish">−</button><span>${B[n]}</span><button data-p="${n}" aria-label="Ko'paytirish">+</button></div>`:`<button class="add" data-p="${n}" aria-label="${n} qo'shish">+</button>`}</div>`).join("");
+ const items=Object.entries(B).filter(([,q])=>q);let tot=0;
+ $("#bl").innerHTML=items.length?items.map(([n,q])=>{const p=all.find(x=>x[0]==n)[2]*q;tot+=p;return`<div><span>${q} × ${n}</span><span class="n">${fmt(p)}</span></div>`}).join(""):'<p class="empty">Hali hech narsa tanlanmadi.</p>';
+ $("#tot").textContent=fmt(tot);
+ const txt="Assalomu alaykum! Buyurtma:\n"+items.map(([n,q])=>`${q} × ${n}`).join("\n")+`\nJami: ${fmt(tot)}\nManzil: ${$("#adr").value||"—"}`;
+ const s=$("#send");s.href="https://t.me/share/url?url="+encodeURIComponent("Lola kafe")+"&text="+encodeURIComponent(txt);s.setAttribute("aria-disabled",!items.length)};
+$("#tabs").onclick=e=>{const b=e.target.closest("button");if(b){cat=+b.dataset.c;draw()}};
+$("#list").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.p)B[b.dataset.p]=(B[b.dataset.p]||0)+1;if(b.dataset.m)B[b.dataset.m]--;draw()};
+$("#adr").oninput=draw;
+// rice and non dots
+let s=7;const R=()=>(s=s*16807%2147483647)/2147483647;
+document.getElementById("rice").innerHTML=Array.from({length:70},()=>{const x=110+R()*280,y=250+R()*40-(Math.abs(x-250)<120?R()*60:0);return`<ellipse cx="${x}" cy="${y}" rx="5" ry="2" fill="#fff3c8" transform="rotate(${R()*180} ${x} ${y})"/>`}).join("")+Array.from({length:18},()=>`<rect x="${130+R()*240}" y="${250+R()*30}" width="10" height="3" rx="1.5" fill="#f07a1a"/>`).join("");
+document.getElementById("dots").innerHTML=Array.from({length:14},(_,i)=>`<circle cx="${455+26*Math.cos(i/14*6.28)}" cy="${120+26*Math.sin(i/14*6.28)}" r="2.5" fill="#9a5a1e"/>`).join("")+`<circle cx="455" cy="120" r="3" fill="#9a5a1e"/>`;
+draw();
+}
+</script>
+</body>
+</html>
