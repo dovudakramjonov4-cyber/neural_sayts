@@ -130,7 +130,8 @@ a{color:inherit}
 
 <style>
 .svc{background:var(--bg2)}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+@media(max-width:1180px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .card{background:var(--bg);border-radius:18px;padding:26px;display:grid;gap:12px;align-content:start;border:1px solid var(--line)}
 .card.hot{background:var(--bl);color:#fff;border-color:var(--bl)}
 .card.hot .muted{color:#dfe5ff}
@@ -181,7 +182,7 @@ a{color:inherit}
       <details><summary>Sayt telefonda yaxshi ko'rinadimi?</summary><p>Ha, har bir sayt avval telefon uchun, keyin kompyuter uchun tekshiriladi.</p></details>
       <details><summary>Keyin matn va narxlarni o'zim o'zgartira olamanmi?</summary><p>Oddiy o'zgarishlarni bir oy bepul kiritaman, keyin oylik qo'llab-quvvatlash xizmati bor.</p></details>
       <details><summary>Domen va hosting qancha turadi?</summary><p>Odatda yiliga taxminan 10–30 dollar. Ularni sizning nomingizga olamiz, sayt to'liq sizniki bo'ladi.</p></details>
-      <details><summary>Telegram bot ham qila olasizmi?</summary><p>Saytdan Telegramga ariza yuboradigan tugma standart. Alohida bot narxi kelishiladi.</p></details>
+      <details><summary>Telegram bot ham qila olasizmi?</summary><p>Ha. Bizning <a href="https://t.me/neural_sayts_bot">@neural_sayts_bot</a> botimizni ham o'zim yasaganman, sinab ko'ring. U ariza qabul qiladi, ovozli xabarlarni ham oladi va kechasi ham ishlaydi. Narxi vazifaga qarab kelishiladi.</p></details>
     </div>
   </div>
 </section>
@@ -205,12 +206,13 @@ a{color:inherit}
     <div><h2>Biznesingizga sayt kerakmi?</h2><p>Yozing yoki qo'ng'iroq qiling. 15 daqiqalik suhbatda saytingizda nima bo'lishi kerakligini va qancha turishini aytib beraman.</p></div>
     <div class="cl">
       <div><span>Telefon</span><b><a href="tel:+998917246627">+998 91 724 66 27</a></b></div>
+      <div><span>Ariza boti (24/7)</span><b><a href="https://t.me/neural_sayts_bot">@neural_sayts_bot</a></b></div>
       <div><span>Telegram</span><b><a href="https://t.me/neural_sayts">@neural_sayts</a></b></div>
       <div><span>Telegram kanal</span><b><a href="https://t.me/rialife_uz">@rialife_uz</a></b></div>
       <div><span>Instagram</span><b><a href="https://instagram.com/dovud_akramjonov">@dovud_akramjonov</a></b></div>
       <div><span>Ish vaqti</span><b>Du–Sha, 14:00–22:00</b></div>
       <div><span>Manzil</span><b>Chirchiq va Toshkent</b></div>
-      <div class="bt"><a class="btn y" href="https://t.me/neural_sayts">Telegramda yozish</a><a class="btn o" href="https://t.me/rialife_uz">Kanalga obuna</a></div>
+      <div class="bt"><a class="btn y" href="https://t.me/neural_sayts_bot">Botga ariza qoldirish</a><a class="btn o" href="https://t.me/neural_sayts">Telegramda yozish</a><a class="btn o" href="https://t.me/rialife_uz">Kanalga obuna</a></div>
     </div>
   </div>
 </section>
@@ -246,6 +248,7 @@ $("#works").innerHTML=W.map(w=>`<article class="work"><div class="pv">${pv(w)}</
 const S=[
  {t:"Vizitka sayt",p:"500 ming",d:"Kichik biznes uchun bir sahifa",li:["Xizmatlar va narxlar","Manzil va ish vaqti","Telegram va qo'ng'iroq tugmasi","Telefonga moslashgan"]},
  {t:"Kalkulyatorli sayt",p:"1 mln",d:"Avtosalon, quruvchi, lizing uchun",hot:1,li:["Kredit yoki bo'lib to'lash hisobi","Sizning stavka va shartlaringiz","Arizani Telegramga yuborish","Vizitka saytdagi hammasi"]},
+ {t:"Telegram bot",p:"Kelishiladi",d:"Mijozlaringizni 24/7 kutib oladi",li:["Menyu, narxlar va savollarga javob","Ariza va buyurtmani sizga yuboradi","Ovozli xabarlarni ham qabul qiladi","Namunasi: @neural_sayts_bot"]},
  {t:"Qo'llab-quvvatlash",p:"Kelishiladi",nos:1,d:"Sayt doim yangi turishi uchun",li:["Narx va matnlarni yangilash","Yangi rasm va bo'limlar","Hosting nazorati","Tezkor yordam"]}
 ];
 $("#cards").innerHTML=S.map(s=>`<div class="card${s.hot?" hot":""}">${s.hot?'<span class="badge">Eng ko\'p so\'raladi</span>':""}<h3>${s.t}</h3><div class="price">${s.p}${s.nos?"":` <small>so'm</small>`}</div><div class="muted">${s.d}</div><ul>${s.li.map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("");
