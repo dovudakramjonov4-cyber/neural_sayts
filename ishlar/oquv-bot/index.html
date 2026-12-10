@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Bilim Plus — kurslar</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6ff;--card:#fff;--ink:#1c2340;--mut:#6b7392;--line:#e3e7f5;--acc:#5b4bff;--y:#ffc93c}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;padding-bottom:110px}
+header{margin:14px 14px 0;padding:20px;border-radius:24px;background:linear-gradient(135deg,#5b4bff,#8a7dff);color:#fff;position:relative;overflow:hidden}
+header:after{content:"";position:absolute;right:-30px;top:-30px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.12)}
+.brand{font-weight:900;font-size:24px}
+.brand span{color:var(--y)}
+.sub{font-size:13.5px;opacity:.9;margin-top:4px}
+.stats{display:flex;gap:10px;margin-top:14px}
+.stats div{background:rgba(255,255,255,.16);border-radius:14px;padding:8px 10px;font-size:12px;flex:1}
+.stats b{display:block;font-size:17px}
+h2{font-size:18px;margin:20px 18px 10px}
+.list{padding:0 14px;display:grid;gap:12px}
+.c{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px;display:flex;gap:12px;align-items:center}
+.c.on{border-color:var(--acc)}
+.ic{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:28px;flex:none}
+.c h3{font-size:16px;font-weight:800}
+.c p{font-size:12.5px;color:var(--mut);margin-top:2px}
+.c .pr{font-weight:800;font-size:14px;margin-top:5px;color:var(--acc)}
+.rad{margin-left:auto;width:24px;height:24px;border-radius:50%;border:2px solid var(--line);flex:none}
+.c.on .rad{border:7px solid var(--acc)}
+.box{margin:16px 14px 0;background:var(--card);border-radius:20px;padding:16px;border:2px solid var(--line)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.chips button{flex:1 1 30%;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:10px 6px;border-radius:12px;font:700 13px Nunito}
+.chips button.on{border-color:var(--acc);background:#eeecff;color:var(--acc)}
+.lbl{font-size:13px;color:var(--mut);font-weight:700;margin-top:12px}
+input{width:100%;margin-top:8px;border:2px solid var(--line);border-radius:12px;padding:12px;font:600 15px Nunito;background:var(--bg);color:var(--ink)}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:12px 14px 18px;background:linear-gradient(transparent,var(--bg) 35%)}
+.bar button{width:100%;border:none;border-radius:16px;background:var(--acc);color:#fff;padding:16px;font:800 16px Nunito}
+.bar button:disabled{opacity:.4}
+.note{font-size:11.5px;color:var(--mut);text-align:center;margin:16px}
+</style>
+</head>
+<body>
+<header><div class="brand">Bilim<span>Plus</span></div><div class="sub">O'quv markazi · Chirchiq</div>
+<div class="stats"><div><b>1200+</b>o'quvchi</div><div><b>6</b>yo'nalish</div><div><b>3 oy</b>dan natija</div></div></header>
+<h2>Kursni tanlang</h2>
+<div class="list" id="list"></div>
+<div class="box">
+ <div class="lbl" style="margin-top:0">Guruh vaqti</div>
+ <div class="chips" id="time"><button>08:30</button><button class="on">14:00</button><button>16:30</button></div>
+ <div class="lbl">Kunlar</div>
+ <div class="chips" id="days"><button class="on">Du · Chor · Juma</button><button>Se · Pay · Shan</button></div>
+ <div class="lbl">O'quvchi ismi</div>
+ <input id="nm" placeholder="Masalan: Aziza" maxlength="40">
+ <div class="lbl">Yoshi</div>
+ <div class="chips" id="age"><button>7–12</button><button class="on">13–17</button><button>18+</button></div>
+</div>
+<p class="note">Bu NEURALsayts tomonidan yasalgan namuna bot. Kurslar va raqamlar misol uchun.</p>
+<div class="bar"><button id="go" disabled>Kursni tanlang</button></div>
+<script>
+const C=[
+ {id:1,n:"IELTS tayyorlov",d:"6.5+ ga tayyorlaymiz · 4 oy",p:600000,e:"🎯",bg:"#ffe9e3"},
+ {id:2,n:"Ingliz tili (boshlang'ich)",d:"Noldan suhbatgacha · 6 oy",p:400000,e:"🇬🇧",bg:"#e3ecff"},
+ {id:3,n:"Matematika",d:"Maktab va DTM uchun · 8 oy",p:350000,e:"📐",bg:"#e6f8ef"},
+ {id:4,n:"Rus tili",d:"Suhbat va grammatika · 5 oy",p:350000,e:"📚",bg:"#fff3d6"},
+ {id:5,n:"Koreys tili",d:"TOPIK 1–2 darajasi · 6 oy",p:450000,e:"🇰🇷",bg:"#f3e8ff"},
+ {id:6,n:"Dasturlash (Python)",d:"12–17 yosh uchun · 5 oy",p:550000,e:"💻",bg:"#e0f7fa"}
+];
+let sel=null;
+const tg=window.Telegram&&Telegram.WebApp; if(tg){tg.ready();tg.expand();try{tg.setHeaderColor('#f4f6ff');tg.setBackgroundColor('#f4f6ff')}catch(e){}}
+const som=n=>n.toString().replace(/\B(?=(\d{3})+(?!\d))/g," ")+" so'm";
+function draw(){document.getElementById('list').innerHTML=C.map(c=>`<div class="c ${sel===c.id?'on':''}" onclick="sel=${c.id};draw()"><div class="ic" style="background:${c.bg}">${c.e}</div><div><h3>${c.n}</h3><p>${c.d}</p><div class="pr">${som(c.p)} / oy</div></div><div class="rad"></div></div>`).join('');bar()}
+function bar(){const b=document.getElementById('go');b.disabled=!sel;b.textContent=sel?"Sinov darsiga yozilish":"Kursni tanlang";if(tg&&tg.HapticFeedback&&sel)tg.HapticFeedback.selectionChanged()}
+['time','days','age'].forEach(id=>document.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>document.querySelectorAll('#'+id+' button').forEach(x=>x.classList.toggle('on',x===b))));
+document.getElementById('go').onclick=()=>{
+ const c=C.find(x=>x.id===sel), on=id=>document.querySelector('#'+id+' button.on').textContent;
+ const data=JSON.stringify({t:"enroll",course:c.n,price:c.p,time:on('time'),days:on('days'),age:on('age'),name:document.getElementById('nm').value.slice(0,40)});
+ if(tg&&tg.sendData&&tg.initData!==undefined)tg.sendData(data); else alert("Tayyor! Telegram ichida, @neural_sayts_bot orqali ochilganda yozilish botga yuboriladi.");
+};
+draw();
+</script>
+</body>
+</html>

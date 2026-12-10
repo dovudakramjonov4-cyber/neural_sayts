@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Ishonch Avto — katalog</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e1116;--card:#171b22;--line:#262c36;--ink:#f2f4f7;--mut:#8b94a3;--acc:#e8463a}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;padding-bottom:110px}
+header{padding:20px 18px 4px}
+.brand{font-weight:800;font-size:22px;letter-spacing:2px}
+.brand b{color:var(--acc)}
+.sub{color:var(--mut);font-size:13px;margin-top:4px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:8px;padding:14px 18px;overflow-x:auto}
+nav button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 16px;border-radius:30px;font:500 14px Inter;white-space:nowrap}
+nav button.on{background:var(--acc);border-color:var(--acc)}
+.list{padding:0 18px;display:grid;gap:14px}
+.car{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.pic{height:150px;display:flex;align-items:center;justify-content:center;position:relative}
+.pic .tag{position:absolute;left:12px;top:12px;background:rgba(0,0,0,.45);padding:5px 10px;border-radius:20px;font-size:12px}
+.body{padding:14px 16px 16px}
+.body h3{font-size:18px}
+.specs{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.specs span{font-size:12px;color:var(--mut);border:1px solid var(--line);border-radius:20px;padding:4px 9px}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.price{font-weight:800;font-size:19px}
+.btn{border:none;background:var(--acc);color:#fff;padding:11px 16px;border-radius:12px;font:700 14px Inter}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-end;z-index:10}
+.sheet.on{display:flex}
+.panel{background:var(--card);width:100%;border-radius:24px 24px 0 0;padding:20px 18px 26px;max-height:92vh;overflow:auto}
+.panel h2{font-size:20px}
+.lbl{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:16px}
+.lbl b{color:var(--ink)}
+input[type=range]{width:100%;margin-top:8px;accent-color:var(--acc)}
+.chips{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.chips button{flex:1;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:10px 6px;border-radius:12px;font:500 13px Inter}
+.chips button.on{border-color:var(--acc);background:rgba(232,70,58,.15)}
+.monthly{margin-top:16px;background:var(--bg);border-radius:16px;padding:16px;text-align:center}
+.monthly div{color:var(--mut);font-size:13px}
+.monthly b{display:block;font-size:28px;font-weight:800;margin-top:4px}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:12px 18px 18px;background:linear-gradient(transparent,var(--bg) 35%);z-index:11}
+.bar button{width:100%;border:none;border-radius:16px;background:var(--acc);color:#fff;padding:16px;font:700 16px Inter}
+.note{font-size:11.5px;color:var(--mut);text-align:center;margin:18px}
+.x{float:right;background:none;border:none;color:var(--mut);font-size:26px;line-height:1}
+</style>
+</head>
+<body>
+<header><div class="brand">ISHONCH <b>AVTO</b></div><div class="sub">Chirchiq · Kafolatli mashinalar · Kreditga ham</div></header>
+<nav id="tabs"></nav>
+<div class="list" id="list"></div>
+<p class="note">Bu NEURALsayts tomonidan yasalgan namuna bot. Narxlar misol uchun.</p>
+
+<div class="sheet" id="sheet" onclick="if(event.target===this)closeS()">
+ <div class="panel">
+  <button class="x" onclick="closeS()">×</button>
+  <h2 id="sName"></h2>
+  <div class="sub" id="sPrice"></div>
+  <div class="lbl"><span>Boshlang'ich to'lov</span><b id="dpT"></b></div>
+  <input type="range" id="dp" min="10" max="70" step="5" value="30">
+  <div class="lbl"><span>Muddat</span></div>
+  <div class="chips" id="term"><button data-v="12">12 oy</button><button data-v="24">24 oy</button><button data-v="36" class="on">36 oy</button><button data-v="48">48 oy</button></div>
+  <div class="monthly"><div>Oylik to'lov (taxminan)</div><b id="mo"></b></div>
+  <div class="lbl"><span>Test-drayv kuni</span></div>
+  <div class="chips" id="day"><button class="on">Bugun</button><button>Ertaga</button><button>Shanba</button></div>
+  <div class="lbl"><span>Vaqti</span></div>
+  <div class="chips" id="time"><button>10:00</button><button class="on">14:00</button><button>17:00</button></div>
+ </div>
+</div>
+<div class="bar" id="bar" style="display:none"><button id="go">Test-drayvga yozilish</button></div>
+
+<script>
+const CARS=[
+ {id:1,t:"Sedan",n:"Chevrolet Cobalt",y:2025,p:13600,f:"Benzin",g:"Avtomat",c:"#c9ccd2",tag:"Ommabop"},
+ {id:2,t:"Sedan",n:"Chevrolet Onix",y:2025,p:15900,f:"Benzin, turbo",g:"Avtomat",c:"#3b6fd8",tag:"Yangi"},
+ {id:3,t:"Krossover",n:"Chevrolet Tracker",y:2025,p:19800,f:"Benzin, turbo",g:"Avtomat",c:"#e8463a",tag:"Xit"},
+ {id:4,t:"Krossover",n:"Kia Sportage",y:2024,p:31500,f:"Benzin",g:"Avtomat",c:"#f2f4f7",tag:""},
+ {id:5,t:"Elektr",n:"BYD Song Plus",y:2025,p:33900,f:"Elektr / gibrid",g:"Avtomat",c:"#2f9e6f",tag:"Tejamkor"},
+ {id:6,t:"Elektr",n:"BYD Chazor",y:2025,p:27500,f:"Gibrid",g:"Avtomat",c:"#7a5cff",tag:""}
+];
+const RATE=12600; // so'm per $ (namuna uchun)
+const tabs=["Hammasi","Sedan","Krossover","Elektr"]; let tab="Hammasi", cur=null, term=36;
+const tg=window.Telegram&&Telegram.WebApp; if(tg){tg.ready();tg.expand();try{tg.setHeaderColor('#0e1116');tg.setBackgroundColor('#0e1116')}catch(e){}}
+const usd=n=>"$"+n.toLocaleString("en-US");
+const som=n=>Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g," ")+" so'm";
+const carSvg=c=>`<svg width="230" height="100" viewBox="0 0 230 100"><ellipse cx="115" cy="92" rx="100" ry="6" fill="rgba(0,0,0,.35)"/><path d="M18 70 Q20 52 44 48 L72 30 Q84 22 104 22 L140 22 Q160 22 174 36 L190 48 Q212 52 214 66 L214 74 Q214 80 206 80 L26 80 Q18 80 18 74Z" fill="${c}"/><path d="M78 34 Q88 28 104 28 L122 28 L122 48 L64 48Z M128 28 L140 28 Q156 28 166 38 L176 48 L128 48Z" fill="rgba(20,24,32,.75)"/><circle cx="60" cy="80" r="15" fill="#0b0d11"/><circle cx="60" cy="80" r="7" fill="#9aa2ad"/><circle cx="172" cy="80" r="15" fill="#0b0d11"/><circle cx="172" cy="80" r="7" fill="#9aa2ad"/><rect x="200" y="58" width="12" height="6" rx="3" fill="#ffe08a"/></svg>`;
+function draw(){
+ document.getElementById('tabs').innerHTML=tabs.map(x=>`<button class="${x===tab?'on':''}" onclick="tab='${x}';draw()">${x}</button>`).join('');
+ document.getElementById('list').innerHTML=CARS.filter(c=>tab==="Hammasi"||c.t===tab).map(c=>`<div class="car"><div class="pic" style="background:radial-gradient(circle at 50% 70%,${c.c}33,transparent 70%)">${c.tag?`<span class="tag">${c.tag}</span>`:''}${carSvg(c.c)}</div><div class="body"><h3>${c.n}</h3><div class="specs"><span>${c.y}</span><span>${c.f}</span><span>${c.g}</span><span>${c.t}</span></div><div class="row"><div class="price">${usd(c.p)}</div><button class="btn" onclick="openS(${c.id})">Kredit va test-drayv</button></div></div></div>`).join('');
+}
+function calc(){
+ const dp=+document.getElementById('dp').value; document.getElementById('dpT').textContent=dp+"% · "+usd(Math.round(cur.p*dp/100));
+ const loan=cur.p*(1-dp/100)*RATE, r=0.22/12, m=loan*r/(1-Math.pow(1+r,-term));
+ document.getElementById('mo').textContent=som(m); return {dp,m};
+}
+function pick(id){document.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#'+id+' button').forEach(x=>x.classList.toggle('on',x===b));if(id==='term'){term=+b.dataset.v;calc()}})}
+['term','day','time'].forEach(pick);
+document.getElementById('dp').oninput=calc;
+function openS(id){cur=CARS.find(c=>c.id===id);document.getElementById('sName').textContent=cur.n+" · "+cur.y;document.getElementById('sPrice').textContent=usd(cur.p)+" · "+cur.f;calc();document.getElementById('sheet').classList.add('on');document.getElementById('bar').style.display='block'}
+function closeS(){document.getElementById('sheet').classList.remove('on');document.getElementById('bar').style.display='none'}
+document.getElementById('go').onclick=()=>{
+ const {dp,m}=calc(); const on=id=>document.querySelector('#'+id+' button.on').textContent;
+ const data=JSON.stringify({t:"testdrive",car:cur.n+" "+cur.y,price:usd(cur.p),dp:dp,term:term,monthly:Math.round(m),day:on('day'),time:on('time')});
+ if(tg&&tg.sendData&&tg.initData!==undefined)tg.sendData(data); else alert("Tayyor! Telegram ichida, @neural_sayts_bot orqali ochilganda yozilish botga yuboriladi.");
+};
+draw();
+</script>
+</body>
+</html>
