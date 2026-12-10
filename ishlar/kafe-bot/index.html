@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>daylight — menyu</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f9f7f0;--ink:#293e32;--mut:#62695e;--line:#e6eadf;--soft:#ccd2c6;--card:#fff}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;padding-bottom:120px}
+header{padding:22px 18px 6px;display:flex;justify-content:space-between;align-items:flex-end}
+.logo{font-family:'Cormorant Garamond',serif;font-size:34px;line-height:1}
+.open{font-size:12px;color:var(--mut);display:flex;align-items:center;gap:6px}
+.open i{width:8px;height:8px;border-radius:50%;background:#3ba55d;display:inline-block}
+.hero{margin:14px 18px 0;height:130px;border-radius:18px;background:url(../kafe/img/hero.webp) center/cover;position:relative;overflow:hidden}
+.hero div{position:absolute;inset:auto 0 0 0;padding:14px;background:linear-gradient(transparent,rgba(20,30,24,.75));color:#fff;font-size:14px}
+.hero b{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:500;display:block}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:8px;padding:14px 18px;overflow-x:auto}
+nav button{border:1px solid var(--soft);background:transparent;color:var(--ink);padding:9px 16px;border-radius:30px;font:500 14px 'DM Sans';white-space:nowrap}
+nav button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.list{padding:0 18px;display:grid;gap:12px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px;display:flex;gap:12px;align-items:center}
+.ph{width:78px;height:78px;border-radius:14px;flex:none;background:var(--line) center/cover;display:flex;align-items:center;justify-content:center;font-size:34px}
+.info{flex:1;min-width:0}
+.info h3{font-size:16px;font-weight:700}
+.info p{font-size:12.5px;color:var(--mut);margin-top:3px;line-height:1.35}
+.info .pr{font-size:15px;font-weight:700;margin-top:6px}
+.ctl{display:flex;align-items:center;gap:8px}
+.ctl button{width:34px;height:34px;border-radius:50%;border:none;background:var(--ink);color:#fff;font-size:20px;line-height:1}
+.ctl button.m{background:var(--line);color:var(--ink)}
+.ctl span{min-width:16px;text-align:center;font-weight:700}
+.box{margin:18px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.box h4{font-size:15px;margin-bottom:10px}
+.seg{display:flex;background:var(--line);border-radius:12px;padding:4px}
+.seg button{flex:1;border:none;background:transparent;padding:10px;border-radius:9px;font:500 14px 'DM Sans';color:var(--ink)}
+.seg button.on{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+textarea{width:100%;margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:10px;font:14px 'DM Sans';resize:none;height:60px;background:var(--bg);color:var(--ink)}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:12px 18px 18px;background:linear-gradient(transparent,var(--bg) 30%)}
+.bar button{width:100%;border:none;border-radius:16px;background:var(--ink);color:#fff;padding:16px;font:700 16px 'DM Sans'}
+.bar button:disabled{opacity:.35}
+.note{font-size:11.5px;color:var(--mut);text-align:center;margin:4px 18px 0}
+</style>
+</head>
+<body>
+<header><div class="logo">daylight</div><div class="open"><i></i>Hozir ochiq</div></header>
+<div class="hero"><div><b>Menyu</b>Tanlang, savatga qo'shing, buyurtma bering</div></div>
+<nav id="tabs"></nav>
+<div class="list" id="list"></div>
+<div class="box">
+ <h4>Qanday olasiz?</h4>
+ <div class="seg" id="mode"><button class="on" data-m="Olib ketaman">🥡 Olib ketaman</button><button data-m="Yetkazib bering">🛵 Yetkazib bering</button></div>
+ <textarea id="note" placeholder="Izoh: masalan, shakarsiz, soat 18:30 ga"></textarea>
+</div>
+<p class="note">Bu NEURALsayts tomonidan yasalgan namuna bot</p>
+<div class="bar"><button id="go" disabled>Savat bo'sh</button></div>
+<script>
+const MENU=[
+ {id:1,c:"Qahva",n:"Flat white",d:"Ikki porsiya espresso va mayin sut",p:28000,img:"../kafe/img/flatwhite.webp"},
+ {id:2,c:"Qahva",n:"Kapuchino",d:"Klassik, qalin sut ko'pigi bilan",p:26000,e:"☕"},
+ {id:3,c:"Qahva",n:"Raf vanilli",d:"Qaymoqli va shirin",p:32000,e:"🥛"},
+ {id:4,c:"Nonushta",n:"Avokado tost",d:"Javdar noni, avokado, tuxum",p:38000,img:"../kafe/img/avocado.webp"},
+ {id:5,c:"Nonushta",n:"Kruassan",d:"Sariyog'li, har kuni yangi",p:22000,img:"../kafe/img/croissant.webp"},
+ {id:6,c:"Desert",n:"Chizkeyk",d:"San-Sebastyan uslubida",p:34000,e:"🍰"},
+ {id:7,c:"Desert",n:"Shokoladli maffin",d:"Ichi yumshoq shokolad",p:18000,e:"🧁"},
+ {id:8,c:"Ichimlik",n:"Limonad",d:"Yalpiz va limon, 0,4 l",p:20000,e:"🍋"}
+];
+const cats=["Hammasi",...new Set(MENU.map(x=>x.c))];
+const cart={}; let cat="Hammasi", mode="Olib ketaman";
+const tg=window.Telegram&&Telegram.WebApp; if(tg){tg.ready();tg.expand();try{tg.setHeaderColor('#f9f7f0');tg.setBackgroundColor('#f9f7f0')}catch(e){}}
+const fmt=n=>n.toString().replace(/\B(?=(\d{3})+(?!\d))/g," ")+" so'm";
+function tabs(){document.getElementById('tabs').innerHTML=cats.map(c=>`<button class="${c===cat?'on':''}" onclick="cat='${c}';draw()">${c}</button>`).join('')}
+function draw(){tabs();document.getElementById('list').innerHTML=MENU.filter(x=>cat==="Hammasi"||x.c===cat).map(x=>{const q=cart[x.id]||0;return `<div class="item"><div class="ph" style="${x.img?`background-image:url(${x.img})`:''}">${x.img?'':x.e}</div><div class="info"><h3>${x.n}</h3><p>${x.d}</p><div class="pr">${fmt(x.p)}</div></div><div class="ctl">${q?`<button class="m" onclick="add(${x.id},-1)">−</button><span>${q}</span>`:''}<button onclick="add(${x.id},1)">+</button></div></div>`}).join('');bar()}
+function add(id,d){cart[id]=Math.max(0,(cart[id]||0)+d);if(!cart[id])delete cart[id];if(tg&&tg.HapticFeedback)tg.HapticFeedback.impactOccurred('light');draw()}
+function total(){return Object.entries(cart).reduce((s,[id,q])=>s+MENU.find(x=>x.id==id).p*q,0)}
+function bar(){const t=total(),b=document.getElementById('go');b.disabled=!t;b.textContent=t?`Buyurtma berish · ${fmt(t)}`:"Savat bo'sh"}
+document.querySelectorAll('#mode button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;document.querySelectorAll('#mode button').forEach(x=>x.classList.toggle('on',x===b))});
+document.getElementById('go').onclick=()=>{
+ const items=Object.entries(cart).map(([id,q])=>{const x=MENU.find(m=>m.id==id);return {n:x.n,q,p:x.p}});
+ const data=JSON.stringify({t:"order",items,total:total(),mode,note:document.getElementById('note').value.slice(0,200)});
+ if(tg&&tg.initData!==undefined&&tg.sendData){tg.sendData(data)}
+ else alert("Buyurtma tayyor! Bu namuna Telegram ichida, @neural_sayts_bot orqali ochilganda buyurtmani botga yuboradi.");
+};
+draw();
+</script>
+</body>
+</html>
